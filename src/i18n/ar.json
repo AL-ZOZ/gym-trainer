@@ -128,5 +128,15 @@
   "profile.resetNo": "إلغاء",
   "profile.version": "الإصدار",
   "profile.sources": "المصادر والتراخيص",
-  "profile.sourcesBody": "المصادر: free-exercise-db (Unlicense) لبيانات التمارين، BodyParts3D (CC BY) وZ-Anatomy (CC BY-SA 4.0) للنماذج التشريحية، Noto Sans Arabic (OFL) للخط. المصطلحات التشريحية بالمصطلحات المعتمدة. مفيش أي محتوى من كتاب محفوظ الحقوق متنقل هنا."
+  "profile.sourcesBody": "المصادر: free-exercise-db (Unlicense) لبيانات التمارين، BodyParts3D (CC BY) وZ-Anatomy (CC BY-SA 4.0) للنماذج التشريحية، Noto Sans Arabic (OFL) للخط. المصطلحات التشريحية بالمصطلحات المعتمدة. مفيش أي محتوى من كتاب محفوظ الحقوق متنقل هنا.",
+  "dash.planTitle": "خطة النهارده",
+  "dash.planEmpty": "لسه مفيش برنامج. اعمله دلوقتي على مقاس ملفك.",
+  "dash.planBuild": "ابنِ برنامجي",
+  "dash.planRebuild": "إعادة بناء",
+  "dash.planMinutes": "{{n}} دقيقة",
+  "dash.planExercises": "{{n}} تمارين",
+  "dash.planRestBody": "النهارده راحة. مشي خفيف وتمدد كفاية.",
+  "dash.planRestSec": "راحة {{sec}} ث",
+  "dash.planSets": "{{sets}} × {{reps}}",
+  "dash.planAvoided": "شيلت تمارين بسبب ملاحظاتك: {{list}}"
 }

@@ -1,5 +1,6 @@
 import { db } from './db'
 import { EMPTY_PROFILE, type Profile } from '../data/profile'
+import type { Program } from '../engine/types'
 
 export async function loadProfile(): Promise<Profile | null> {
   const row = await db.profiles.get('current')
@@ -29,4 +30,17 @@ export async function saveLanguage(lang: 'ar' | 'en'): Promise<void> {
 
 export function freshProfile(language: 'ar' | 'en'): Profile {
   return { ...EMPTY_PROFILE, language }
+}
+
+export async function loadProgram(): Promise<Program | null> {
+  return (await db.programs.get('current')) ?? null
+}
+
+export async function saveProgram(p: Program): Promise<Program> {
+  await db.programs.put(p)
+  return p
+}
+
+export async function clearProgram(): Promise<void> {
+  await db.programs.clear()
 }

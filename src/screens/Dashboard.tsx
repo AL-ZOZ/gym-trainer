@@ -3,6 +3,7 @@ import { Card, KV, Pill, Stat } from '../components/ui'
 import { ALL_EXERCISES, coveredMuscles } from '../data/exercises'
 import { MUSCLES, MUSCLE_BY_ID } from '../data/muscles'
 import { bmi, type Profile } from '../data/profile'
+import TodayPlan from './TodayPlan'
 
 export default function Dashboard({
   profile,
@@ -30,6 +31,8 @@ export default function Dashboard({
         <Stat value={profile.daysPerWeek ?? '-'} label={t('dash.stats.days')} />
         <Stat value={profile.sessionMinutes ?? '-'} label={t('dash.stats.session')} />
       </div>
+
+      <TodayPlan profile={profile} />
 
       <Card>
         <div className="row between">

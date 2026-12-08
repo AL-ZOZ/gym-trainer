@@ -1,0 +1,189 @@
+import { ALL_EXERCISES } from '../data/exercises'
+import type { Exercise, Level, MuscleId } from '../data/types'
+import type { Profile } from '../data/profile'
+import { chooseSplit, type DayTemplate } from './split'
+import { avoidedFor, filterExercises } from './injury'
+import { defaultGoal, defaultLevel, prescriptionFor, slotMinutes } from './prescription'
+import type { Program, ProgramDay, Slot } from './types'
+
+export const WARMUP_MINUTES = 6
+export const COOLDOWN_MINUTES = 3
+const MAX_EXERCISES = 8
+const MIN_EXERCISES = 3
+
+function hash(s: string): number {
+  let h = 2166136261
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return (h >>> 0) / 4294967295
+}
+
+export function allowedEquipment(profile: Profile): Set<string> {
+  const set = new Set<string>(profile.equipment)
+  set.add('bodyweight')
+  if (profile.place === 'commercialGym') {
+    // A commercial gym has everything; the equipment list is what he uses, not a limit.
+    for (const e of ['barbell', 'dumbbell', 'machine', 'cable', 'smith']) set.add(e)
+  }
+  return set
+}
+
+export function candidatesFor(profile: Profile): Exercise[] {
+  const equip = allowedEquipment(profile)
+  const level = defaultLevel(profile)
+  const pool = filterExercises(ALL_EXERCISES, profile.injuries).filter((e) => equip.has(e.equipment))
+  if (level === 'beginner') return pool.filter((e) => e.level !== 'advanced')
+  return pool
+}
+
+function score(ex: Exercise, day: DayTemplate, used: Set<string>, seed: string): number {
+  let s = 0
+  for (const m of ex.primary) if (day.focus.includes(m)) s += 3
+  for (const m of ex.secondary) if (day.focus.includes(m)) s += 1
+  if (ex.mechanics === 'compound') s += 1.5
+  if (used.has(ex.id)) s -= 2
+  s += hash(seed + ex.id) * 0.5
+  return s
+}
+
+export function estimateProgramMinutes(day: ProgramDay, level: Level = 'intermediate'): number {
+  const work = day.slots.reduce((sum, s) => sum + slotMinutes(s, level), 0)
+  return Math.round(WARMUP_MINUTES + COOLDOWN_MINUTES + work)
+}
+
+function buildDay(
+  day: DayTemplate,
+  pool: Exercise[],
+  profile: Profile,
+  used: Set<string>,
+): ProgramDay {
+  const goal = defaultGoal(profile)
+  const level = defaultLevel(profile)
+  const budget = Math.max(20, profile.sessionMinutes ?? 60)
+  const seed = day.key
+  const ranked = [...pool].sort((a, b) => score(b, day, used, seed) - score(a, day, used, seed))
+
+  const slots: Slot[] = []
+  let minutes = WARMUP_MINUTES + COOLDOWN_MINUTES
+  for (const ex of ranked) {
+    if (slots.length >= MAX_EXERCISES) break
+    const p = prescriptionFor(goal, level, ex.mechanics)
+    const cost = slotMinutes(p, level)
+    if (slots.length >= MIN_EXERCISES && minutes + cost > budget) continue
+    if (slots.some((s) => s.exerciseId === ex.id)) continue
+    slots.push({ exerciseId: ex.id, ...p })
+    minutes += cost
+  }
+
+  const byId = (id: string) => pool.find((e) => e.id === id)
+  const primaryOf = (list: Slot[]) =>
+    new Set(list.flatMap((s) => byId(s.exerciseId)?.primary ?? []))
+  const reachable = new Set(pool.flatMap((e) => e.primary))
+  const covered = (list: Slot[]) => {
+    const have = primaryOf(list)
+    return day.focus.every((m) => !reachable.has(m) || have.has(m))
+  }
+
+  // Trim inside the time budget first, then guarantee coverage.
+  let total = slots.reduce((sum, s) => sum + slotMinutes(s, level), 0) + WARMUP_MINUTES + COOLDOWN_MINUTES
+  while (total > budget && slots.length > MIN_EXERCISES) {
+    let victim = -1
+    for (let i = slots.length - 1; i >= 0; i -= 1) {
+      if (byId(slots[i].exerciseId)?.mechanics !== 'isolation') continue
+      if (!covered(slots.filter((_, idx) => idx !== i))) continue
+      victim = i
+      break
+    }
+    if (victim < 0) break
+    total -= slotMinutes(slots[victim], level)
+    slots.splice(victim, 1)
+  }
+
+  // Time is a hard constraint: if the day still runs long, drop the weakest slots.
+  while (total > budget && slots.length > MIN_EXERCISES) {
+    const weakest = slots
+      .map((s, i) => ({ i, s, ex: byId(s.exerciseId) }))
+      .sort((a, b) => (a.ex?.mechanics === 'compound' ? 1 : 0) - (b.ex?.mechanics === 'compound' ? 1 : 0))[0]
+    if (!weakest) break
+    total -= slotMinutes(slots[weakest.i], level)
+    slots.splice(weakest.i, 1)
+  }
+
+  // Coverage pass: every muscle the day is built around must appear as a primary
+  // mover at least once, otherwise the day name lies about what it trains.
+  for (const muscle of day.focus) {
+    if (!reachable.has(muscle)) continue
+    if (primaryOf(slots).has(muscle)) continue
+    const replacement = ranked.find(
+      (e) => e.primary.includes(muscle) && !slots.some((s) => s.exerciseId === e.id),
+    )
+    if (!replacement) continue
+    const slot: Slot = { exerciseId: replacement.id, ...prescriptionFor(goal, level, replacement.mechanics) }
+    const cost = slotMinutes(slot, level)
+    if (slots.length < MAX_EXERCISES && total + cost <= budget) {
+      slots.push(slot)
+      total += cost
+      continue
+    }
+    // Replace the weakest slot that is not the only source of a focus muscle.
+    const nowCovered = primaryOf(slots)
+    const spare = slots
+      .map((s, i) => ({ i, s }))
+      .filter(({ i }) => {
+        const after = primaryOf(slots.filter((_, idx) => idx !== i))
+        return [...nowCovered].every((m) => !day.focus.includes(m) || after.has(m))
+      })
+      .sort((a, b) => {
+        const ea = byId(a.s.exerciseId)
+        const eb = byId(b.s.exerciseId)
+        return (ea ? score(ea, day, used, seed) : 0) - (eb ? score(eb, day, used, seed) : 0)
+      })[0]
+    if (spare) slots[spare.i] = slot
+  }
+
+  for (const s of slots) used.add(s.exerciseId)
+  return { key: day.key, nameEn: day.nameEn, nameAr: day.nameAr, focus: day.focus, slots }
+}
+
+export function buildProgram(profile: Profile, now = new Date()): Program {
+  const days = profile.daysPerWeek ?? 3
+  const split = chooseSplit(days)
+  const pool = candidatesFor(profile)
+  const used = new Set<string>()
+  const programDays = split.days.map((d) => buildDay(d, pool, profile, used))
+  return {
+    id: 'current',
+    splitId: split.id,
+    goal: defaultGoal(profile),
+    daysPerWeek: days,
+    sessionMinutes: profile.sessionMinutes ?? 60,
+    days: programDays,
+    avoided: avoidedFor(profile.injuries),
+    createdAt: now.toISOString(),
+    version: 1,
+  }
+}
+
+// Which day of the program today is. Weekday-based so the plan is stable across
+// reloads: training days are the first N weekdays of the week, rest days repeat
+// the last training day's label as a rest hint.
+export function dayIndexFor(date: Date, daysPerWeek: number): number {
+  const n = Math.max(1, Math.min(7, daysPerWeek))
+  const weekday = date.getDay() // 0 = Sunday
+  const slots = [0, 1, 3, 5, 2, 4, 6] // Sun, Mon, Wed, Fri, Tue, Thu, Sat
+  const position = slots.indexOf(weekday)
+  if (position < 0 || position >= n) return -1
+  return position
+}
+
+export function musclesTrained(day: ProgramDay, pool: Exercise[] = ALL_EXERCISES): MuscleId[] {
+  const out = new Set<MuscleId>()
+  for (const s of day.slots) {
+    const ex = pool.find((e) => e.id === s.exerciseId)
+    if (!ex) continue
+    for (const m of ex.primary) out.add(m)
+  }
+  return [...out]
+}

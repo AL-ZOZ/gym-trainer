@@ -128,5 +128,15 @@
   "profile.resetNo": "Cancel",
   "profile.version": "Version",
   "profile.sources": "Sources and licenses",
-  "profile.sourcesBody": "Sources: free-exercise-db (Unlicense) for exercise data, BodyParts3D (CC BY) and Z-Anatomy (CC BY-SA 4.0) for anatomical models, Noto Sans Arabic (OFL) for the typeface. Anatomical terms follow standard nomenclature. No content from any copyrighted book is reproduced here."
+  "profile.sourcesBody": "Sources: free-exercise-db (Unlicense) for exercise data, BodyParts3D (CC BY) and Z-Anatomy (CC BY-SA 4.0) for anatomical models, Noto Sans Arabic (OFL) for the typeface. Anatomical terms follow standard nomenclature. No content from any copyrighted book is reproduced here.",
+  "dash.planTitle": "Today's plan",
+  "dash.planEmpty": "No program yet. Build one from your profile.",
+  "dash.planBuild": "Build my program",
+  "dash.planRebuild": "Rebuild",
+  "dash.planMinutes": "{{n}} min",
+  "dash.planExercises": "{{n}} exercises",
+  "dash.planRestBody": "Rest day today. A light walk and some stretching is enough.",
+  "dash.planRestSec": "rest {{sec}}s",
+  "dash.planSets": "{{sets}} × {{reps}}",
+  "dash.planAvoided": "Left out because of your notes: {{list}}"
 }
