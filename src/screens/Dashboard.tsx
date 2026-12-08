@@ -10,10 +10,12 @@ export default function Dashboard({
   profile,
   onOpenLibrary,
   onStartDay,
+  onDaysChange,
 }: {
   profile: Profile
   onOpenLibrary: () => void
   onStartDay: (day: ProgramDay) => void
+  onDaysChange: (days: number) => void
 }) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
@@ -35,7 +37,7 @@ export default function Dashboard({
         <Stat value={profile.sessionMinutes ?? '-'} label={t('dash.stats.session')} />
       </div>
 
-      <TodayPlan profile={profile} onStart={onStartDay} />
+      <TodayPlan profile={profile} onStart={onStartDay} onDaysChange={onDaysChange} />
 
       <Card>
         <div className="row between">

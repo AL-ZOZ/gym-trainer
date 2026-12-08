@@ -3,15 +3,25 @@ import { useTranslation } from 'react-i18next'
 import { Card, Pill } from '../components/ui'
 import { EXERCISE_BY_ID } from '../data/exercises'
 import type { Profile } from '../data/profile'
-import { buildProgram, dayIndexFor, estimateProgramMinutes } from '../engine/plan'
+import { alternativesFor, buildProgram, dayIndexFor, estimateProgramMinutes, swapSlot } from '../engine/plan'
 import type { Program, ProgramDay } from '../engine/types'
 import { loadProgram, saveProgram } from '../db/repo'
+import { countLabel } from '../i18n/count'
 
-export default function TodayPlan({ profile, onStart }: { profile: Profile; onStart: (day: ProgramDay) => void }) {
+export default function TodayPlan({
+  profile,
+  onStart,
+  onDaysChange,
+}: {
+  profile: Profile
+  onStart: (day: ProgramDay) => void
+  onDaysChange: (days: number) => void
+}) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
   const [program, setProgram] = useState<Program | null>(null)
   const [busy, setBusy] = useState(false)
+  const [picker, setPicker] = useState<number | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -29,6 +39,22 @@ export default function TodayPlan({ profile, onStart }: { profile: Profile; onSt
     await saveProgram(next)
     setProgram(next)
     setBusy(false)
+  }
+
+  useEffect(() => {
+    if (!program) return
+    if (program.daysPerWeek === profile.daysPerWeek) return
+    const next = buildProgram(profile)
+    void saveProgram(next).then(() => setProgram(next))
+    // Rebuilding on a schedule change keeps the plan honest about the days he trains.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile.daysPerWeek])
+
+  const swap = async (day: ProgramDay, index: number, replacement: Parameters<typeof swapSlot>[3]) => {
+    const next = swapSlot(program!, day.key, index, replacement, profile.experience ?? 'beginner', program!.goal)
+    await saveProgram(next)
+    setProgram(next)
+    setPicker(null)
   }
 
   if (!program) {
@@ -58,23 +84,54 @@ export default function TodayPlan({ profile, onStart }: { profile: Profile; onSt
         <>
           <div className="row between">
             <h3>{ar ? day.nameAr : day.nameEn}</h3>
-            <Pill tone="accent">{t('dash.planMinutes', { n: estimateProgramMinutes(day, profile.experience ?? 'beginner') })}</Pill>
+            <Pill tone="accent">
+              {countLabel(t, 'count.minutes', estimateProgramMinutes(day, profile.experience ?? 'beginner'))}
+            </Pill>
           </div>
-          <p className="sub">{t('dash.planExercises', { n: day.slots.length })}</p>
+          <p className="sub">{countLabel(t, 'count.exercises', day.slots.length)}</p>
           <button type="button" className="btn" onClick={() => onStart(day)}>
             {t('dash.planStart')}
           </button>
           <ul className="plan-list">
-            {day.slots.map((slot) => {
+            {day.slots.map((slot, i) => {
               const ex = EXERCISE_BY_ID[slot.exerciseId]
               if (!ex) return null
               return (
-                <li key={slot.exerciseId} className="plan-row">
-                  <span className="plan-name">{ar ? ex.nameAr : ex.nameEn}</span>
-                  <span className="plan-dose">
-                    {t('dash.planSets', { sets: slot.sets, reps: `${slot.repsLow}-${slot.repsHigh}` })}
-                  </span>
-                  <span className="plan-rest">{t('dash.planRestSec', { sec: slot.restSec })}</span>
+                <li key={`${slot.exerciseId}-${i}`} className="plan-item">
+                  <div className="plan-row">
+                    <span className="plan-name">{ar ? ex.nameAr : ex.nameEn}</span>
+                    <span className="plan-dose">
+                      {t('dash.planSets', { sets: slot.sets, reps: `${slot.repsLow}-${slot.repsHigh}` })}
+                    </span>
+                    <span className="plan-rest">{t('dash.planRestSec', { sec: slot.restSec })}</span>
+                    <button
+                      type="button"
+                      className="btn tiny"
+                      onClick={() => setPicker(picker === i ? null : i)}
+                    >
+                      {t('dash.planSwap')}
+                    </button>
+                  </div>
+                  {picker === i ? (
+                    <div className="swap-panel">
+                      <p className="sub">{t('dash.planSwapTitle')}</p>
+                      <div className="row wrap">
+                        {alternativesFor(profile, day, slot.exerciseId).map((alt) => (
+                          <button
+                            key={alt.id}
+                            type="button"
+                            className="btn tiny"
+                            onClick={() => void swap(day, i, alt)}
+                          >
+                            {ar ? alt.nameAr : alt.nameEn}
+                          </button>
+                        ))}
+                      </div>
+                      <button type="button" className="btn ghost tiny" onClick={() => setPicker(null)}>
+                        {t('dash.planCancel')}
+                      </button>
+                    </div>
+                  ) : null}
                 </li>
               )
             })}
@@ -83,19 +140,28 @@ export default function TodayPlan({ profile, onStart }: { profile: Profile; onSt
       ) : (
         <p className="sub">{t('dash.planRestBody')}</p>
       )}
+      <div className="row between days-row">
+        <span className="sub">{t('dash.planDays')}</span>
+        <span className="days-stepper">
+          <button type="button" className="btn tiny" onClick={() => onDaysChange(Math.max(1, program.daysPerWeek - 1))}>−</button>
+          <strong>{program.daysPerWeek}</strong>
+          <button type="button" className="btn tiny" onClick={() => onDaysChange(Math.min(7, program.daysPerWeek + 1))}>+</button>
+        </span>
+      </div>
+
       <details className="week">
         <summary>{t('dash.planWeek')}</summary>
-        <p className="sub">{t('dash.planWeekLine', { n: program.days.length })}</p>
+        <p className="sub">{countLabel(t, 'count.exercises', program.days.reduce((n, d) => n + d.slots.length, 0))}</p>
         <ul className="plan-list">
           {program.days.map((d, i) => (
             <li key={`${d.key}-${i}`} className={`plan-row week-row${i === index ? ' is-today' : ''}`}>
               <span className="plan-name">{ar ? d.nameAr : d.nameEn}</span>
               <span className="plan-dose">
                 {i === index ? `${t('dash.planToday')} · ` : ''}
-                {t('dash.planExercises', { n: d.slots.length })}
+                {countLabel(t, 'count.exercises', d.slots.length)}
               </span>
               <span className="plan-rest">
-                {t('dash.planMinutes', { n: estimateProgramMinutes(d, profile.experience ?? 'beginner') })}
+                {countLabel(t, 'count.minutes', estimateProgramMinutes(d, profile.experience ?? 'beginner'))}
               </span>
             </li>
           ))}

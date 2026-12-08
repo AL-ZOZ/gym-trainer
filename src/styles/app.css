@@ -318,7 +318,7 @@ textarea.input { min-height: 74px; resize: vertical; line-height: 1.5; }
 }
 .plan-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
   gap: 10px;
   align-items: baseline;
   padding: 8px 10px;
@@ -355,3 +355,16 @@ textarea.input { min-height: 74px; resize: vertical; line-height: 1.5; }
 .btn.tiny.is-done { background: var(--accent, #b6f24a); border-color: var(--accent, #b6f24a); color: #10130c; }
 
 .row.between h1 { font-size: 20px; overflow-wrap: anywhere; }
+
+.plan-item { display: grid; gap: 6px; }
+.swap-panel {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+}
+.days-row { margin-top: 10px; }
+.days-stepper { display: flex; align-items: center; gap: 10px; }
+
+.plan-row .btn.tiny { padding: 6px 10px; font-size: 12px; justify-self: end; }

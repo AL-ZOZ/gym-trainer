@@ -13,6 +13,7 @@ import {
   type SessionLog,
 } from '../engine/session'
 import { loadLogs, saveLog } from '../db/repo'
+import { countLabel } from '../i18n/count'
 
 export default function Session({ day, onClose }: { day: ProgramDay; onClose: () => void }) {
   const { t, i18n } = useTranslation()
@@ -61,7 +62,11 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
         <Card>
           <h1>{t('session.saved')}</h1>
           <p className="sub">
-            {t('session.summaryLine', { sets, volume: saved.volumeKg, min: saved.minutes })}
+            {t('session.summaryLine', {
+              sets: countLabel(t, 'count.sets', sets),
+              volume: saved.volumeKg,
+              min: saved.minutes < 1 ? t('session.underMinute') : countLabel(t, 'count.minutes', saved.minutes),
+            })}
           </p>
           <button type="button" className="btn" onClick={onClose}>
             {t('session.close')}
@@ -81,7 +86,7 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
           {t('session.exit')}
         </button>
       </div>
-      <p className="sub">{t('session.progress', { done, total: totalSets })}</p>
+      <p className="sub">{t('session.progress', { done, total: countLabel(t, 'count.sets', totalSets) })}</p>
 
       {day.slots.map((slot) => {
         const ex = EXERCISE_BY_ID[slot.exerciseId]

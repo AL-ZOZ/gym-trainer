@@ -173,3 +173,39 @@ describe('progression', () => {
     expect(w.rpe).toBeLessThan(slot.rpe)
   })
 })
+
+describe('swapping an exercise', () => {
+  it('offers alternatives that share muscles and are not already in the day', async () => {
+    const { alternativesFor } = await import('../src/engine/plan')
+    const p = buildProgram(profile())
+    const day = p.days[0]
+    const first = day.slots[0].exerciseId
+    const options = alternativesFor(profile(), day, first)
+    expect(options.length).toBeGreaterThan(0)
+    expect(options.some((e) => e.id === first)).toBe(false)
+    for (const opt of options) {
+      expect(day.slots.some((s) => s.exerciseId === opt.id)).toBe(false)
+    }
+  })
+
+  it('replaces the slot with the new prescription and keeps the day length', async () => {
+    const { alternativesFor, swapSlot } = await import('../src/engine/plan')
+    const p = buildProgram(profile())
+    const day = p.days[0]
+    const target = alternativesFor(profile(), day, day.slots[0].exerciseId)[0]
+    const next = swapSlot(p, day.key, 0, target, 'intermediate', 'hypertrophy')
+    expect(next.days[0].slots).toHaveLength(day.slots.length)
+    expect(next.days[0].slots[0].exerciseId).toBe(target.id)
+    expect(next.days[1]).toEqual(p.days[1])
+  })
+
+  it('never offers an exercise the injury note removed', async () => {
+    const { alternativesFor } = await import('../src/engine/plan')
+    const p = profile({ injuries: 'إصابة قديمة في الركبة اليمنى، وأتجنب القفز.' })
+    const program = buildProgram(p)
+    const day = program.days[1]
+    const options = alternativesFor(p, day, day.slots[0].exerciseId)
+    expect(options.some((e) => e.id === 'bulgarian-split-squat')).toBe(false)
+    expect(options.some((e) => e.id === 'walking-lunge')).toBe(false)
+  })
+})

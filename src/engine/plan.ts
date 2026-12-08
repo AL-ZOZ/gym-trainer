@@ -1,6 +1,6 @@
 import { ALL_EXERCISES } from '../data/exercises'
 import type { Exercise, Level, MuscleId } from '../data/types'
-import type { Profile } from '../data/profile'
+import type { Goal, Profile } from '../data/profile'
 import { chooseSplit, type DayTemplate } from './split'
 import { avoidedFor, filterExercises } from './injury'
 import { defaultGoal, defaultLevel, prescriptionFor, slotMinutes } from './prescription'
@@ -218,4 +218,58 @@ export function musclesTrained(day: ProgramDay, pool: Exercise[] = ALL_EXERCISES
     for (const m of ex.primary) out.add(m)
   }
   return [...out]
+}
+
+// Alternatives for a swap: same muscles, available equipment, not already in the
+// day, and never one the injury rules removed.
+export function alternativesFor(
+  profile: Profile,
+  day: ProgramDay,
+  exerciseId: string,
+  limit = 6,
+): Exercise[] {
+  const pool = candidatesFor(profile)
+  const current = pool.find((e) => e.id === exerciseId)
+  if (!current) return []
+  const inDay = new Set(day.slots.map((s) => s.exerciseId))
+  return pool
+    .filter((e) => e.id !== exerciseId && !inDay.has(e.id))
+    .map((e) => {
+      let overlap = 0
+      for (const m of e.primary) if (current.primary.includes(m)) overlap += 2
+      for (const m of current.secondary) if (e.primary.includes(m)) overlap += 1
+      for (const m of e.secondary) if (current.primary.includes(m)) overlap += 1
+      if (e.mechanics === current.mechanics) overlap += 0.5
+      if (e.category === current.category) overlap += 0.5
+      return { e, overlap }
+    })
+    .filter((x) => x.overlap > 0)
+    .sort((a, b) => b.overlap - a.overlap)
+    .slice(0, limit)
+    .map((x) => x.e)
+}
+
+export function swapSlot(
+  program: Program,
+  dayKey: string,
+  slotIndex: number,
+  replacement: Exercise,
+  level: Level,
+  goal: Goal,
+): Program {
+  return {
+    ...program,
+    days: program.days.map((d) =>
+      d.key !== dayKey
+        ? d
+        : {
+            ...d,
+            slots: d.slots.map((slot, i) =>
+              i !== slotIndex
+                ? slot
+                : { exerciseId: replacement.id, ...prescriptionFor(goal, level, replacement.mechanics) },
+            ),
+          },
+    ),
+  }
 }

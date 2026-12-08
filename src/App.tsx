@@ -56,6 +56,12 @@ export default function App() {
     setEditing(false)
   }
 
+  const handleDays = async (days: number) => {
+    if (!profile) return
+    const saved = await saveProfile({ ...profile, daysPerWeek: days })
+    setProfile(saved)
+  }
+
   const handleReset = async () => {
     await clearProfile()
     setProfile(null)
@@ -110,6 +116,7 @@ export default function App() {
             profile={profile}
             onOpenLibrary={() => setTab('library')}
             onStartDay={(day) => setSessionDay(day)}
+            onDaysChange={(days) => void handleDays(days)}
           />
         )}
         {tab === 'library' && <Library onOpen={setOpen} />}
