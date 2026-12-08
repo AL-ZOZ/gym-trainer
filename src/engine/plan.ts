@@ -143,6 +143,38 @@ function buildDay(
     if (spare) slots[spare.i] = slot
   }
 
+  // Every training day ends with direct core work unless the day is a push day,
+  // where the time is better spent on pressing volume. Core replaces the weakest
+  // slot that is not carrying the day's coverage, so the session stays in budget.
+  const hasCore = slots.some((s) => byId(s.exerciseId)?.category === 'core')
+  if (!hasCore && day.key !== 'push') {
+    const corePick = ranked.find(
+      (e) => e.category === 'core' && !slots.some((s) => s.exerciseId === e.id),
+    )
+    if (corePick) {
+      const coreSlot: Slot = { exerciseId: corePick.id, ...prescriptionFor(goal, level, corePick.mechanics) }
+      const nowCovered = primaryOf(slots)
+      const spare = slots
+        .map((s, i) => ({ i, s }))
+        .filter(({ i }) => {
+          const after = primaryOf(slots.filter((_, idx) => idx !== i))
+          return [...nowCovered].every((m) => !day.focus.includes(m) || after.has(m))
+        })
+        .sort((a, b) => {
+          const ea = byId(a.s.exerciseId)
+          const eb = byId(b.s.exerciseId)
+          return (ea ? score(ea, day, used, seed) : 0) - (eb ? score(eb, day, used, seed) : 0)
+        })[0]
+      if (spare) {
+        total -= slotMinutes(slots[spare.i], level)
+        slots[spare.i] = coreSlot
+        total += slotMinutes(coreSlot, level)
+      } else if (slots.length < MAX_EXERCISES && total + slotMinutes(coreSlot, level) <= budget) {
+        slots.push(coreSlot)
+      }
+    }
+  }
+
   for (const s of slots) used.add(s.exerciseId)
   return { key: day.key, nameEn: day.nameEn, nameAr: day.nameAr, focus: day.focus, slots }
 }
