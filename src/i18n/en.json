@@ -167,5 +167,20 @@
   "dash.planDays": "Training days",
   "session.rest": "Rest",
   "session.skipRest": "Skip",
-  "session.lastTime": "Last time: {{sets}}"
+  "session.lastTime": "Last time: {{sets}}",
+  "count.sessions_one": "1 session",
+  "count.sessions_two": "2 sessions",
+  "count.sessions_few": "{{count}} sessions",
+  "count.sessions_many": "{{count}} sessions",
+  "count.sessions_other": "{{count}} sessions",
+  "count.sessions_zero": "no sessions",
+  "ex.historyTitle": "My history",
+  "ex.historyEmpty": "No history for this exercise yet. Log your first set and it shows up here.",
+  "ex.bestSet": "Best set",
+  "ex.e1rm": "Est. 1RM (kg)",
+  "ex.totalVolume": "Total volume (kg)",
+  "ex.recentSessions": "Recent sessions",
+  "ex.trendUp": "Up {{kg}} kg on estimated max since your first session",
+  "ex.trendFlat": "Holding steady since your first session",
+  "ex.trendDown": "Down {{kg}} kg from your first session"
 }

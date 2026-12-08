@@ -1,14 +1,51 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Pill } from '../components/ui'
+import { Pill, Stat } from '../components/ui'
 import { MUSCLE_BY_ID } from '../data/muscles'
 import type { Exercise } from '../data/types'
+import { loadLogs } from '../db/repo'
+import { countLabel } from '../i18n/count'
+import {
+  exerciseHistory,
+  metricOf,
+  personalBest,
+  totalVolume,
+  trendSinceFirst,
+  type HistoryPoint,
+} from '../engine/history'
 
 export default function ExerciseDetail({ exercise, onClose }: { exercise: Exercise; onClose: () => void }) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
   const e = exercise
+  const [points, setPoints] = useState<HistoryPoint[] | null>(null)
+
+  useEffect(() => {
+    let alive = true
+    void loadLogs().then((logs) => {
+      if (alive) setPoints(exerciseHistory(logs, e.id))
+    })
+    return () => {
+      alive = false
+    }
+  }, [e.id])
+
   const primary = e.primary.map((m) => MUSCLE_BY_ID[m])
   const secondary = e.secondary.map((m) => MUSCLE_BY_ID[m])
+
+
+  const fmtDate = (iso: string) =>
+    new Date(iso).toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+
+  const shortDate = (iso: string) => new Date(iso).toLocaleDateString(ar ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'numeric' })
+
+  const trendText = () => {
+    if (!points || points.length < 2) return ''
+    const delta = trendSinceFirst(points)
+    if (delta === null) return ''
+    if (Math.abs(delta) < 0.05) return t('ex.trendFlat')
+    return t(delta > 0 ? 'ex.trendUp' : 'ex.trendDown', { kg: Math.abs(delta) })
+  }
 
   return (
     <div className="sheet">
@@ -53,6 +90,61 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
               </>
             )}
             <p className="note">{t('ex.estimateNote')}</p>
+          </div>
+
+          <div className="card">
+            <div className="row between">
+              <h3>{t('ex.historyTitle')}</h3>
+              {points && points.length > 0 ? <Pill>{countLabel(t, 'count.sessions', points.length)}</Pill> : null}
+            </div>
+            {points === null ? null : points.length === 0 ? (
+              <p className="sub">{t('ex.historyEmpty')}</p>
+            ) : (
+              <>
+                <div className="stats three">
+                  <Stat
+                    value={
+                      <span dir="ltr">
+                        {personalBest(points)!.bestWeightKg || '-'}×{personalBest(points)!.bestReps}
+                      </span>
+                    }
+                    label={t('ex.bestSet')}
+                  />
+                  <Stat value={personalBest(points)!.e1rm || '-'} label={t('ex.e1rm')} />
+                  <Stat value={totalVolume(points)} label={t('ex.totalVolume')} />
+                </div>
+                <div className="hist-bars">
+                  {(() => {
+                    const recent = points.slice(-8)
+                    const max = Math.max(...recent.map(metricOf), 1)
+                    return recent.map((p, i) => (
+                      <div className="hist-bar" key={p.date} title={`${fmtDate(p.date)} · ${Math.round(metricOf(p) * 10) / 10}`}>
+                        <div
+                          className={`hist-bar-fill${i === recent.length - 1 ? '' : ' dim'}`}
+                          style={{ height: `${Math.max(6, Math.round((metricOf(p) / max) * 64))}px` }}
+                        />
+                        <span className="hist-bar-label">{shortDate(p.date)}</span>
+                      </div>
+                    ))
+                  })()}
+                </div>
+                <h3 style={{ marginTop: 10 }}>{t('ex.recentSessions')}</h3>
+                {[...points]
+                  .reverse()
+                  .slice(0, 3)
+                  .map((p) => (
+                    <div className="hist-row" key={p.date}>
+                      <span className="hist-date">{fmtDate(p.date)}</span>
+                      <span className="hist-figures">
+                        {countLabel(t, 'count.sets', p.sets)} ·{' '}
+                        <span dir="ltr">{p.bestWeightKg ? `${p.bestWeightKg}×${p.bestReps}` : `${p.bestReps}`}</span> · {p.volumeKg}{' '}
+                        {t('field.weightUnit')}
+                      </span>
+                    </div>
+                  ))}
+                {trendText() ? <p className="note dim hist-trend">{trendText()}</p> : null}
+              </>
+            )}
           </div>
 
           <div className="card">

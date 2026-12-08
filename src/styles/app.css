@@ -391,4 +391,17 @@ input[type='number']::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+input[type='number'] { appearance: textfield; -moz-appearance: textfield; -webkit-appearance: none; }
+
+/* per-exercise history */
+.hist-bars { display: flex; align-items: flex-end; gap: 6px; margin: 12px 0 2px; }
+.hist-bar { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 0; }
+.hist-bar-fill { background: var(--accent, #b6f24a); border-radius: 6px 6px 2px 2px; min-height: 4px; }
+.hist-bar-fill.dim { opacity: 0.45; }
+.hist-bar-label { font-size: 10px; text-align: center; opacity: 0.65; white-space: nowrap; overflow: hidden; }
+.hist-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
+.hist-row:first-of-type { border-top: 0; }
+.hist-row .hist-date { opacity: 0.8; }
+.hist-row .hist-figures { opacity: 0.95; font-variant-numeric: tabular-nums; }
+.hist-trend { margin-top: 8px; }
+.stats.three { grid-template-columns: repeat(3, 1fr); }

@@ -179,5 +179,20 @@
   "dash.planDays": "أيام التدريب",
   "session.rest": "راحة",
   "session.skipRest": "تخطي",
-  "session.lastTime": "آخر مرة: {{sets}}"
+  "session.lastTime": "آخر مرة: {{sets}}",
+  "count.sessions_one": "جلسة واحدة",
+  "count.sessions_two": "جلستين",
+  "count.sessions_few": "{{count}} جلسات",
+  "count.sessions_many": "{{count}} جلسة",
+  "count.sessions_other": "{{count}} جلسة",
+  "count.sessions_zero": "مفيش جلسات",
+  "ex.historyTitle": "سجلي في التمرين ده",
+  "ex.historyEmpty": "لسه مفيش سجل للتمرين ده. أول مجموعة تسجلها هتظهر هنا.",
+  "ex.bestSet": "أفضل مجموعة",
+  "ex.e1rm": "أقصى تقديري (كجم)",
+  "ex.totalVolume": "إجمالي الحمولة (كجم)",
+  "ex.recentSessions": "آخر الجلسات",
+  "ex.trendUp": "زيادة {{kg}} كجم في الأقصى التقديري من أول جلسة",
+  "ex.trendFlat": "مستوى ثابت من أول جلسة",
+  "ex.trendDown": "أقل بـ {{kg}} كجم من أول جلسة"
 }
