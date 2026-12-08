@@ -80,6 +80,25 @@ export default function TodayPlan({ profile }: { profile: Profile }) {
       ) : (
         <p className="sub">{t('dash.planRestBody')}</p>
       )}
+      <details className="week">
+        <summary>{t('dash.planWeek')}</summary>
+        <p className="sub">{t('dash.planWeekLine', { n: program.days.length })}</p>
+        <ul className="plan-list">
+          {program.days.map((d, i) => (
+            <li key={`${d.key}-${i}`} className={`plan-row week-row${i === index ? ' is-today' : ''}`}>
+              <span className="plan-name">{ar ? d.nameAr : d.nameEn}</span>
+              <span className="plan-dose">
+                {i === index ? `${t('dash.planToday')} · ` : ''}
+                {t('dash.planExercises', { n: d.slots.length })}
+              </span>
+              <span className="plan-rest">
+                {t('dash.planMinutes', { n: estimateProgramMinutes(d, profile.experience ?? 'beginner') })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
+
       {program.avoided.length > 0 ? (
         <p className="note">
           {t('dash.planAvoided', {

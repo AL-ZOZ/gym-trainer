@@ -138,5 +138,8 @@
   "dash.planRestBody": "النهارده راحة. مشي خفيف وتمدد كفاية.",
   "dash.planRestSec": "راحة {{sec}} ث",
   "dash.planSets": "{{sets}} × {{reps}}",
-  "dash.planAvoided": "شيلت تمارين بسبب ملاحظاتك: {{list}}"
+  "dash.planAvoided": "شيلت تمارين بسبب ملاحظاتك: {{list}}",
+  "dash.planWeek": "الأسبوع كله",
+  "dash.planToday": "النهارده",
+  "dash.planWeekLine": "{{n}} أيام تدريب"
 }

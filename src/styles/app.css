@@ -329,3 +329,7 @@ textarea.input { min-height: 74px; resize: vertical; line-height: 1.5; }
 .plan-dose { font-size: 13px; color: var(--text-dim); white-space: nowrap; }
 .plan-rest { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
 .btn.ghost { background: transparent; border: 1px solid var(--line-strong); color: var(--text-dim); }
+
+.week { margin-top: 12px; }
+.week summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text-dim); }
+.week-row.is-today { border-color: var(--accent, #b6f24a); }

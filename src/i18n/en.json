@@ -138,5 +138,8 @@
   "dash.planRestBody": "Rest day today. A light walk and some stretching is enough.",
   "dash.planRestSec": "rest {{sec}}s",
   "dash.planSets": "{{sets}} × {{reps}}",
-  "dash.planAvoided": "Left out because of your notes: {{list}}"
+  "dash.planAvoided": "Left out because of your notes: {{list}}",
+  "dash.planWeek": "The full week",
+  "dash.planToday": "Today",
+  "dash.planWeekLine": "{{n}} training days"
 }
