@@ -6,6 +6,8 @@ import type { ProgramDay } from '../engine/types'
 import {
   doneSets,
   finishSession,
+  formatClock,
+  historyLine,
   previousFor,
   startSession,
   suggestNext,
@@ -22,6 +24,19 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
   const [previous, setPrevious] = useState<Record<string, ReturnType<typeof previousFor>>>({})
   const [saved, setSaved] = useState<SessionLog | null>(null)
   const [startedAt] = useState(() => Date.now())
+  const [restUntil, setRestUntil] = useState<number | null>(null)
+  const [now, setNow] = useState(() => Date.now())
+
+  useEffect(() => {
+    if (restUntil === null) return
+    const id = window.setInterval(() => setNow(Date.now()), 500)
+    return () => window.clearInterval(id)
+  }, [restUntil])
+
+  const restLeft = restUntil === null ? 0 : Math.max(0, Math.round((restUntil - now) / 1000))
+  useEffect(() => {
+    if (restUntil !== null && restLeft === 0 && now > restUntil) setRestUntil(null)
+  }, [restLeft, restUntil, now])
 
   useEffect(() => {
     void loadLogs().then((logs) => {
@@ -105,6 +120,11 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
                 weight: suggestion.weightKg ?? '-',
               })}
             </p>
+            {previous[slot.exerciseId] && previous[slot.exerciseId]!.length > 0 ? (
+              <p className="note dim">
+                {t('session.lastTime', { sets: historyLine(previous[slot.exerciseId]!) })}
+              </p>
+            ) : null}
             <ul className="set-list">
               {entry?.sets.map((set, i) => (
                 <li key={i} className={`set-row${set.done ? ' is-done' : ''}`}>
@@ -134,7 +154,13 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
                   <button
                     type="button"
                     className={`btn tiny${set.done ? ' is-done' : ''}`}
-                    onClick={() => patch(slot.exerciseId, i, { done: !set.done })}
+                    onClick={() => {
+                      patch(slot.exerciseId, i, { done: !set.done })
+                      if (!set.done) {
+                        setNow(Date.now())
+                        setRestUntil(Date.now() + slot.restSec * 1000)
+                      }
+                    }}
                   >
                     {set.done ? t('session.doneMark') : t('session.done')}
                   </button>
@@ -144,6 +170,17 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
           </Card>
         )
       })}
+
+      {restUntil !== null && restLeft > 0 ? (
+        <div className="rest-bar">
+          <span>
+            {t('session.rest')} {formatClock(restLeft)}
+          </span>
+          <button type="button" className="btn tiny" onClick={() => setRestUntil(null)}>
+            {t('session.skipRest')}
+          </button>
+        </div>
+      ) : null}
 
       <button type="button" className="btn" onClick={() => void finish()}>
         {t('session.finish')}

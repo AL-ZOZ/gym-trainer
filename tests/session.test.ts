@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { ProgramDay } from '../src/engine/types'
 import {
+  formatClock,
+  historyLine,
   completedEntries,
   finishSession,
   previousFor,
@@ -94,5 +96,19 @@ describe('suggestions from the last log', () => {
     const prev = previousFor(logs, 'barbell-bench-press')
     expect(prev).not.toBeNull()
     expect(prev?.[0].reps).toBe(9)
+  })
+})
+
+describe('rest clock and history', () => {
+  it('formats the rest countdown as m:ss', () => {
+    expect(formatClock(0)).toBe('0:00')
+    expect(formatClock(45)).toBe('0:45')
+    expect(formatClock(120)).toBe('2:00')
+    expect(formatClock(-5)).toBe('0:00')
+  })
+
+  it('writes the last session as weight x reps', () => {
+    expect(historyLine([{ reps: 10, weightKg: 60, done: true }, { reps: 9, weightKg: 60, done: true }])).toBe('60×10 · 60×9')
+    expect(historyLine([{ reps: 12, weightKg: null, done: true }])).toBe('12')
   })
 })

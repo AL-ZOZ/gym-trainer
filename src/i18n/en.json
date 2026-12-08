@@ -164,5 +164,8 @@
   "dash.planSwap": "Swap",
   "dash.planSwapTitle": "Pick another exercise",
   "dash.planCancel": "Cancel",
-  "dash.planDays": "Training days"
+  "dash.planDays": "Training days",
+  "session.rest": "Rest",
+  "session.skipRest": "Skip",
+  "session.lastTime": "Last time: {{sets}}"
 }

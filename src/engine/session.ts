@@ -93,3 +93,14 @@ export function suggestNext(slot: Slot, previous: SetLog[] | null): Suggestion {
   }
   return { text: 'addRep', reps: Math.min(slot.repsHigh, top + 1), weightKg: weight > 0 ? weight : null }
 }
+
+export function formatClock(seconds: number): string {
+  const total = Math.max(0, Math.round(seconds))
+  const m = Math.floor(total / 60)
+  const sec = total % 60
+  return `${m}:${sec.toString().padStart(2, '0')}`
+}
+
+export function historyLine(sets: SetLog[]): string {
+  return sets.map((s) => (s.weightKg ? `${s.weightKg}×${s.reps}` : `${s.reps}`)).join(' · ')
+}

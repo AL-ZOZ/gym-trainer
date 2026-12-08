@@ -176,5 +176,8 @@
   "dash.planSwap": "تبديل",
   "dash.planSwapTitle": "اختار تمرين تاني",
   "dash.planCancel": "إلغاء",
-  "dash.planDays": "أيام التدريب"
+  "dash.planDays": "أيام التدريب",
+  "session.rest": "راحة",
+  "session.skipRest": "تخطي",
+  "session.lastTime": "آخر مرة: {{sets}}"
 }

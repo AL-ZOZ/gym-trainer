@@ -368,3 +368,27 @@ textarea.input { min-height: 74px; resize: vertical; line-height: 1.5; }
 .days-stepper { display: flex; align-items: center; gap: 10px; }
 
 .plan-row .btn.tiny { padding: 6px 10px; font-size: 12px; justify-self: end; }
+
+.rest-bar {
+  position: sticky;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--accent, #b6f24a);
+  color: #10130c;
+  font-weight: 700;
+  font-size: 15px;
+}
+.rest-bar .btn.tiny { background: rgba(0,0,0,0.15); border-color: transparent; color: #10130c; }
+.note.dim { opacity: 0.75; }
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
