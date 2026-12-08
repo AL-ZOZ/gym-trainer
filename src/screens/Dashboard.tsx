@@ -4,13 +4,16 @@ import { ALL_EXERCISES, coveredMuscles } from '../data/exercises'
 import { MUSCLES, MUSCLE_BY_ID } from '../data/muscles'
 import { bmi, type Profile } from '../data/profile'
 import TodayPlan from './TodayPlan'
+import type { ProgramDay } from '../engine/types'
 
 export default function Dashboard({
   profile,
   onOpenLibrary,
+  onStartDay,
 }: {
   profile: Profile
   onOpenLibrary: () => void
+  onStartDay: (day: ProgramDay) => void
 }) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
@@ -32,7 +35,7 @@ export default function Dashboard({
         <Stat value={profile.sessionMinutes ?? '-'} label={t('dash.stats.session')} />
       </div>
 
-      <TodayPlan profile={profile} />
+      <TodayPlan profile={profile} onStart={onStartDay} />
 
       <Card>
         <div className="row between">

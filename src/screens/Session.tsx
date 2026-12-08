@@ -1,0 +1,149 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Card, Pill } from '../components/ui'
+import { EXERCISE_BY_ID } from '../data/exercises'
+import type { ProgramDay } from '../engine/types'
+import {
+  doneSets,
+  finishSession,
+  previousFor,
+  startSession,
+  suggestNext,
+  type EntryLog,
+  type SessionLog,
+} from '../engine/session'
+import { loadLogs, saveLog } from '../db/repo'
+
+export default function Session({ day, onClose }: { day: ProgramDay; onClose: () => void }) {
+  const { t, i18n } = useTranslation()
+  const ar = i18n.language === 'ar'
+  const [entries, setEntries] = useState<EntryLog[]>(() => startSession(day))
+  const [previous, setPrevious] = useState<Record<string, ReturnType<typeof previousFor>>>({})
+  const [saved, setSaved] = useState<SessionLog | null>(null)
+  const [startedAt] = useState(() => Date.now())
+
+  useEffect(() => {
+    void loadLogs().then((logs) => {
+      const map: Record<string, ReturnType<typeof previousFor>> = {}
+      for (const slot of day.slots) map[slot.exerciseId] = previousFor(logs, slot.exerciseId)
+      setPrevious(map)
+    })
+  }, [day])
+
+  const totalSets = useMemo(() => entries.reduce((n, e) => n + e.sets.length, 0), [entries])
+  const done = useMemo(() => entries.reduce((n, e) => n + doneSets(e), 0), [entries])
+
+  const patch = (exerciseId: string, index: number, next: Partial<{ reps: number; weightKg: number | null; done: boolean }>) => {
+    setEntries((list) =>
+      list.map((entry) =>
+        entry.exerciseId !== exerciseId
+          ? entry
+          : {
+              ...entry,
+              sets: entry.sets.map((s, i) => (i === index ? { ...s, ...next } : s)),
+            },
+      ),
+    )
+  }
+
+  const finish = async () => {
+    const minutes = (Date.now() - startedAt) / 60000
+    const log = finishSession(day.key, entries, minutes)
+    await saveLog(log)
+    setSaved(log)
+  }
+
+  if (saved) {
+    const sets = saved.entries.reduce((n, e) => n + e.sets.length, 0)
+    return (
+      <div className="app">
+      <main className="screen">
+        <Card>
+          <h1>{t('session.saved')}</h1>
+          <p className="sub">
+            {t('session.summaryLine', { sets, volume: saved.volumeKg, min: saved.minutes })}
+          </p>
+          <button type="button" className="btn" onClick={onClose}>
+            {t('session.close')}
+          </button>
+        </Card>
+      </main>
+      </div>
+    )
+  }
+
+  return (
+    <div className="app">
+    <main className="screen">
+      <div className="row between">
+        <h1>{ar ? day.nameAr : day.nameEn}</h1>
+        <button type="button" className="btn ghost" onClick={onClose}>
+          {t('session.exit')}
+        </button>
+      </div>
+      <p className="sub">{t('session.progress', { done, total: totalSets })}</p>
+
+      {day.slots.map((slot) => {
+        const ex = EXERCISE_BY_ID[slot.exerciseId]
+        if (!ex) return null
+        const entry = entries.find((e) => e.exerciseId === slot.exerciseId)
+        const suggestion = suggestNext(slot, previous[slot.exerciseId] ?? null)
+        return (
+          <Card key={slot.exerciseId}>
+            <div className="row between">
+              <h2>{ar ? ex.nameAr : ex.nameEn}</h2>
+              <Pill>{t('dash.planSets', { sets: slot.sets, reps: `${slot.repsLow}-${slot.repsHigh}` })}</Pill>
+            </div>
+            <p className="note">
+              {t(`session.suggest.${suggestion.text}`, {
+                reps: suggestion.reps,
+                weight: suggestion.weightKg ?? '-',
+              })}
+            </p>
+            <ul className="set-list">
+              {entry?.sets.map((set, i) => (
+                <li key={i} className={`set-row${set.done ? ' is-done' : ''}`}>
+                  <span className="set-index">{i + 1}</span>
+                  <input
+                    className="input set-input"
+                    type="number"
+                    inputMode="numeric"
+                    aria-label={t('session.reps')}
+                    placeholder={t('session.reps')}
+                    value={set.reps === 0 ? '' : set.reps}
+                    onChange={(e) => patch(slot.exerciseId, i, { reps: Number(e.target.value) || 0 })}
+                  />
+                  <input
+                    className="input set-input"
+                    type="number"
+                    inputMode="decimal"
+                    aria-label={t('session.weight')}
+                    placeholder={t('session.weight')}
+                    value={set.weightKg ?? ''}
+                    onChange={(e) =>
+                      patch(slot.exerciseId, i, {
+                        weightKg: e.target.value === '' ? null : Number(e.target.value),
+                      })
+                    }
+                  />
+                  <button
+                    type="button"
+                    className={`btn tiny${set.done ? ' is-done' : ''}`}
+                    onClick={() => patch(slot.exerciseId, i, { done: !set.done })}
+                  >
+                    {set.done ? t('session.doneMark') : t('session.done')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )
+      })}
+
+      <button type="button" className="btn" onClick={() => void finish()}>
+        {t('session.finish')}
+      </button>
+    </main>
+    </div>
+  )
+}

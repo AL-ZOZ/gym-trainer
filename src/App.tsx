@@ -10,6 +10,8 @@ import Dashboard from './screens/Dashboard'
 import Library from './screens/Library'
 import ExerciseDetail from './screens/ExerciseDetail'
 import ProfileScreen from './screens/Profile'
+import Session from './screens/Session'
+import type { ProgramDay } from './engine/types'
 
 type Tab = 'home' | 'library' | 'profile'
 
@@ -20,6 +22,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('home')
   const [editing, setEditing] = useState(false)
   const [open, setOpen] = useState<Exercise | null>(null)
+  const [sessionDay, setSessionDay] = useState<ProgramDay | null>(null)
 
   useEffect(() => {
     void (async () => {
@@ -81,6 +84,10 @@ export default function App() {
     )
   }
 
+  if (sessionDay) {
+    return <Session day={sessionDay} onClose={() => setSessionDay(null)} />
+  }
+
   if (open) {
     return <ExerciseDetail exercise={open} onClose={() => setOpen(null)} />
   }
@@ -98,7 +105,13 @@ export default function App() {
           </button>
         </header>
 
-        {tab === 'home' && <Dashboard profile={profile} onOpenLibrary={() => setTab('library')} />}
+        {tab === 'home' && (
+          <Dashboard
+            profile={profile}
+            onOpenLibrary={() => setTab('library')}
+            onStartDay={(day) => setSessionDay(day)}
+          />
+        )}
         {tab === 'library' && <Library onOpen={setOpen} />}
         {tab === 'profile' && (
           <ProfileScreen

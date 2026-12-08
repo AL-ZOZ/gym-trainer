@@ -141,5 +141,20 @@
   "dash.planAvoided": "Left out because of your notes: {{list}}",
   "dash.planWeek": "The full week",
   "dash.planToday": "Today",
-  "dash.planWeekLine": "{{n}} training days"
+  "dash.planWeekLine": "{{n}} training days",
+  "dash.planStart": "Start session",
+  "session.progress": "{{done}} of {{total}} sets",
+  "session.reps": "Reps",
+  "session.weight": "kg",
+  "session.done": "Done",
+  "session.doneMark": "Done ✓",
+  "session.finish": "Finish session",
+  "session.exit": "Back",
+  "session.saved": "Session saved",
+  "session.summaryLine": "{{sets}} sets · {{volume}} kg total · {{min}} min",
+  "session.close": "OK",
+  "session.suggest.first": "First time: start at {{reps}} reps and find your weight.",
+  "session.suggest.addRep": "Last time: add one rep, target {{reps}}.",
+  "session.suggest.addLoad": "You topped the range: add load (about {{weight}} kg) and start at {{reps}} reps.",
+  "session.suggest.hold": "Hold the weight and add one rep."
 }

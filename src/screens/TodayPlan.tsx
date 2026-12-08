@@ -4,10 +4,10 @@ import { Card, Pill } from '../components/ui'
 import { EXERCISE_BY_ID } from '../data/exercises'
 import type { Profile } from '../data/profile'
 import { buildProgram, dayIndexFor, estimateProgramMinutes } from '../engine/plan'
-import type { Program } from '../engine/types'
+import type { Program, ProgramDay } from '../engine/types'
 import { loadProgram, saveProgram } from '../db/repo'
 
-export default function TodayPlan({ profile }: { profile: Profile }) {
+export default function TodayPlan({ profile, onStart }: { profile: Profile; onStart: (day: ProgramDay) => void }) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
   const [program, setProgram] = useState<Program | null>(null)
@@ -61,6 +61,9 @@ export default function TodayPlan({ profile }: { profile: Profile }) {
             <Pill tone="accent">{t('dash.planMinutes', { n: estimateProgramMinutes(day, profile.experience ?? 'beginner') })}</Pill>
           </div>
           <p className="sub">{t('dash.planExercises', { n: day.slots.length })}</p>
+          <button type="button" className="btn" onClick={() => onStart(day)}>
+            {t('dash.planStart')}
+          </button>
           <ul className="plan-list">
             {day.slots.map((slot) => {
               const ex = EXERCISE_BY_ID[slot.exerciseId]

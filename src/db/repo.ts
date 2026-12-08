@@ -1,6 +1,7 @@
 import { db } from './db'
 import { EMPTY_PROFILE, type Profile } from '../data/profile'
 import type { Program } from '../engine/types'
+import type { SessionLog } from '../engine/session'
 
 export async function loadProfile(): Promise<Profile | null> {
   const row = await db.profiles.get('current')
@@ -43,4 +44,13 @@ export async function saveProgram(p: Program): Promise<Program> {
 
 export async function clearProgram(): Promise<void> {
   await db.programs.clear()
+}
+
+export async function saveLog(log: SessionLog): Promise<SessionLog> {
+  await db.logs.put(log)
+  return log
+}
+
+export async function loadLogs(): Promise<SessionLog[]> {
+  return db.logs.orderBy('date').reverse().toArray()
 }

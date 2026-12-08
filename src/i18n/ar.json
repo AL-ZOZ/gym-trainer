@@ -141,5 +141,20 @@
   "dash.planAvoided": "شيلت تمارين بسبب ملاحظاتك: {{list}}",
   "dash.planWeek": "الأسبوع كله",
   "dash.planToday": "النهارده",
-  "dash.planWeekLine": "{{n}} أيام تدريب"
+  "dash.planWeekLine": "{{n}} أيام تدريب",
+  "dash.planStart": "ابدأ الجلسة",
+  "session.progress": "{{done}} من {{total}} مجموعة",
+  "session.reps": "عدة",
+  "session.weight": "وزن",
+  "session.done": "خلصت",
+  "session.doneMark": "تم ✓",
+  "session.finish": "أنهي الجلسة",
+  "session.exit": "رجوع",
+  "session.saved": "تم حفظ الجلسة",
+  "session.summaryLine": "{{sets}} مجموعة · {{volume}} كجم إجمالي · {{min}} دقيقة",
+  "session.close": "تمام",
+  "session.suggest.first": "أول مرة: ابدأ بـ {{reps}} عدة وقيس وزنك.",
+  "session.suggest.addRep": "آخر مرة: زوّد عدة واحدة، الهدف {{reps}} عدة.",
+  "session.suggest.addLoad": "قفلت المدى كله: زوّد الوزن (حوالي {{weight}} كجم) وابدأ من {{reps}} عدة.",
+  "session.suggest.hold": "ثبّت الوزن وزوّد عدة واحدة."
 }
