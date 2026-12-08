@@ -1,5 +1,5 @@
-const CACHE = 'gym-trainer-v1'
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-maskable.svg', './fonts/cairo.css']
+const CACHE = 'gym-trainer-v2'
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-maskable.svg', './fonts/noto-arabic.css', './fonts/noto-arabic-arabic.woff2', './fonts/noto-arabic-latin.woff2', './fonts/noto-arabic-latin-ext.woff2']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

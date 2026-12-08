@@ -41,3 +41,10 @@ cd android && ./gradlew assembleDebug
 - `src/screens/` onboarding, dashboard, library, exercise detail, profile
 - `android/` Capacitor Android project
 - `.github/workflows/` APK build and web deploy
+
+## Credits and licenses
+
+- Exercise data: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense), curated and translated here.
+- Anatomical models (planned): [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) (CC BY) and [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) (CC BY-SA 4.0).
+- Typeface: [Noto Sans Arabic](https://fonts.google.com/noto/specimen/Noto+Sans+Arabic) (SIL Open Font License), self-hosted.
+- Reference for training concepts only: Delavier, *Strength Training Anatomy* (2nd ed.). No text, page or illustration from the book is reproduced; all visuals here are original.
