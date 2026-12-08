@@ -1,0 +1,120 @@
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { BottomNav } from './components/ui'
+import { applyLang, type Lang } from './i18n'
+import { loadLanguage, loadProfile, saveLanguage, saveProfile, clearProfile } from './db/repo'
+import { EMPTY_PROFILE, type Profile } from './data/profile'
+import type { Exercise } from './data/types'
+import Onboarding from './screens/Onboarding'
+import Dashboard from './screens/Dashboard'
+import Library from './screens/Library'
+import ExerciseDetail from './screens/ExerciseDetail'
+import ProfileScreen from './screens/Profile'
+
+type Tab = 'home' | 'library' | 'profile'
+
+export default function App() {
+  const { t } = useTranslation()
+  const [ready, setReady] = useState(false)
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [tab, setTab] = useState<Tab>('home')
+  const [editing, setEditing] = useState(false)
+  const [open, setOpen] = useState<Exercise | null>(null)
+
+  useEffect(() => {
+    void (async () => {
+      const lang = await loadLanguage()
+      if (lang) applyLang(lang)
+      const p = await loadProfile()
+      if (p) {
+        setProfile(p)
+        applyLang(p.language)
+      }
+      setReady(true)
+    })()
+  }, [])
+
+  const handleLang = (lang: Lang) => {
+    applyLang(lang)
+    void saveLanguage(lang)
+    setProfile((p) => {
+      if (!p) return p
+      const next = { ...p, language: lang }
+      void saveProfile(next)
+      return next
+    })
+  }
+
+  const handleSave = async (p: Profile) => {
+    const saved = await saveProfile(p)
+    applyLang(saved.language)
+    await saveLanguage(saved.language)
+    setProfile(saved)
+    setEditing(false)
+  }
+
+  const handleReset = async () => {
+    await clearProfile()
+    setProfile(null)
+    setEditing(false)
+    setTab('home')
+  }
+
+  if (!ready) {
+    return (
+      <div className="app">
+        <p className="sub" style={{ marginTop: 40 }}>
+          {t('common.loading')}
+        </p>
+      </div>
+    )
+  }
+
+  if (!profile || editing) {
+    return (
+      <Onboarding
+        initial={profile ?? { ...EMPTY_PROFILE, language: 'ar' }}
+        editing={editing}
+        onSave={handleSave}
+        onLang={handleLang}
+      />
+    )
+  }
+
+  if (open) {
+    return <ExerciseDetail exercise={open} onClose={() => setOpen(null)} />
+  }
+
+  return (
+    <>
+      <div className="app">
+        <header className="topbar">
+          <div className="brand">
+            <span className="brand-name">{t('app.name')}</span>
+            <span className="brand-tag">{t('app.tagline')}</span>
+          </div>
+          <button type="button" dir="auto" className="lang-btn" onClick={() => handleLang(profile.language === 'ar' ? 'en' : 'ar')}>
+            {profile.language === 'ar' ? 'EN' : 'عربي'}
+          </button>
+        </header>
+
+        {tab === 'home' && <Dashboard profile={profile} onOpenLibrary={() => setTab('library')} />}
+        {tab === 'library' && <Library onOpen={setOpen} />}
+        {tab === 'profile' && (
+          <ProfileScreen
+            profile={profile}
+            onEdit={() => setEditing(true)}
+            onLang={handleLang}
+            onReset={() => void handleReset()}
+          />
+        )}
+      </div>
+
+      <BottomNav
+        tab={tab}
+        onTab={setTab}
+        labels={{ home: t('nav.home'), library: t('nav.library'), profile: t('nav.profile') }}
+      />
+    </>
+  )
+}
