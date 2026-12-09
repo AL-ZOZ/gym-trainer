@@ -1,14 +1,33 @@
 {
  "schemaVersion": 1,
  "generatedFor": "AL-ZOZ/gym-trainer",
+ "models": [
+  {
+   "file": "anatomy.glb",
+   "triangles": 124752,
+   "vertices": 62675,
+   "bytes": 1973120,
+   "meshes": 108,
+   "licence": "CC BY 4.0"
+  },
+  {
+   "file": "anatomy-extra.glb",
+   "triangles": 13994,
+   "vertices": 7025,
+   "bytes": 219624,
+   "meshes": 10,
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
  "model": {
-  "file": "anatomy.glb",
+  "files": [
+   "anatomy.glb",
+   "anatomy-extra.glb"
+  ],
   "format": "glTF 2.0 binary",
-  "triangles": 124752,
-  "vertices": 62675,
-  "bytes": 1973120,
-  "meshes": 108,
-  "muscles": 54,
+  "triangles": 138746,
+  "vertices": 69700,
+  "muscles": 59,
   "units": "metres",
   "axes": "Y up, +Z front of the body, +X on the subject's right (their left hand is on -X)",
   "origin": "between the feet, soles at y = 0",
@@ -159,10 +178,24 @@
    }
   },
   {
+   "id": "anti_extension",
+   "label": {
+    "en": "Anti-extension (bracing)",
+    "ar": "مقاومة بسط الجذع"
+   }
+  },
+  {
    "id": "anti_rotation",
    "label": {
     "en": "Anti-rotation",
     "ar": "مقاومة الدوران"
+   }
+  },
+  {
+   "id": "core_bracing",
+   "label": {
+    "en": "Core bracing",
+    "ar": "تثبيت الجذع"
    }
   },
   {
@@ -535,6 +568,8 @@
      "ar": "الرفرفة الأمامية"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "deltoid.left",
     "deltoid.right"
@@ -615,6 +650,8 @@
      "ar": "تمرين الضغط"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "pectoralis_major.left",
     "pectoralis_major.right"
@@ -677,6 +714,8 @@
      "ar": "الضغط مع دفع إضافي"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "pectoralis_minor.left",
     "pectoralis_minor.right"
@@ -750,6 +789,8 @@
      "ar": "المرجحة على مقعد مائل"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "biceps_brachii.left",
     "biceps_brachii.right"
@@ -824,6 +865,8 @@
      "ar": "الغطس"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "triceps_brachii.left",
     "triceps_brachii.right"
@@ -885,6 +928,8 @@
      "ar": "المرجحة العكسية"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "brachialis.left",
     "brachialis.right"
@@ -954,6 +999,8 @@
      "ar": "مرجحة زوتمان"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "brachioradialis.left",
     "brachioradialis.right"
@@ -1014,6 +1061,8 @@
      "ar": "السحب بقبضة ضيقة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "coracobrachialis.left",
     "coracobrachialis.right"
@@ -1092,6 +1141,8 @@
      "ar": "الرفرفة على شكل حرف Y"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "trapezius.left",
     "trapezius.right"
@@ -1158,6 +1209,8 @@
      "ar": "سحب الحبل إلى الوجه"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "rhomboid_major.left",
     "rhomboid_major.right"
@@ -1218,6 +1271,8 @@
      "ar": "السحب الأرضي الجالس"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "rhomboid_minor.left",
     "rhomboid_minor.right"
@@ -1283,6 +1338,8 @@
      "ar": "سحب الحبل إلى الوجه"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "levator_scapulae.left",
     "levator_scapulae.right"
@@ -1347,6 +1404,8 @@
      "ar": "دفع الكابل إلى الأمام"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "serratus_anterior.left",
     "serratus_anterior.right"
@@ -1416,6 +1475,8 @@
      "ar": "السحب بالذراع الممدودة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "teres_major.left",
     "teres_major.right"
@@ -1476,6 +1537,8 @@
      "ar": "التدوير الخارجي بالكابل"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "teres_minor.left",
     "teres_minor.right"
@@ -1535,6 +1598,8 @@
      "ar": "فتح الشريط المطاطي"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "infraspinatus.left",
     "infraspinatus.right"
@@ -1590,6 +1655,8 @@
      "ar": "الضغط فوق الرأس"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "supraspinatus.left",
     "supraspinatus.right"
@@ -1645,6 +1712,8 @@
      "ar": "ضغط البنش"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "subscapularis.left",
     "subscapularis.right"
@@ -1714,6 +1783,8 @@
      "ar": "التعلق على البار"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "forearm_flexors.left",
     "forearm_flexors.right"
@@ -1780,6 +1851,8 @@
      "ar": "بسط الرسغ"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "forearm_extensors.left",
     "forearm_extensors.right"
@@ -1861,6 +1934,8 @@
      "ar": "رفع الساقين معلقاً"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "external_oblique.left",
     "external_oblique.right"
@@ -1925,6 +2000,8 @@
      "ar": "السحب بالبار"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "iliocostalis.left",
     "iliocostalis.right"
@@ -1996,6 +2073,8 @@
      "ar": "تمديد الظهر"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "longissimus.left",
     "longissimus.right"
@@ -2058,6 +2137,8 @@
      "ar": "الرفعة الميتة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "spinalis.left",
     "spinalis.right"
@@ -2127,6 +2208,8 @@
      "ar": "الرفعة الميتة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "semispinalis.left",
     "semispinalis.right"
@@ -2194,6 +2277,8 @@
      "ar": "سحب الذقن"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "sternocleidomastoid.left",
     "sternocleidomastoid.right"
@@ -2267,6 +2352,8 @@
      "ar": "القرفصاء البلغارية"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "gluteus_maximus.left",
     "gluteus_maximus.right"
@@ -2336,6 +2423,8 @@
      "ar": "القرفصاء على ساق واحدة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "gluteus_medius.left",
     "gluteus_medius.right"
@@ -2396,6 +2485,8 @@
      "ar": "المشي الجانبي بالشريط"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "gluteus_minimus.left",
     "gluteus_minimus.right"
@@ -2465,6 +2556,8 @@
      "ar": "اللوح الجانبي"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "tensor_fasciae_latae.left",
     "tensor_fasciae_latae.right"
@@ -2525,6 +2618,8 @@
      "ar": "تمرين الصدفة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "piriformis.left",
     "piriformis.right"
@@ -2585,6 +2680,8 @@
      "ar": "التدوير الخارجي للورك جالساً"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "deep_hip_rotators.left",
     "deep_hip_rotators.right"
@@ -2658,6 +2755,8 @@
      "ar": "الحشرة الميتة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "psoas_major.left",
     "psoas_major.right"
@@ -2718,6 +2817,8 @@
      "ar": "ثني الورك بالكابل"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "iliacus.left",
     "iliacus.right"
@@ -2788,6 +2889,8 @@
      "ar": "الصعود على الدرج"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "sartorius.left",
     "sartorius.right"
@@ -2856,6 +2959,8 @@
      "ar": "دفع الأرجل"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "rectus_femoris.left",
     "rectus_femoris.right"
@@ -2915,6 +3020,8 @@
      "ar": "دفع الأرجل"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "vastus_lateralis.left",
     "vastus_lateralis.right"
@@ -2974,6 +3081,8 @@
      "ar": "دفع الأرجل"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "vastus_medialis.left",
     "vastus_medialis.right"
@@ -3029,6 +3138,8 @@
      "ar": "القرفصاء الخلفية"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "vastus_intermedius.left",
     "vastus_intermedius.right"
@@ -3093,6 +3204,8 @@
      "ar": "الرفعة الميتة سومو"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "adductor_longus.left",
     "adductor_longus.right"
@@ -3153,6 +3266,8 @@
      "ar": "لوح كوبنهاجن"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "adductor_brevis.left",
     "adductor_brevis.right"
@@ -3217,6 +3332,8 @@
      "ar": "القرفصاء الخلفية"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "adductor_magnus.left",
     "adductor_magnus.right"
@@ -3282,6 +3399,8 @@
      "ar": "ثني الورك بالكابل"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "pectineus.left",
     "pectineus.right"
@@ -3351,6 +3470,8 @@
      "ar": "لوح كوبنهاجن"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "gracilis.left",
     "gracilis.right"
@@ -3424,6 +3545,8 @@
      "ar": "دفع الورك"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "biceps_femoris.left",
     "biceps_femoris.right"
@@ -3494,6 +3617,8 @@
      "ar": "صباح الخير"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "semitendinosus.left",
     "semitendinosus.right"
@@ -3558,6 +3683,8 @@
      "ar": "دفع الورك"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "semimembranosus.left",
     "semimembranosus.right"
@@ -3622,6 +3749,8 @@
      "ar": "القفز من القرفصاء"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "gastrocnemius.left",
     "gastrocnemius.right"
@@ -3682,6 +3811,8 @@
      "ar": "حمل الأثقال باليدين"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "soleus.left",
     "soleus.right"
@@ -3742,6 +3873,8 @@
      "ar": "المشي على أطراف الأصابع"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "tibialis_anterior.left",
     "tibialis_anterior.right"
@@ -3802,6 +3935,8 @@
      "ar": "رفع السمانة"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "tibialis_posterior.left",
     "tibialis_posterior.right"
@@ -3862,6 +3997,8 @@
      "ar": "المشي الجانبي بالشريط"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "fibularis_longus.left",
     "fibularis_longus.right"
@@ -3922,6 +4059,8 @@
      "ar": "القلب الخارجي بالشريط"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "fibularis_brevis.left",
     "fibularis_brevis.right"
@@ -3982,6 +4121,8 @@
      "ar": "المشي على أطراف الأصابع"
     }
    ],
+   "file": "anatomy.glb",
+   "licence": "CC BY 4.0",
    "nodes": [
     "extensor_digitorum_longus.left",
     "extensor_digitorum_longus.right"
@@ -3990,6 +4131,367 @@
     "FMA22549"
    ],
    "source": "https://en.wikipedia.org/wiki/Extensor_digitorum_longus_muscle"
+  },
+  {
+   "id": "latissimus_dorsi",
+   "name": {
+    "en": "Latissimus dorsi",
+    "ar": "العضلة الظهرية العريضة"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Large flat muscle covering the middle and lower back, running from the spine, pelvis and lower ribs up to the armpit.",
+    "ar": "عضلة عريضة مسطحة تغطي وسط وأسفل الظهر، تمتد من العمود الفقري والحوض والأضلاع السفلية إلى الإبط."
+   },
+   "function": {
+    "en": "Extends, adducts and internally rotates the arm: the main muscle of pulling, whether pulling the body up to the bar or pulling weight to the body. With the arm fixed it is a powerful trunk rotator.",
+    "ar": "تبسط الذراع وتقرّبها وتدوّرها داخلياً، وهي العضلة الأساسية في السحب سواء بسحب الجسم نحو البار أو سحب الثقل نحو الجسم. وعند تثبيت الذراع تعمل مدوّرة قوية للجذع."
+   },
+   "origin": {
+    "en": "Spinous processes of the vertebrae T7 to S5, the thoracolumbar fascia, the iliac crest, the lower four ribs and the inferior angle of the scapula.",
+    "ar": "النواتئ الشوكية للفقرات من الصدرية السابعة إلى العجزية الخامسة، واللفافة الصدرية القطنية، وحرف الحرقفة، والأضلاع الأربعة السفلى، والزاوية السفلية للوح الكتف."
+   },
+   "insertion": {
+    "en": "Floor of the intertubercular groove of the humerus.",
+    "ar": "أرضية الثلم بين الحدبتين في عظم العضد."
+   },
+   "movements": [
+    "shoulder_extension",
+    "shoulder_adduction",
+    "shoulder_internal_rotation"
+   ],
+   "movementLabels": {
+    "shoulder_extension": {
+     "en": "Shoulder extension",
+     "ar": "بسط الكتف"
+    },
+    "shoulder_adduction": {
+     "en": "Shoulder adduction",
+     "ar": "تقريب الكتف"
+    },
+    "shoulder_internal_rotation": {
+     "en": "Shoulder internal rotation",
+     "ar": "تدوير الكتف داخلياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Pull-up",
+     "ar": "العقلة"
+    },
+    {
+     "en": "Lat pulldown",
+     "ar": "السحب العلوي"
+    },
+    {
+     "en": "Bent-over row",
+     "ar": "السحب المنحني"
+    },
+    {
+     "en": "Straight-arm pulldown",
+     "ar": "السحب بالذراع الممدودة"
+    }
+   ],
+   "file": "anatomy-extra.glb",
+   "licence": "CC BY-SA 4.0",
+   "nodes": [
+    "latissimus_dorsi.left",
+    "latissimus_dorsi.right"
+   ],
+   "fma": [],
+   "source": "https://en.wikipedia.org/wiki/Latissimus_dorsi_muscle"
+  },
+  {
+   "id": "rectus_abdominis",
+   "name": {
+    "en": "Rectus abdominis",
+    "ar": "العضلة المستقيمة البطنية"
+   },
+   "group": "core",
+   "groupLabel": {
+    "en": "Core and trunk",
+    "ar": "الجذع والعضلات العميقة"
+   },
+   "location": {
+    "en": "Paired vertical muscle running down the front of the abdomen from the pubis to the lower ribs, crossed by tendinous bands that give the six-pack look.",
+    "ar": "عضلة عمودية مزدوجة تمتد أسفل مقدمة البطن من العانة إلى الأضلاع السفلية، وتقطعها أحزمة وترية تعطي شكل البطن المقسّم."
+   },
+   "function": {
+    "en": "Flexes the lumbar spine and trunk and braces the front of the abdominal wall.",
+    "ar": "تثني الفقرات القطنية والجذع وتشد الجدار الأمامي للبطن."
+   },
+   "origin": {
+    "en": "Crest of the pubis.",
+    "ar": "حرف عظم العانة."
+   },
+   "insertion": {
+    "en": "Costal cartilages of ribs 5 to 7 and the xiphoid process of the sternum.",
+    "ar": "الغضاريف الضلعية للأضلاع من الخامس إلى السابع والناتئ الرهابي لعظم القص."
+   },
+   "movements": [
+    "trunk_flexion",
+    "anti_extension",
+    "core_bracing"
+   ],
+   "movementLabels": {
+    "trunk_flexion": {
+     "en": "Trunk flexion",
+     "ar": "ثني الجذع"
+    },
+    "anti_extension": {
+     "en": "Anti-extension (bracing)",
+     "ar": "مقاومة بسط الجذع"
+    },
+    "core_bracing": {
+     "en": "Core bracing",
+     "ar": "تثبيت الجذع"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Crunch",
+     "ar": "تمرين البطن القصير"
+    },
+    {
+     "en": "Hanging leg raise",
+     "ar": "رفع الساقين معلقاً"
+    },
+    {
+     "en": "Ab wheel rollout",
+     "ar": "عجلة البطن"
+    },
+    {
+     "en": "Cable crunch",
+     "ar": "ثني البطن بالكابل"
+    }
+   ],
+   "file": "anatomy-extra.glb",
+   "licence": "CC BY-SA 4.0",
+   "nodes": [
+    "rectus_abdominis.left",
+    "rectus_abdominis.right"
+   ],
+   "fma": [],
+   "source": "https://en.wikipedia.org/wiki/Rectus_abdominis_muscle"
+  },
+  {
+   "id": "internal_oblique",
+   "name": {
+    "en": "Internal oblique",
+    "ar": "العضلة المائلة الداخلية"
+   },
+   "group": "core",
+   "groupLabel": {
+    "en": "Core and trunk",
+    "ar": "الجذع والعضلات العميقة"
+   },
+   "location": {
+    "en": "Middle flat muscle of the abdominal wall, lying deep to the external oblique, with fibres running up and inward.",
+    "ar": "العضلة المسطحة الوسطى في جدار البطن، تقع تحت العضلة المائلة الخارجية وأليافها تتجه إلى الأعلى والإنسي."
+   },
+   "function": {
+    "en": "Flexes the trunk and rotates it to the same side, and compresses the abdomen.",
+    "ar": "تثني الجذع وتدوّره إلى نفس الجهة وتضغط البطن."
+   },
+   "origin": {
+    "en": "Inguinal ligament, iliac crest and thoracolumbar fascia.",
+    "ar": "الرباط الأربي، وحرف الحرقفة، واللفافة الصدرية القطنية."
+   },
+   "insertion": {
+    "en": "Linea alba, the pectineal line of the pubis through the conjoint tendon, and ribs 10 to 12.",
+    "ar": "الخط الأبيض، والخط العاني عبر الوتر المشترك، والأضلاع من العاشر إلى الثاني عشر."
+   },
+   "movements": [
+    "trunk_rotation",
+    "trunk_flexion",
+    "trunk_lateral_flexion",
+    "anti_rotation"
+   ],
+   "movementLabels": {
+    "trunk_rotation": {
+     "en": "Trunk rotation",
+     "ar": "تدوير الجذع"
+    },
+    "trunk_flexion": {
+     "en": "Trunk flexion",
+     "ar": "ثني الجذع"
+    },
+    "trunk_lateral_flexion": {
+     "en": "Trunk side bend",
+     "ar": "إمالة الجذع جانبياً"
+    },
+    "anti_rotation": {
+     "en": "Anti-rotation",
+     "ar": "مقاومة الدوران"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Cable chop",
+     "ar": "قطع الكابل المائل"
+    },
+    {
+     "en": "Russian twist",
+     "ar": "الدوران الروسي"
+    },
+    {
+     "en": "Pallof press",
+     "ar": "ضغط بالوف"
+    },
+    {
+     "en": "Side plank",
+     "ar": "اللوح الجانبي"
+    }
+   ],
+   "file": "anatomy-extra.glb",
+   "licence": "CC BY-SA 4.0",
+   "nodes": [
+    "internal_oblique.left",
+    "internal_oblique.right"
+   ],
+   "fma": [],
+   "source": "https://en.wikipedia.org/wiki/Abdominal_internal_oblique_muscle"
+  },
+  {
+   "id": "transversus_abdominis",
+   "name": {
+    "en": "Transversus abdominis",
+    "ar": "العضلة المستعرضة البطنية"
+   },
+   "group": "core",
+   "groupLabel": {
+    "en": "Core and trunk",
+    "ar": "الجذع والعضلات العميقة"
+   },
+   "location": {
+    "en": "Deepest flat muscle of the abdominal wall, its fibres running horizontally around the waist like a corset.",
+    "ar": "أعمق عضلة مسطحة في جدار البطن، وأليافها أفقية تحيط بالخصر مثل المشد."
+   },
+   "function": {
+    "en": "Compresses the abdomen and stabilises the trunk and pelvis before the limbs move, the core brace.",
+    "ar": "تضغط البطن وتثبّت الجذع والحوض قبل حركة الأطراف، وهي أساس تثبيت الجذع."
+   },
+   "origin": {
+    "en": "Iliac crest, inguinal ligament, thoracolumbar fascia and costal cartilages 7 to 12.",
+    "ar": "حرف الحرقفة، والرباط الأربي، واللفافة الصدرية القطنية، والغضاريف الضلعية من السابع إلى الثاني عشر."
+   },
+   "insertion": {
+    "en": "Xiphoid process, linea alba, pubic crest and pectineal line of the pubis through the conjoint tendon.",
+    "ar": "الناتئ الرهابي، والخط الأبيض، وحرف العانة، والخط العاني عبر الوتر المشترك."
+   },
+   "movements": [
+    "core_bracing",
+    "anti_rotation",
+    "anti_extension"
+   ],
+   "movementLabels": {
+    "core_bracing": {
+     "en": "Core bracing",
+     "ar": "تثبيت الجذع"
+    },
+    "anti_rotation": {
+     "en": "Anti-rotation",
+     "ar": "مقاومة الدوران"
+    },
+    "anti_extension": {
+     "en": "Anti-extension (bracing)",
+     "ar": "مقاومة بسط الجذع"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Dead bug",
+     "ar": "الحشرة الميتة"
+    },
+    {
+     "en": "Pallof press",
+     "ar": "ضغط بالوف"
+    },
+    {
+     "en": "Plank",
+     "ar": "اللوح"
+    },
+    {
+     "en": "Bird dog",
+     "ar": "الطائر والكلب"
+    }
+   ],
+   "file": "anatomy-extra.glb",
+   "licence": "CC BY-SA 4.0",
+   "nodes": [
+    "transversus_abdominis.left",
+    "transversus_abdominis.right"
+   ],
+   "fma": [],
+   "source": "https://en.wikipedia.org/wiki/Transverse_abdominal_muscle"
+  },
+  {
+   "id": "quadratus_lumborum",
+   "name": {
+    "en": "Quadratus lumborum",
+    "ar": "العضلة المربعة القطنية"
+   },
+   "group": "core",
+   "groupLabel": {
+    "en": "Core and trunk",
+    "ar": "الجذع والعضلات العميقة"
+   },
+   "location": {
+    "en": "Deep muscle of the back wall of the abdomen, from the iliac crest up to the twelfth rib and the upper lumbar vertebrae.",
+    "ar": "عضلة عميقة في الجدار الخلفي للبطن، تمتد من حرف الحرقفة إلى الضلع الثاني عشر والفقرات القطنية العليا."
+   },
+   "function": {
+    "en": "Side-bends the spine to the same side on one side; both sides together steady the lumbar spine and hold the rib cage down.",
+    "ar": "تميل العمود الفقري جانبياً إلى نفس الجهة عند العمل من جهة واحدة، وعند عمل الجانبين تثبّت الفقرات القطنية وتخفض القفص الصدري."
+   },
+   "origin": {
+    "en": "Posterior border of the iliac crest.",
+    "ar": "الحافة الخلفية لحرف الحرقفة."
+   },
+   "insertion": {
+    "en": "Inferior border of the 12th rib and the transverse processes of L1 to L4.",
+    "ar": "الحافة السفلى للضلع الثاني عشر والنواتئ المستعرضة للفقرات القطنية من الأولى إلى الرابعة."
+   },
+   "movements": [
+    "spine_lateral_flexion",
+    "core_bracing"
+   ],
+   "movementLabels": {
+    "spine_lateral_flexion": {
+     "en": "Spine side bend",
+     "ar": "إمالة العمود الفقري جانبياً"
+    },
+    "core_bracing": {
+     "en": "Core bracing",
+     "ar": "تثبيت الجذع"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Suitcase carry",
+     "ar": "الحمل الجانبي"
+    },
+    {
+     "en": "Side plank",
+     "ar": "اللوح الجانبي"
+    },
+    {
+     "en": "Single-arm farmer carry",
+     "ar": "حمل الثقل بيد واحدة"
+    }
+   ],
+   "file": "anatomy-extra.glb",
+   "licence": "CC BY-SA 4.0",
+   "nodes": [
+    "quadratus_lumborum.left",
+    "quadratus_lumborum.right"
+   ],
+   "fma": [],
+   "source": "https://en.wikipedia.org/wiki/Quadratus_lumborum_muscle"
   }
  ]
 }

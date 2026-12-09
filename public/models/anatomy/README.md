@@ -1,19 +1,26 @@
 # Anatomy model - gym trainer
 
-A real 3D muscular anatomy model for the app: 54 muscles, 108 selectable meshes (left and right),
-bilingual muscle data (English and Arabic), built from an open, CC BY 4.0 licensed anatomical dataset.
+A real 3D muscular anatomy model for the app: 59 muscles, 118 selectable meshes (left and right),
+bilingual muscle data (English and Arabic). Two model files, both loaded by the same code path:
+
+- `anatomy.glb` - 54 muscles from BodyParts3D, **CC BY 4.0**
+- `anatomy-extra.glb` - 5 muscles BodyParts3D does not have, from Z-Anatomy, **CC BY-SA 4.0**
+
+The two files are separate on purpose: the CC BY 4.0 file stays free of share-alike obligations.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `anatomy.glb` | The model. glTF 2.0 binary, 1.88 MB, 124,752 triangles, 62,675 vertices, 108 muscle meshes. |
-| `muscles.json` | Muscle metadata: bilingual name, group, location, function, origin, insertion, primary movements, exercises, node ids, FMA ids, source URL. |
-| `preview-front.png`, `preview-back.png` | Flat renders of the model, front and back. |
+| `anatomy.glb` | glTF 2.0 binary, 1.88 MB, 124,752 triangles, 62,675 vertices, 108 muscle meshes. CC BY 4.0. |
+| `anatomy-extra.glb` | glTF 2.0 binary, 0.21 MB, 13,994 triangles, 7,025 vertices, 10 muscle meshes: latissimus dorsi, rectus abdominis, internal oblique, transversus abdominis, quadratus lumborum. CC BY-SA 4.0. |
+| `muscles.json` | Muscle metadata for all 59 muscles: bilingual name, group, location, function, origin, insertion, primary movements, exercises, node ids, FMA ids, source URL, and which model file and licence each muscle belongs to. |
+| `preview-front.png`, `preview-back.png` | Flat renders of `anatomy.glb`, front and back. |
+| `preview-extra-front.png`, `preview-extra-back.png` | Flat renders of `anatomy-extra.glb`, front and back. |
 
-## Licence
+## Licence of anatomy.glb (CC BY 4.0)
 
-The mesh data is adapted from **BodyParts3D 4.0** (Database Center for Life Science, Japan), which is
+The mesh data in `anatomy.glb` is adapted from **BodyParts3D 4.0** (Database Center for Life Science, Japan), which is
 licensed **CC BY 4.0**. The licence page states, verbatim:
 
 > The license for this database is specified in the Creative Commons Attribution 4.0 International.
@@ -33,6 +40,28 @@ is CC BY 4.0, so the meshes can ship in the app and live in this public reposito
 
 > BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
+## Licence of anatomy-extra.glb (CC BY-SA 4.0)
+
+`anatomy-extra.glb` holds latissimus dorsi, rectus abdominis, internal oblique, transversus abdominis
+and quadratus lumborum taken from **Z-Anatomy**, the community continuation of BodyParts3D, through the
+**Ecorche** build of it (github.com/Charleeh/ecorche, model/ecorche.glb, downloaded 2026-12-10).
+Z-Anatomy is licensed **CC BY-SA 4.0**, so this file and any adaptation of it must be shared under
+CC BY-SA 4.0. That obligation covers this file only; `anatomy.glb` stays CC BY 4.0.
+
+- Z-Anatomy: https://github.com/Z-Anatomy/Models-of-human-anatomy (CC BY-SA 4.0)
+- Ecorche: https://github.com/Charleeh/ecorche (CC BY-SA 4.0, model built from BodyParts3D and Z-Anatomy)
+- CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
+**Attribution to display in the app** for the extra muscles:
+
+> Z-Anatomy - The libre 3D atlas of anatomy - CC BY-SA 4.0, by Gauthier Kervyn and contributors.
+> Ecorche (github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, (c) The Database Center
+> for Life Science, CC BY 4.0.
+
+Changes made to the extra meshes: selected the ten muscle meshes, mirrored X into the frame used by
+`anatomy.glb`, shifted them by 78 mm down and 78.5 mm forward to line up with the BodyParts3D frame,
+welded vertices, simplified to 14k triangles in total, rebuilt normals.
+
 ## What was done to the source data
 
 - Selected 54 muscles from the IS-A tree, one mesh per muscle per side. Muscles that the dataset splits
@@ -49,8 +78,10 @@ is CC BY 4.0, so the meshes can ship in the app and live in this public reposito
 
 ## Using it in the app
 
-Node naming is `<muscleId>.<side>`, for example `deltoid.left`, `gluteus_maximus.right`, so a node id
-matches a `muscles.json` entry plus its side. Each node also carries `extras`:
+Both files use the same frame (metres, Y up, +Z front, subject's right on +X, soles at y = 0) and the
+same contract, so one loader and one highlight path handle both. Node naming is `<muscleId>.<side>`,
+for example `deltoid.left`, `gluteus_maximus.right`, so a node id matches a `muscles.json` entry plus
+its side. Each `muscles.json` entry names its `file` and `licence`. Each node also carries `extras`:
 
 ```json
 { "muscleId": "deltoid", "side": "left", "group": "shoulders", "nameEn": "Deltoid", "source": "BodyParts3D" }
@@ -89,15 +120,13 @@ programming data, not anatomy facts.
 
 ## Known gaps
 
-The source dataset does not contain these muscles, so they are absent from the model and from
-`muscles.json`:
+Still absent from both files:
 
-- **Latissimus dorsi** - the largest back muscle and a primary gym target
-- **Rectus abdominis** and the **internal oblique** and **transversus abdominis** (only the external
-  oblique is present)
-- **Quadratus lumborum**, **multifidus**, **rotatores**
-- Facial muscles (masseter, temporalis), and there is no skeleton, skull or head in the model
+- **Multifidus** and the small **rotatores** of the spine
+- Facial muscles (masseter, temporalis)
+- No skeleton, skull or head: the figure ends at the neck
 
-Filling those from Z-Anatomy (the community continuation of BodyParts3D) would work visually, but
-Z-Anatomy is licensed CC BY-SA 4.0, so any file containing its meshes would have to be shared under
-CC BY-SA 4.0. That is a licensing decision, not a technical one.
+The extra muscles come from a different dataset than the rest, so their surfaces sit against rather
+than merge with the neighbouring muscles; a few millimetres of overlap at the edges of the latissimus
+and the obliques is expected and invisible in normal viewing. Do not use either file as a clinical
+reference.
