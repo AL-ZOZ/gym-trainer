@@ -1,0 +1,11 @@
+import { chromium } from 'playwright'
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'] })
+const pg = await (await b.newContext({ viewport: { width: 480, height: 720 } })).newPage()
+pg.on('console', (m) => console.log('console', m.type(), m.text().slice(0, 300)))
+pg.on('pageerror', (e) => console.log('pageerror:', String(e).slice(0, 500)))
+pg.on('requestfailed', (r) => console.log('reqfail', r.url().slice(0, 120), r.failure()?.errorText))
+pg.on('response', (r) => { if (r.url().includes('human.glb')) console.log('glb', r.status(), r.url().slice(0, 120)) })
+await pg.goto('http://127.0.0.1:5173/lab.html?id=barbell-bench-press&only=figure&mt=1.5&figure=human', { waitUntil: 'networkidle' })
+await pg.waitForTimeout(3000)
+await pg.screenshot({ path: '/tmp/hum/fresh-121708.png' })
+await b.close()

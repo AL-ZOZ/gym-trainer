@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { buildSkin, skinPrims } from '../engine/skin'
+import { HumanRig } from './humanRig'
 import { MOVER_AT, MOVER_CYCLE, MOVERS, type Joints, type MoverId } from '../engine/mover'
 
 const BODY = '#cdb29c'
@@ -43,6 +45,14 @@ export default function Mover3D({ id }: { id: MoverId }) {
       metalness: 0.0,
       envMapIntensity: 0.55,
     })
+    // The rigged human mesh gets a warmer, less shiny skin than the clay surface,
+    // so it reads as a person under the same studio light.
+    const humanMat = new THREE.MeshStandardMaterial({
+      color: '#c69a76',
+      roughness: 0.85,
+      metalness: 0.0,
+      envMapIntensity: 0.3,
+    })
     const barMat = new THREE.MeshStandardMaterial({ color: BAR, roughness: 0.28, metalness: 0.85, envMapIntensity: 0.9 })
     const plateMat = new THREE.MeshStandardMaterial({ color: PLATE, roughness: 0.55, metalness: 0.35 })
     const benchMat = new THREE.MeshStandardMaterial({ color: BENCH, roughness: 0.8, metalness: 0.05 })
@@ -61,12 +71,44 @@ export default function Mover3D({ id }: { id: MoverId }) {
     const figure = new THREE.Group()
     scene.add(figure)
 
+    const params = new URLSearchParams(window.location.search)
+    const yawQ = Number(params.get('yaw') ?? '0')
+    if (yawQ) figure.rotation.y = yawQ
     const pose = MOVERS[id]
     const cycle = MOVER_CYCLE[id]
     const skinMesh = new THREE.Mesh(new THREE.BufferGeometry(), bodyMat)
     skinMesh.frustumCulled = false
     figure.add(skinMesh)
+    let lastJ: Joints | null = null
+    let human: HumanRig | null = null
+    // The rigged human mesh is the figure. The clay surface stays as the
+    // fallback if the model cannot be loaded, so the screen never goes empty.
+    if (params.get('figure') !== 'clay') {
+      new GLTFLoader().load(`${import.meta.env.BASE_URL}models/human.glb`, (g) => {
+        const root = g.scene
+        root.traverse((o) => {
+          const m = o as THREE.Mesh
+          if (m.isMesh) {
+            m.material = humanMat
+            m.frustumCulled = false
+          }
+        })
+        human = new HumanRig(root)
+        figure.add(human.holder)
+        skinMesh.visible = false
+        if (lastJ) human.apply(lastJ)
+      }, undefined, () => {
+        skinMesh.visible = true
+        human = null
+      })
+    }
     const setSkin = (j: Joints) => {
+      lastJ = j
+      if (human) {
+        human.apply(j)
+        return []
+
+      }
       const sk = buildSkin(skinPrims(j))
       const geo = new THREE.BufferGeometry()
       geo.setAttribute('position', new THREE.BufferAttribute(sk.positions, 3))
@@ -200,7 +242,6 @@ export default function Mover3D({ id }: { id: MoverId }) {
     }
 
     // A frozen time makes a frame repeatable for screenshots and for the video.
-    const params = new URLSearchParams(window.location.search)
     const frozenParam = params.get('mt')
     const frozenAt = frozenParam === null ? null : Number(frozenParam)
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -268,6 +309,7 @@ export default function Mover3D({ id }: { id: MoverId }) {
         if (m.geometry) m.geometry.dispose()
       })
       bodyMat.dispose()
+      humanMat.dispose()
       barMat.dispose()
       plateMat.dispose()
       benchMat.dispose()
