@@ -75,6 +75,7 @@ export default function Body3D({
       for (const [name, mesh] of meshes.current) {
         const muscles = MESH_TO_MUSCLES[name] ?? []
         const mat = mesh.material as THREE.MeshStandardMaterial
+        let ghost = false
         const isSelected = sel ? muscles.includes(sel) : false
         const isPrimary = muscles.some((m) => p.includes(m))
         const isSecondary = !isPrimary && muscles.some((m) => s.includes(m))
@@ -99,11 +100,20 @@ export default function Body3D({
           mat.color.set(DIM)
           mat.emissive.set('#000000')
           mat.emissiveIntensity = 0
+          ghost = true
         } else {
           mat.color.set(BASE)
           mat.emissive.set('#000000')
           mat.emissiveIntensity = 0
         }
+        // Muscles that are not lit fade back, so deep ones (lats, rectus abdominis, rhomboids) show through.
+        if (mat.transparent !== ghost) {
+          mat.transparent = ghost
+          mat.needsUpdate = true
+        }
+        mat.opacity = ghost ? 0.13 : 1
+        mat.depthWrite = !ghost
+        mesh.renderOrder = ghost ? 2 : 1
       }
       render()
     }
@@ -142,6 +152,7 @@ export default function Body3D({
             color: new THREE.Color(BASE),
             roughness: 0.62,
             metalness: 0.06,
+            side: THREE.DoubleSide,
           })
           meshes.current.set(mesh.name, mesh)
         })
@@ -164,7 +175,8 @@ export default function Body3D({
       },
     )
 
-    let yaw = 0
+    let yaw = new URLSearchParams(window.location.search).get('yaw') === 'back' ? Math.PI : 0
+    pivot.rotation.y = yaw
     let pitch = 0
     let dragging = false
     let moved = 0
@@ -228,7 +240,8 @@ export default function Body3D({
           -((e.clientY + dy - rect.top) / rect.height) * 2 + 1,
         )
         raycaster.setFromCamera(ndc, camera)
-        const hit = raycaster.intersectObjects(visible, false)[0]
+        const all = raycaster.intersectObjects(visible, false)
+        const hit = all[0]
         if (hit) {
           state.current.onPick?.((hit.object as THREE.Mesh).name)
           return

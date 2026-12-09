@@ -39,6 +39,7 @@ def process(gname,srcs,ratio):
         if len(me.polygons)==0: continue
         tin+=len(me.polygons)
         me.transform(ob.matrix_world)
+        if ob.matrix_world.determinant()<0: me.flip_normals()
         bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm,faces=bm.faces[:]); bm.to_mesh(me); bm.free()
         tgt=max(120,int(len(me.polygons)*ratio))
         tmp=bpy.data.objects.new('t',me); scene.collection.objects.link(tmp)

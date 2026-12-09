@@ -4,6 +4,9 @@ import Body3D from './components/Body3D'
 import Mover3D from './components/Mover3D'
 import { EXERCISE_BY_ID } from './data/exercises'
 import type { MoverId } from './engine/mover'
+import type { MuscleId } from './data/types'
+import { meshPick } from './engine/pick'
+import { useState } from 'react'
 
 // A review page for the figure: the movement card and the muscle map, laid out
 // as the exercise screen shows them, with no navigation to click through.
@@ -29,7 +32,26 @@ style.textContent = `
 `
 document.head.appendChild(style)
 
+function Muscle({ m }: { m: MuscleId }) {
+  return (
+    <div className="lab" id="muscle-lab">
+      <div className="lab-card"><h3>{m}</h3><div className="lab-slot"><Body3D primary={[m]} /></div></div>
+    </div>
+  )
+}
+
+function Tap() {
+  const [hit, setHit] = useState('none')
+  return (
+    <div className="lab" id="tap-lab">
+      <div className="lab-card"><h3 id="hit">{hit}</h3><div className="lab-slot"><Body3D onPick={(k) => setHit(`${k}=${meshPick(k)?.muscle ?? 'null'}`)} /></div></div>
+    </div>
+  )
+}
+
 function Lab() {
+  if (q.get('muscle')) return <Muscle m={q.get('muscle') as MuscleId} />
+  if (q.get('tap')) return <Tap />
   return (
     <div className={only === 'figure' ? 'lab lab-solo' : 'lab'}>
       <div className="lab-card">
