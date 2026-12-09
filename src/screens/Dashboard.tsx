@@ -6,6 +6,7 @@ import { MUSCLES, MUSCLE_BY_ID } from '../data/muscles'
 import { bmi, type Profile } from '../data/profile'
 import CoachCard from '../components/CoachCard'
 import NutritionCard from '../components/NutritionCard'
+import ProgressCard from '../components/ProgressCard'
 import TodayPlan from './TodayPlan'
 import type { ProgramDay } from '../engine/types'
 import { draftApplies, draftSets, type SessionDraft } from '../engine/session'
@@ -76,6 +77,8 @@ export default function Dashboard({
       ) : null}
 
       <TodayPlan profile={profile} onStart={onStartDay} onDaysChange={onDaysChange} />
+
+      <ProgressCard daysPerWeek={profile.daysPerWeek ?? 3} />
 
       <CoachCard profile={profile} onOpenExercise={onOpenExercise} />
 

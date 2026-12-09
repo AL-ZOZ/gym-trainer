@@ -7,6 +7,7 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, de
 const page = await ctx.newPage()
 page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
 page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`) })
+
 await page.goto(url, { waitUntil: 'networkidle' })
 await page.getByRole('button', { name: 'التالي', exact: true }).click()
 const inputs = page.locator('input.input')
@@ -22,56 +23,74 @@ await page.getByRole('button', { name: '4', exact: true }).click()
 await page.getByRole('button', { name: '60', exact: true }).click()
 await page.getByRole('button', { name: 'التالي', exact: true }).click()
 await page.getByRole('button', { name: 'احفظ الملف', exact: true }).click()
-await page.waitForTimeout(300)
-await page.getByRole('button', { name: 'ابنِ برنامجي', exact: true }).click()
-await page.waitForTimeout(400)
-
-let firstName = ''
-const runSession = async (reps, weight) => {
-  await page.getByRole('button', { name: 'ابدأ الجلسة', exact: true }).click()
-  await page.waitForTimeout(400)
-  firstName = (await page.locator('.card h2').first().textContent()) ?? ''
-  const r = page.locator('.set-input[aria-label="عدة"]')
-  const w = page.locator('.set-input[aria-label="وزن"]')
-  for (const i of [0, 1]) {
-    await r.nth(i).fill(String(reps)); await w.nth(i).fill(String(weight))
-    await page.getByRole('button', { name: 'خلصت', exact: true }).nth(i).click()
-    await page.waitForTimeout(150)
-  }
-  await page.getByRole('button', { name: 'أنهي الجلسة', exact: true }).click()
-  await page.waitForTimeout(500)
-  await page.getByRole('button', { name: 'تمام', exact: true }).click()
-  await page.waitForTimeout(400)
-}
-await runSession(10, 60)
-await runSession(8, 70)
-await runSession(6, 80)
-
-await page.getByRole('button', { name: 'التمارين', exact: true }).click()
-await page.waitForTimeout(300)
-await page.getByPlaceholder('بحث').fill(firstName)
-await page.waitForTimeout(400)
-await page.locator('button.ex-row').filter({ hasText: firstName }).first().click()
 await page.waitForTimeout(500)
-const card = page.locator('.card').filter({ hasText: 'سجلي في التمرين ده' }).first()
+
+const card = page.locator('.card').filter({ hasText: 'تقدمك' }).first()
 await card.scrollIntoViewIfNeeded()
-await page.waitForTimeout(300)
-await card.screenshot({ path: `${out}23-progress-card-ar.png` })
-await page.screenshot({ path: `${out}23-progress-full-ar.png` })
-const cardTextAr = (await card.textContent())?.replace(/\s+/g, ' ').slice(0, 400)
-await page.getByRole('button', { name: 'إغلاق', exact: true }).click()
-await page.waitForTimeout(400)
-await page.getByRole('button', { name: 'EN', exact: true }).click()
-await page.waitForTimeout(400)
-await page.getByRole('button', { name: 'Exercises', exact: true }).first().click()
-await page.waitForTimeout(300)
-await page.getByPlaceholder('Search an exercise').fill(firstName)
-await page.waitForTimeout(400)
-await page.locator('button.ex-row').filter({ hasText: firstName }).first().click()
+await card.screenshot({ path: `${out}61-progress-empty-ar.png` })
+
+// Seed six weeks worth of sessions so the chart has something real to draw.
+await page.evaluate(async () => {
+  const daysAgo = [21, 15, 8, 6, 2, 1]
+  const volumes = [3200, 4100, 3900, 5200, 4600, 5100]
+  const minutes = [45, 52, 48, 66, 55, 61]
+  const ids = [
+    ['barbell-bench-press', 'barbell-row', 'barbell-curl'],
+    ['back-squat', 'romanian-deadlift', 'plank'],
+    ['barbell-bench-press', 'lat-pulldown', 'barbell-curl'],
+    ['back-squat', 'barbell-row', 'plank'],
+    ['barbell-bench-press', 'seated-cable-row', 'barbell-curl'],
+    ['back-squat', 'romanian-deadlift', 'plank'],
+  ]
+  const records = daysAgo.map((days, i) => {
+    const when = new Date(Date.now() - days * 86400000)
+    return {
+      id: `log-seed-${i}`,
+      date: when.toISOString(),
+      programDayKey: i % 2 === 0 ? 'upper-a' : 'lower-a',
+      entries: ids[i].map((exerciseId) => ({
+        exerciseId,
+        sets: Array.from({ length: 4 }, () => ({ reps: 8, weightKg: 60, done: true })),
+      })),
+      minutes: minutes[i],
+      volumeKg: volumes[i],
+    }
+  })
+  await new Promise((resolve, reject) => {
+    const req = indexedDB.open('gym-trainer')
+    req.onerror = () => reject(req.error)
+    req.onsuccess = () => {
+      const db = req.result
+      const tx = db.transaction('logs', 'readwrite')
+      for (const r of records) tx.objectStore('logs').put(r)
+      tx.oncomplete = () => { db.close(); resolve(null) }
+      tx.onerror = () => reject(tx.error)
+    }
+  })
+})
+await page.reload({ waitUntil: 'networkidle' })
+await page.waitForTimeout(600)
+
+const card2 = page.locator('.card').filter({ hasText: 'تقدمك' }).first()
+await card2.scrollIntoViewIfNeeded()
+await card2.screenshot({ path: `${out}62-progress-card-ar.png` })
+const cardText = (await card2.textContent())?.replace(/\s+/g, ' ').slice(0, 160)
+
+await page.getByRole('button', { name: 'شوف التحليل الكامل', exact: true }).click()
 await page.waitForTimeout(500)
-const cardEn = page.locator('.card').filter({ hasText: 'My history' }).first()
-await cardEn.scrollIntoViewIfNeeded()
+await page.screenshot({ path: `${out}63-progress-full-ar.png` })
+await page.locator('.editor').evaluate((el) => { el.scrollTop = el.scrollHeight })
 await page.waitForTimeout(300)
-await cardEn.screenshot({ path: `${out}24-progress-card-en.png` })
-console.log(JSON.stringify({ cardEnText: (await cardEn.textContent())?.replace(/\s+/g, ' ').slice(0, 300), firstName, cardText: cardTextAr, errors }, null, 2))
+await page.screenshot({ path: `${out}63b-progress-full-ar-bottom.png` })
+const sheetText = (await page.locator('.editor-inner').textContent())?.replace(/\s+/g, ' ').slice(0, 400)
+await page.getByRole('button', { name: 'إغلاق', exact: true }).click()
+await page.waitForTimeout(300)
+
+await page.getByRole('button', { name: 'EN', exact: true }).click()
+await page.waitForTimeout(500)
+await page.getByRole('button', { name: 'See the full breakdown', exact: true }).click()
+await page.waitForTimeout(500)
+await page.screenshot({ path: `${out}64-progress-en.png` })
+
+console.log(JSON.stringify({ cardText, sheetText, errors }, null, 2))
 await browser.close()
