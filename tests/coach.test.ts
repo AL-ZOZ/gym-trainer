@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { coachAnswer, findExerciseInQuestion, liftsFor, stalledLifts } from '../src/engine/coach'
 import { EMPTY_PROFILE } from '../src/data/profile'
 import type { Profile } from '../src/data/profile'
@@ -128,4 +129,84 @@ describe('lift summaries', () => {
     ]
     expect(stalledLifts(improving)).not.toContain('barbell-bench-press')
   })
+})
+
+describe('coach body parts and pain', () => {
+  const ctx = { profile, program, logs, today: new Date('2026-12-07T10:00:00.000Z') }
+
+  it('names the plan work for a body part in Arabic', () => {
+    const a = coachAnswer('إيه تمارين الصدر عندي؟', ctx)
+    expect(a.intent).toBe('bodypart')
+    expect(a.category).toBe('chest')
+    expect(a.planExercises).toContain('barbell-bench-press')
+    expect(a.sets).toBeGreaterThan(0)
+  })
+
+  it('names the plan work for a body part in English', () => {
+    const a = coachAnswer('what chest work do I have', ctx)
+    expect(a.intent).toBe('bodypart')
+    expect(a.category).toBe('chest')
+  })
+
+  it('offers library work when the plan has nothing for that part', () => {
+    const a = coachAnswer('تمارين بطن', ctx)
+    expect(a.intent).toBe('bodypart')
+    expect(a.category).toBe('core')
+    expect(a.planExercises).toEqual([])
+    expect((a.libraryExercises ?? []).length).toBeGreaterThan(0)
+  })
+
+  it('counts weekly sets for that part only', () => {
+    const chest = coachAnswer('تمارين الصدر', ctx)
+    const core = coachAnswer('تمارين بطن', ctx)
+    expect(chest.sets ?? 0).toBeGreaterThan(0)
+    // core only collects secondary half-sets from the squat and the row
+    expect(core.sets ?? 0).toBeLessThan(chest.sets ?? 0)
+  })
+
+  it('sends a pain question to the exercises to stay off', () => {
+    const a = coachAnswer('كتفي بيوجعني', ctx)
+    expect(a.intent).toBe('pain')
+    expect(a.category).toBe('shoulders')
+    expect(a.avoid).toContain('overhead-barbell-press')
+  })
+
+  it('sends an English pain question to the same place', () => {
+    const a = coachAnswer('my shoulder hurts when I press', ctx)
+    expect(a.intent).toBe('pain')
+    expect(a.avoid).toContain('overhead-barbell-press')
+  })
+
+  it('does not read a plain body-part question as pain', () => {
+    const a = coachAnswer('إيه تمارين الكتف في خطتي؟', ctx)
+    expect(a.intent).toBe('bodypart')
+  })
+
+  it('keeps volume questions on the volume answer', () => {
+    const a = coachAnswer('حجم شغلي على الصدر كفاية؟', ctx)
+    expect(a.intent).toBe('volume')
+  })
+})
+
+describe('every one-tap question routes where it says', () => {
+  const ctx = { profile, program, logs, today: new Date('2026-12-07T10:00:00.000Z') }
+  const dict = (lang: string) =>
+    JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8')) as Record<string, string>
+  const expected: Record<string, string> = {
+    'coach.qToday': 'today',
+    'coach.qVolume': 'volume',
+    'coach.qProgress': 'progress',
+    'coach.qStall': 'stall',
+    'coach.qPain': 'pain',
+  }
+
+  for (const lang of ['ar', 'en']) {
+    for (const [key, intent] of Object.entries(expected)) {
+      it(`${lang} ${key} asks for ${intent}`, () => {
+        const question = dict(lang)[key]
+        expect(question).toBeTruthy()
+        expect(coachAnswer(question, ctx).intent).toBe(intent)
+      })
+    }
+  }
 })

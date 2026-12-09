@@ -13,14 +13,8 @@ interface Rule {
 // every removal is shown to the person with the reason.
 const RULES: Rule[] = [
   {
-    keys: /jump|قفز|نط/i,
-    ids: ['jump-squat', 'box-jump', 'jump-lunge'],
-    reasonEn: 'you asked to avoid jumping',
-    reasonAr: 'إنت طلبت تتجنب القفز',
-  },
-  {
     keys: /knee|ركبة|ركبه|الركبة/i,
-    ids: ['bulgarian-split-squat', 'walking-lunge', 'jump-squat', 'box-jump', 'jump-lunge'],
+    ids: ['bulgarian-split-squat', 'walking-lunge'],
     reasonEn: 'knee-friendly selection',
     reasonAr: 'اختيار يراعي الركبة',
   },
@@ -32,7 +26,7 @@ const RULES: Rule[] = [
   },
   {
     keys: /shoulder|كتف/i,
-    ids: ['overhead-barbell-press', 'bench-dip', 'upright-row'],
+    ids: ['overhead-barbell-press', 'bench-dip', 'chest-dip'],
     reasonEn: 'shoulder-friendly selection',
     reasonAr: 'اختيار يراعي الكتف',
   },

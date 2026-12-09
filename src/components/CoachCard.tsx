@@ -9,6 +9,7 @@ import type { Profile } from '../data/profile'
 import type { Program } from '../engine/types'
 import type { SessionLog } from '../engine/session'
 import { MAX_WEEKLY_SETS, MIN_WEEKLY_SETS } from '../engine/volume'
+import { countLabel } from '../i18n/count'
 
 export default function CoachCard({
   profile,
@@ -19,6 +20,7 @@ export default function CoachCard({
 }) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
+  const sep = ar ? '، ' : ', '
   const [program, setProgram] = useState<Program | null>(null)
   const [logs, setLogs] = useState<SessionLog[]>([])
   const [question, setQuestion] = useState('')
@@ -37,6 +39,11 @@ export default function CoachCard({
   const name = (id: string) => {
     const ex = EXERCISE_BY_ID[id]
     return ex ? (ar ? ex.nameAr : ex.nameEn) : id
+  }
+
+  const dayLabel = (key: string) => {
+    const d = program?.days.find((x) => x.key === key)
+    return d ? (ar ? d.nameAr : d.nameEn) : key
   }
 
   const muscleName = (id: string) => {
@@ -109,6 +116,52 @@ export default function CoachCard({
         </div>
       )
     }
+    if (answer.intent === 'bodypart' && answer.category) {
+      const part = t(`cat.${answer.category}`)
+      const plan = (answer.planExercises ?? []).map(name)
+      const library = (answer.libraryExercises ?? []).map(name)
+      const sets = answer.sets ?? 0
+      const setsLabel = countLabel(t, 'count.sets', sets)
+      if (plan.length === 0) {
+        return (
+          <div>
+            <p className="sub">{t('coach.answerBodyLibrary', { part, list: library.join(sep) })}</p>
+            {library.length > 0 ? (
+              <div className="chip-row">
+                {(answer.libraryExercises ?? []).map((id) => (
+                  <button key={id} type="button" className="chip" onClick={() => onOpenExercise(id)}>
+                    {name(id)}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        )
+      }
+      return (
+        <div>
+          <p className="sub">
+            {t('coach.answerBodyPlan', {
+              part,
+              list: plan.join(sep),
+              days: (answer.dayKeys ?? []).map(dayLabel).join(sep),
+              sets: setsLabel,
+            })}
+          </p>
+          {sets < MIN_WEEKLY_SETS ? (
+            <p className="sub">{t('coach.answerBodyLow', { min: MIN_WEEKLY_SETS })}</p>
+          ) : null}
+          {sets > MAX_WEEKLY_SETS ? (
+            <p className="sub">{t('coach.answerBodyHigh', { max: MAX_WEEKLY_SETS })}</p>
+          ) : null}
+        </div>
+      )
+    }
+    if (answer.intent === 'pain') {
+      const avoid = (answer.avoid ?? []).map(name)
+      if (avoid.length === 0) return <p className="sub">{t('coach.answerPainNoList')}</p>
+      return <p className="sub">{t('coach.answerPain', { list: avoid.join(sep) })}</p>
+    }
     return <p className="sub">{t('coach.answerFallback')}</p>
   }
 
@@ -117,7 +170,7 @@ export default function CoachCard({
       <h2>{t('coach.title')}</h2>
       <p className="sub">{t('coach.hint')}</p>
       <div className="chip-row">
-        {(['qToday', 'qVolume', 'qProgress', 'qStall'] as const).map((k) => (
+        {(['qToday', 'qVolume', 'qProgress', 'qStall', 'qPain'] as const).map((k) => (
           <button key={k} type="button" className="chip" onClick={() => ask(t(`coach.${k}`))}>
             {t(`coach.${k}`)}
           </button>
