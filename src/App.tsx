@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
+import { App as CapApp } from '@capacitor/app'
 import { useTranslation } from 'react-i18next'
 import { BottomNav } from './components/ui'
 import { applyLang, type Lang } from './i18n'
@@ -14,6 +16,7 @@ import ProfileScreen from './screens/Profile'
 import Session from './screens/Session'
 import Anatomy from './screens/Anatomy'
 import type { ProgramDay } from './engine/types'
+import { backAction } from './navigation'
 
 type Tab = 'home' | 'library' | 'body' | 'profile'
 
@@ -38,6 +41,41 @@ export default function App() {
       setReady(true)
     })()
   }, [])
+
+  // Android has a back gesture and the web view has no history to walk, so the
+  // app decides what back means instead of closing over a running session.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+    const listener = CapApp.addListener('backButton', () => {
+      const action = backAction({
+        tab,
+        editing,
+        openExercise: open !== null,
+        inSession: sessionDay !== null,
+      })
+      if (action === 'leaveEditor') {
+        if (profile) setEditing(false)
+        else void CapApp.exitApp()
+        return
+      }
+      if (action === 'askAboutSession') {
+        if (window.confirm(t('back.sessionConfirm'))) void CapApp.exitApp()
+        return
+      }
+      if (action === 'closeExercise') {
+        setOpen(null)
+        return
+      }
+      if (action === 'goHome') {
+        setTab('home')
+        return
+      }
+      void CapApp.exitApp()
+    })
+    return () => {
+      void listener.then((handle) => handle.remove())
+    }
+  }, [tab, editing, open, sessionDay, profile, t])
 
   const handleLang = (lang: Lang) => {
     applyLang(lang)
