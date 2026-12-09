@@ -48,7 +48,8 @@ export default function Mover3D({ id }: { id: MoverId }) {
     // The rigged human mesh gets a warmer, less shiny skin than the clay surface,
     // so it reads as a person under the same studio light.
     const humanMat = new THREE.MeshStandardMaterial({
-      color: '#c69a76',
+      color: '#ffffff',
+      vertexColors: true,
       roughness: 0.85,
       metalness: 0.0,
       envMapIntensity: 0.3,
@@ -184,7 +185,7 @@ export default function Mover3D({ id }: { id: MoverId }) {
     const points: THREE.Vector3[] = []
     for (let i = 0; i <= 16; i++) {
       const j = pose((i / 16) * cycle)
-      const sp = setSkin(j)
+      const sp = buildSkin(skinPrims(j)).positions
       for (let q = 0; q < sp.length; q += 12) points.push(new THREE.Vector3(sp[q], sp[q + 1], sp[q + 2]))
       if (j.bar) {
         const b = v3(j.bar.center)

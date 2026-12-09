@@ -21,7 +21,7 @@ export class HumanRig {
         this.rest.set(o.name, { p: o.position.clone(), q: o.quaternion.clone() })
       }
     })
-    if (new URLSearchParams(window.location.search).get('clothes') === '1') this.dress(scene)
+    this.dress(scene)
     this.holder.updateMatrixWorld(true)
     const d = (a: string, b: string) => this.pos(a).distanceTo(this.pos(b))
     const legs = d('thigh_l', 'calf_l') + d('calf_l', 'foot_l')
@@ -44,18 +44,20 @@ export class HumanRig {
     const SKIN = new THREE.Color('#c69a76')
     const SHORTS = new THREE.Color('#252b34')
     const TOP = new THREE.Color('#d9d3c7')
-    const DARK = new THREE.Color('#242424')
+    const EYES = new THREE.Color('#3b332c')
+    const BROWS = new THREE.Color('#5b4636')
     root.traverse((o) => {
       const m = o as THREE.Mesh
       if (!m.isMesh || !m.geometry) return
       const g = m.geometry as THREE.BufferGeometry
       if (/eye|brow/i.test(m.name)) {
+        const tone = /brow/i.test(m.name) ? BROWS : EYES
         const n = g.getAttribute('position').count
         const c = new Float32Array(n * 3)
         for (let i = 0; i < n; i++) {
-          c[i * 3] = DARK.r
-          c[i * 3 + 1] = DARK.g
-          c[i * 3 + 2] = DARK.b
+          c[i * 3] = tone.r
+          c[i * 3 + 1] = tone.g
+          c[i * 3 + 2] = tone.b
         }
         g.setAttribute('color', new THREE.BufferAttribute(c, 3))
         return
