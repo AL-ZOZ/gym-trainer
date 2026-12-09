@@ -210,3 +210,38 @@ describe('every one-tap question routes where it says', () => {
     }
   }
 })
+
+describe('week awareness', () => {
+  const planned3: Profile = { ...profile, daysPerWeek: 3 }
+
+  it('counts the sessions this week against the plan', () => {
+    const a = coachAnswer('الأسبوع ده عامل إيه؟', {
+      profile: planned3,
+      program,
+      logs,
+      today: new Date('2026-12-08T12:00:00.000Z'),
+    })
+    expect(a.intent).toBe('week')
+    expect(a.weekSessions).toBe(2)
+    expect(a.weekPlanned).toBe(3)
+    expect(a.programWeek).toBe(2)
+    expect(a.deloadDue).toBe(false)
+  })
+
+  it('says when the deload week has come round', () => {
+    const a = coachAnswer('deload', {
+      profile: planned3,
+      program,
+      logs,
+      today: new Date('2026-12-29T12:00:00.000Z'),
+    })
+    expect(a.intent).toBe('week')
+    expect(a.programWeek).toBe(5)
+    expect(a.deloadDue).toBe(true)
+  })
+
+  it('does not let a week question fall through to sets', () => {
+    const a = coachAnswer('أنا ملتزم الأسبوع ده؟', { profile: planned3, program, logs, today: new Date('2026-12-08T12:00:00.000Z') })
+    expect(a.intent).toBe('week')
+  })
+})

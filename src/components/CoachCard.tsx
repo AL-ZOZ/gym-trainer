@@ -66,6 +66,26 @@ export default function CoachCard({
         </p>
       )
     }
+    if (answer.intent === 'week') {
+      const done = answer.weekSessions ?? 0
+      const planned = answer.weekPlanned ?? 0
+      const left = Math.max(0, planned - done)
+      return (
+        <div>
+          <p className="sub">
+            {t('coach.answerWeek', { done: countLabel(t, 'count.sessions', done), planned })}
+          </p>
+          {planned === 0 ? null : left > 0 ? (
+            <p className="sub">{t('coach.answerWeekLeft', { left: countLabel(t, 'count.sessions', left) })}</p>
+          ) : (
+            <p className="sub">{t('coach.answerWeekDone')}</p>
+          )}
+          {answer.deloadDue ? (
+            <p className="sub">{t('coach.answerDeload', { week: answer.programWeek ?? 0 })}</p>
+          ) : null}
+        </div>
+      )
+    }
     if (answer.intent === 'volume') {
       const list = answer.muscles ?? []
       const low = list.filter((m) => m.sets > 0 && m.sets < MIN_WEEKLY_SETS).slice(0, 4)
@@ -170,7 +190,7 @@ export default function CoachCard({
       <h2>{t('coach.title')}</h2>
       <p className="sub">{t('coach.hint')}</p>
       <div className="chip-row">
-        {(['qToday', 'qVolume', 'qProgress', 'qStall', 'qPain'] as const).map((k) => (
+        {(['qToday', 'qWeek', 'qVolume', 'qProgress', 'qStall', 'qPain'] as const).map((k) => (
           <button key={k} type="button" className="chip" onClick={() => ask(t(`coach.${k}`))}>
             {t(`coach.${k}`)}
           </button>

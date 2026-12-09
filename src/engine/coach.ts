@@ -1,7 +1,9 @@
 import { ALL_EXERCISES, EXERCISE_BY_ID } from '../data/exercises'
 import type { Profile } from '../data/profile'
 import type { Category, Exercise, MuscleId } from '../data/types'
+import { weeklySeries, weekStart } from './analytics'
 import { avoidedFor } from './injury'
+import { weekPlan } from './progression'
 import { exerciseHistory, personalBest, trendSinceFirst } from './history'
 import { dayIndexFor, estimateProgramMinutes } from './plan'
 import type { SessionLog } from './session'
@@ -16,6 +18,7 @@ export type CoachIntent =
   | 'volume'
   | 'progress'
   | 'stall'
+  | 'week'
   | 'exercise'
   | 'bodypart'
   | 'pain'
@@ -46,6 +49,11 @@ export interface CoachAnswer {
   lifts?: LiftProgress[]
   stalled?: string[]
   exerciseId?: string
+  // How the current week is going, and whether the fifth week deload is here.
+  weekSessions?: number
+  weekPlanned?: number
+  programWeek?: number
+  deloadDue?: boolean
   category?: Category
   planExercises?: string[]
   dayKeys?: string[]
@@ -60,6 +68,17 @@ const WORDS = {
   progress: ['تقدمي', 'تقدم', 'أرقامي', 'أوزاني', 'progress', 'numbers', 'moving', 'lift', 'pr'],
   stall: ['مفيش تحسن', 'ثابت', 'واقف', 'stall', 'stuck', 'plateau', 'nothing is improving', 'not improving', 'no progress'],
   exercise: ['إزاي', 'ازاي', 'شكل', 'how do i', 'form', 'technique'],
+  week: [
+    'الأسبوع',
+    'الاسبوع',
+    'this week',
+    'week',
+    'ملتزم',
+    'التزام',
+    'on track',
+    'deload',
+    'تخفيف',
+  ],
 }
 
 function hasAny(text: string, words: string[]): boolean {
@@ -186,6 +205,20 @@ export function coachAnswer(question: string, ctx: CoachContext): CoachAnswer {
   }
   if (hasAny(q, WORDS.volume)) {
     return { intent: 'volume', muscles: weeklyVolume(ctx.program ?? { days: [] } as unknown as Program) }
+  }
+  if (hasAny(q, WORDS.week)) {
+    const planned = Math.max(0, Math.round(ctx.profile.daysPerWeek ?? ctx.program?.daysPerWeek ?? 0))
+    const series = weeklySeries(ctx.logs, 1, ctx.today)
+    const sessions = series[0]?.sessions ?? 0
+    let programWeek: number | undefined
+    let deloadDue = false
+    const started = ctx.program ? new Date(ctx.program.createdAt) : null
+    if (started && !Number.isNaN(started.getTime())) {
+      const weeks = Math.floor((weekStart(ctx.today).getTime() - weekStart(started).getTime()) / (7 * 24 * 60 * 60 * 1000))
+      programWeek = Math.max(1, weeks + 1)
+      deloadDue = weekPlan(programWeek).deload
+    }
+    return { intent: 'week', weekSessions: sessions, weekPlanned: planned, programWeek, deloadDue }
   }
   if (hasAny(q, WORDS.progress)) {
     return { intent: 'progress', lifts: liftsFor(ctx.logs).slice(0, 5) }
