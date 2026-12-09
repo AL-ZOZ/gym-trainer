@@ -86,7 +86,7 @@ export default function Mover3D({ id }: { id: MoverId }) {
     // The rigged human mesh is the figure. The clay surface stays as the
     // fallback if the model cannot be loaded, so the screen never goes empty.
     if (params.get('figure') !== 'clay') {
-      new GLTFLoader().load(`${import.meta.env.BASE_URL}models/human.glb`, (g) => {
+      new GLTFLoader().load(`${import.meta.env.BASE_URL}models/human_mh.glb`, (g) => {
         const root = g.scene
         root.traverse((o) => {
           const m = o as THREE.Mesh

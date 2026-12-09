@@ -3,10 +3,39 @@ import { RIG, solveTwoBone, type Joints, type Vec3 } from '../engine/mover'
 
 const V = (p: Vec3) => new THREE.Vector3(p.x, p.y, p.z)
 
-// Drives a rigged human mesh (Quaternius Universal Base Characters, CC0) from
-// the same solved joints the clay figure uses. Directions come from the joints;
-// the two-bone solver uses the mesh's own bone lengths, so the hands still land
-// on the bar whatever the mesh's proportions are.
+// Logical bone name -> bone name in the MakeHuman-derived skeleton. The side is
+// an L / R suffix. (three strips the dots from glTF node names, so the bones
+// arrive as `upperleg01L`, not `upperleg01.L`.)
+const NAMES: Record<string, string> = {
+  pelvis: 'root',
+  spine_01: 'spine05',
+  spine_02: 'spine03',
+  spine_03: 'spine01',
+  neck_01: 'neck01',
+  Head: 'head',
+  clavicle: 'clavicle',
+  upperarm: 'upperarm01',
+  lowerarm: 'lowerarm01',
+  hand: 'wrist',
+  middle_01: 'finger3-1',
+  thigh: 'upperleg01',
+  calf: 'lowerleg01',
+  foot: 'foot',
+  ball: 'toe1-1',
+}
+const side = (s: 'l' | 'r') => (s === 'l' ? 'L' : 'R')
+
+// 'thigh_l' -> 'upperleg01.L', 'middle_02_l' -> 'finger3-2.L'.
+const DIGIT: Record<string, number> = { thumb: 1, index: 2, middle: 3, ring: 4, pinky: 5 }
+function realName(n: string): string {
+  const m = /^(.*)_(l|r)$/.exec(n)
+  if (!m) return NAMES[n] ?? n
+  const sfx = side(m[2] as 'l' | 'r')
+  const d = /^(thumb|index|middle|ring|pinky)_0(\d)$/.exec(m[1])
+  if (d) return `finger${DIGIT[d[1]]}-${d[2]}${sfx}`
+  return `${NAMES[m[1]] ?? m[1]}${sfx}`
+}
+
 export class HumanRig {
   readonly holder = new THREE.Group()
   private bones = new Map<string, THREE.Bone>()
@@ -119,15 +148,22 @@ export class HumanRig {
     const neck = (p: THREE.Vector3) => {
       const d = Math.abs(p.x - midX) / hgt
       const t = Math.min(Math.max((d - 0.055) / 0.075, 0), 1)
-      return y(0.845) + hgt * 0.032 * t * t * (3 - 2 * t)
+      return y(0.815) + hgt * 0.022 * t * t * (3 - 2 * t)
     }
     const waist = y(0.585)
     const hem = y(0.40)
+    // A vertical plane either side of the spine is the cleanest way to end the
+    // sleeve: in the rest A-pose everything wider than the deltoid is arm, so the
+    // garment keeps a straight edge instead of a per-triangle ragged one. The
+    // last region catches whatever no band claims (hands, head, feet) and leaves
+    // it skin.
+    const armEdge = 0.235
+    const inTorso = (p: THREE.Vector3) => armEdge - Math.abs(p.x - midX)
     const regions: Array<{ keep: Array<(p: THREE.Vector3) => number>; mat: number }> = [
       { keep: [(p) => hem - p.y], mat: 0 },
-      { keep: [(p) => p.y - hem, (p) => waist - p.y], mat: 1 },
-      { keep: [(p) => p.y - waist, (p) => neck(p) - p.y], mat: 2 },
-      { keep: [(p) => p.y - neck(p)], mat: 0 },
+      { keep: [(p) => p.y - hem, (p) => waist - p.y, inTorso], mat: 1 },
+      { keep: [(p) => p.y - waist, (p) => neck(p) - p.y, inTorso], mat: 2 },
+      { keep: [], mat: 0 },
     ]
     // Split every triangle once before cutting. The collar is a curve, and a
     // boundary can only bend at the points where it crosses a mesh edge, so on
@@ -146,9 +182,31 @@ export class HumanRig {
         [ab, bc, ca],
       ]
     }
+
+
+    const skin = (Array.isArray(src.material) ? src.material[0] : src.material) as THREE.Material
+    // The dense base mesh needs neither the subdivision (its grid is already
+    // finer than the collar curve) nor the cut on triangles that sit wholly
+    // above the neckline or wholly below the hem, so skip both: 96k triangles
+    // through the cutter took seconds on load.
+    const dense = pos.count > 20000
+    let neckTop = 0
     for (let f = 0; f < idx.count; f += 3) {
       const tri: V[] = [read(idx.getX(f)), read(idx.getX(f + 1)), read(idx.getX(f + 2))]
-      for (const piece0 of sub(tri)) {
+      if (dense) {
+        let lo = Infinity
+        let hi = -Infinity
+        for (const v of tri) {
+          lo = Math.min(lo, v.p.y)
+          hi = Math.max(hi, v.p.y)
+        }
+        if (!neckTop) neckTop = y(0.845) + hgt * 0.032
+        if (lo >= neckTop || hi <= hem) {
+          buckets[0].push(tri)
+          continue
+        }
+      }
+      for (const piece0 of dense ? [tri] : sub(tri)) {
         for (const r of regions) {
           let piece = piece0
           for (const keep of r.keep) {
@@ -186,7 +244,6 @@ export class HumanRig {
     g.setAttribute('skinIndex', new THREE.Float32BufferAttribute(J, 4))
     g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(W, 4))
     for (const gr of groups) g.addGroup(gr.start, gr.count, gr.materialIndex)
-    const skin = src.material as THREE.Material
     src.material = [
       skin,
       new THREE.MeshStandardMaterial({ color: '#252b34', roughness: 0.88, metalness: 0 }),
@@ -197,7 +254,9 @@ export class HumanRig {
   }
 
   private b(n: string) {
-    return this.bones.get(n)!
+    const bone = this.bones.get(realName(n))
+    if (!bone) throw new Error(`missing bone ${realName(n)} (from ${n})`)
+    return bone
   }
   private pos(n: string) {
     return this.b(n).getWorldPosition(new THREE.Vector3())
@@ -259,9 +318,6 @@ export class HumanRig {
       this.aim(`thigh_${s}`, `calf_${s}`, knee)
       this.aim(`calf_${s}`, `foot_${s}`, ankle)
       this.aim(`foot_${s}`, `ball_${s}`, V(j.toes[s]))
-      // The foot mesh is small and thin at phone size, so it reads as a stub.
-      this.b(`foot_${s}`).scale.setScalar(1.14)
-      this.b(`ball_${s}`).rotateX(0.12)
     }
     // Curl the fingers into a fist, so the hand closes on the bar, and bring the
     // thumb across them: without the thumb the hand reads as a mitten at phone
