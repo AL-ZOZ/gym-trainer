@@ -248,5 +248,9 @@
   "back.sessionConfirm": "A session is running. Close the app and leave it?",
   "dash.resumeTitle": "Unfinished session",
   "dash.resumeBody": "You have a session on {{day}} with {{sets}} logged. Finish it before starting another.",
-  "dash.resumeButton": "Resume session"
+  "dash.resumeButton": "Resume session",
+  "motion.title": "Movement",
+  "motion.label": "Exercise movement",
+  "motion.play": "Play",
+  "motion.pause": "Pause"
 }

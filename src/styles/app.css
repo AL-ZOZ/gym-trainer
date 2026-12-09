@@ -452,3 +452,37 @@ input[type='number'] { appearance: textfield; -moz-appearance: textfield; -webki
 .anatomy-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; opacity: 0.7; }
 
 .card .chip-row { flex-wrap: wrap; }
+
+.motion { display: flex; flex-direction: column; gap: 10px; }
+.motion svg { width: 100%; height: auto; max-height: 300px; display: block; }
+.motion-torso { fill: var(--text); opacity: .92; }
+.motion-limb {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.motion-head { fill: var(--text); stroke: var(--surface-2); stroke-width: 1.6; }
+.motion-far polyline {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.motion-load line { stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; }
+.motion-load circle { fill: var(--accent); stroke: none; }
+.motion-trail {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+  opacity: .55;
+}
+.motion-ground { stroke: var(--line-strong); stroke-width: 1.6; stroke-linecap: round; }
+.motion-bench rect { fill: var(--line-strong); }
+.motion-bench line { stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.motion-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.motion-name { font-size: 12px; color: var(--text-dim); }
+.motion-compact svg { max-height: 190px; }

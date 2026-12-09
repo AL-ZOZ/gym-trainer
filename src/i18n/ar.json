@@ -260,5 +260,9 @@
   "back.sessionConfirm": "الجلسة شغالة. تقفل التطبيق وتسيب الجلسة؟",
   "dash.resumeTitle": "جلسة مفتوحة",
   "dash.resumeBody": "عندك جلسة على {{day}} مسجل فيها {{sets}}. كمّلها قبل ما تبدأ غيرها.",
-  "dash.resumeButton": "كمّل الجلسة"
+  "dash.resumeButton": "كمّل الجلسة",
+  "motion.title": "الحركة",
+  "motion.label": "حركة التمرين",
+  "motion.play": "شغّل",
+  "motion.pause": "وقّف"
 }
