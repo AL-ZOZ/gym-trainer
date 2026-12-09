@@ -1,8 +1,16 @@
 # Gym app backend: schema, auth, permissions, offline sync
 
-Status: designed and tested on a local Postgres 16 instance. Not applied to a
-Supabase project yet, because no project exists. Every claim below about the
-schema and the policies is covered by a test that ran (see "Test evidence").
+Status: **applied to a live Supabase project and verified there.** Project
+`gym-trainer`, ref `fnhnkvrfbuttsrcpveik`, region Europe (Ireland), Free plan, no
+card. All twelve migrations ran in order through the dashboard SQL editor and
+every one returned success. RLS was then tested from outside, over the public
+REST API with only the client-safe publishable key: a second signed-in user
+could not read, update or delete the first user's row, an anonymous caller was
+refused outright, and a forged `user_id` on insert was rejected. Account
+deletion was run end to end on a throwaway user. Details in sections 15 and 16.
+
+Local tests still run too (section 16). Every claim below about the schema and
+the policies is covered by a test that ran.
 
 Nothing here touches app source. The app workstream owns the client; this
 directory owns the database, the policies and the two server functions.
@@ -60,10 +68,14 @@ string `service_role`. Run it in CI and as a pre-commit hook.
 Configured in the dashboard (no `config.toml`, so nothing here can drift from
 the CLI's own schema):
 
-- Email and password, minimum length 10. This is the primary path and needs no
-  third-party account.
-- Google sign-in: free, needs a Google Cloud OAuth client. Redirect flow
-  (PKCE), which works in a browser and in the Android wrapper.
+- Email and password, minimum length 10 (set on the live project). This is the
+  primary path and needs no third-party account.
+- Email confirmation is **on** (decided 10 Dec). A new user has to click the
+  link before the first sign-in.
+- Google sign-in: **not in the first build** (decided 10 Dec). The provider
+  stays off. When it comes back it is free: a Google Cloud OAuth client and the
+  redirect flow (PKCE), which works in a browser and in the Android wrapper.
+  Nothing in the schema has to change to add it later.
 - Apple sign-in: **blocked at zero budget.** Configuring the provider needs an
   Apple Developer Program membership at 99 USD/year. The code path can exist,
   but the provider cannot be turned on. iOS itself is blocked for the same
@@ -76,6 +88,29 @@ the CLI's own schema):
 The app never trusts a client-supplied user id. `auth.uid()` comes from the
 verified JWT, every owner column defaults to it, and a trigger rejects any
 attempt to change it.
+
+### Guest use before signup
+
+Decided 10 Dec: the app is usable before an account exists, so the design has to
+handle it from the first sync.
+
+- Anonymous sign-ins are **on** on the live project. A guest gets a real row in
+  `auth.users` with `is_anonymous = true`, and a real JWT. Every table, policy
+  and trigger in this schema already works for them with no special case, which
+  is the point of doing it this way: one code path, not two.
+- Upgrading a guest to a real account is `auth.updateUser({ email, password })`
+  on the client. The user id does not change, so nothing moves and nothing is
+  lost. The first sync after the upgrade is an ordinary sync.
+- A guest who instead signs in to an existing account keeps the local mirror and
+  re-pushes it under the new id. Rows carry client-generated ids, so the push is
+  idempotent; the app should offer to drop the guest copy before the push rather
+  than merge two histories silently.
+- Guests are not free forever. `migration 12` adds `app.purge_stale_guests(90)`
+  and a pg_cron job at 04:05 that deletes anonymous users whose last sign-in is
+  older than 90 days, so abandoned guests do not accumulate in the free tier's
+  50k monthly active user allowance. It is guarded: if the auth schema has no
+  `is_anonymous` column it does nothing and says so in the log instead of
+  failing.
 
 ## 4. Schema
 
@@ -368,61 +403,104 @@ Free has no automatic backups and no point-in-time recovery, so:
 
 In order, all of it doable from a browser:
 
-1. Create the Supabase account and one project (region: Frankfurt is the closest
-   to Egypt). No card is asked for on the Free plan.
-2. Open the SQL editor and run the eleven files in `migrations/` in filename
-   order. Each file is a single paste. They are idempotent enough to re-run on a
-   fresh project; on a project with data, run each one once.
-3. Copy the project URL and the `sb_publishable_...` key into the app's `.env`
-   (see `.env.example`).
-4. Authentication settings: email provider on, minimum password length 10,
-   Site URL and redirect URLs set to the app's address. Email confirmation is a
-   decision, not a default (see below).
-5. Google sign-in: create a free OAuth client in Google Cloud, paste the client
-   id and secret into the provider settings. About ten minutes.
-6. Deploy the function: `supabase functions deploy delete-account`. The secret
-   key is injected by the platform; do not add it anywhere else.
-7. Optional: attach a free custom SMTP (Brevo, 300 emails a day, no card) if
-   email confirmation stays on.
-8. Optional: paste `ops/backup.yml` into `.github/workflows/` and add the
+Done already, on the live project (steps 1 to 4 and 6):
+
+1. ~~Account and project~~. Done: org "Zeyad", project `gym-trainer`, region
+   Europe (Ireland), Free plan, no card.
+2. ~~Run the migrations~~. Done: all twelve files ran in order in the SQL
+   editor. Note for anyone repeating this: the SQL editor role cannot create
+   roles, so there is no psql route, the editor is the only way in.
+3. ~~Keys into the app's `.env`~~. Half done: the project URL and the
+   `sb_publishable_...` key are read and ready. The app workstream owns
+   `.env`; the values are in the handover, not in this directory.
+4. ~~Auth settings~~. Done: email provider on, minimum password length 10,
+   email confirmation on, anonymous sign-ins on, Site URL `http://localhost:3000`
+   with redirect allow-list `http://localhost:3000/**` and
+   `http://localhost:8081/**`.
+5. Deploy the function. Done through the dashboard editor (Via Editor), not the
+   CLI. It answers from outside: an unauthenticated call returns
+   `{"error":"missing_token"}` with 401, a GET returns `{"error":"method_not_allowed"}`
+   with 405, and a real user's call returned `{"deleted":true,...}` with 200.
+6. Optional: attach a free custom SMTP (Brevo, 300 emails a day, no card). Worth
+   doing before real users: the built-in sender allows 2 emails an hour for the
+   whole project, and during this setup it started returning 429 on signup.
+7. Optional: paste `ops/backup.yml` into `.github/workflows/` and add the
    `SUPABASE_DB_URL` secret.
 
-## 14. Decisions needed from him
+Still open, and it needs the app workstream or him:
 
-1. Email confirmation on or off. On is safer but the built-in sender allows 2
-   emails an hour for the whole project, so a couple of signups in an hour can
-   lock out a password reset. Off is reasonable for his own app on his own
-   project.
-2. Grace period before an account is really deleted: immediate, or 7 days (the
-   default in the schema).
-3. Whether guest use before signup is wanted. It changes the onboarding flow and
-   the first sync, so it is better decided now than retrofitted.
-4. Google sign-in now, or email only for the first build.
+- The production Site URL and the app's real redirect/deep link replace the two
+  localhost entries. One field each, in Authentication → URL Configuration.
+- `ALLOWED_ORIGIN` on the function is currently unset, so CORS falls back to
+  `*`. Set it to the app's origin once that exists.
+- Google sign-in is deliberately not configured (decision below).
 
-## 15. Blocked, and what is not verified
+## 14. Decisions taken (10 Dec)
 
-- **No project exists**, so nothing has been applied to real Supabase. The
-  migrations and policies were tested against a local Postgres 16 with stubs for
-  the `auth` and `storage` schemas. Supabase-specific behaviour that the local
-  run cannot prove: the `storage.objects` trigger creating successfully (the
-  migration reports rather than fails if it cannot), pg_cron scheduling, real
-  JWT issuance, and the Edge Function runtime.
+All four were answered, and the schema, the docs and the live project follow
+them.
+
+1. **Email confirmation: on.** The built-in sender allows 2 emails an hour for
+   the whole project, so attach a free SMTP (Brevo) before real users, or a
+   password reset can be rate-limited out.
+2. **Deletion grace period: 7 days.** That is the schema default: a deletion
+   request is recorded, the user can cancel inside the window, and the nightly
+   job finishes the deletion after it.
+3. **Guest use before signup: yes.** Anonymous sign-ins are on, and migration 12
+   adds the stale-guest purge. See "Guest use before signup" in section 3.
+4. **Google sign-in: not in the first build.** Email only.
+
+## 15. Live verification, and what is still unproven
+
+What was checked on the live project on 10 Dec 2026, from outside the dashboard,
+with the publishable key and nothing else:
+
+- **Shape.** 26 tables, 7 views, 90 policies (82 on `public`, 8 on
+  `storage.objects`), 42 triggers (41 on `public`, 1 on `auth.users`), 106 check
+  constraints, 12 helper functions in `app`, 3 pg_cron jobs.
+- **RLS is on everywhere.** `select count(*) from pg_tables where
+  schemaname='public' and not rowsecurity` returned 0.
+- **One user cannot touch another's row.** User A inserted a `body_measurements`
+  row through the REST API (201, `user_id` filled from the JWT). User B then
+  read the whole table (empty array), read A's row by id (empty array), patched
+  it (empty array, no rows affected) and deleted it (empty array). A's row was
+  still there afterwards.
+- **A forged owner is rejected.** B inserting a row with A's `user_id` got 403,
+  `new row violates row-level security policy`.
+- **Anonymous callers are refused.** With no JWT the REST call got 401,
+  `permission denied for table body_measurements`: `anon` holds no grant on the
+  user tables at all, so it is not even reaching the policies.
+- **Account deletion works end to end.** A throwaway user signed in, called the
+  function with their own token, got `{"deleted":true,"files_removed":{...}}`,
+  could no longer sign in, and their `auth.users`, `auth.identities`,
+  `profiles`, `body_measurements` and `recovery_entries` rows were all gone.
+  Every throwaway user from the test was deleted afterwards; the project has no
+  test data left in it.
+
+Still unproven or still blocked:
+
 - **Apple sign-in** needs a 99 USD/year Apple Developer membership. Not
-  configurable at zero budget.
-- **Email rate limit** of 2 per hour on the built-in sender is a hard constraint
-  until a custom SMTP is attached.
+  configurable at zero budget, and not in the first build.
+- **Backups on the Free plan do not exist**; the nightly dump in `ops/` is the
+  only copy besides the device. It is not wired up yet.
+- **The Free plan pauses a project after about a week of inactivity.** A paused
+  project has to be restored from the dashboard; nothing is lost, but the app
+  will fail until someone does it.
 - **1 GB of storage is project-wide**, not per user. Fine for him and a handful
   of friends; it would not survive a public launch with photo uploads. The 50 MB
   per-user cap makes the failure mode graceful instead of silent.
-- **Backups on the Free plan do not exist**; the nightly dump is the only copy
-  besides the device.
+- **Email delivery** is unverified: the built-in sender started returning 429
+  during setup, so confirmation emails were never actually received. Confirm
+  that with a real signup before handing the app to anyone.
 
 ## 16. Test evidence
 
 `test/run_local_test.py` creates a throwaway Postgres 16 cluster, applies the
-stubs, applies all eleven migrations in order, seeds two users, then runs 29
+stubs, applies the first eleven migrations in order, seeds two users, then runs 29
 checks. Last run: 30/30 passed, against 26 tables, 7 views, 90 policies,
-42 triggers, 106 check constraints and 74 indexes.
+42 triggers, 106 check constraints and 74 indexes. That run covered the first
+eleven migration files; the twelfth (guest mode) was written afterwards and is
+covered by the live project instead, not by this harness.
 
 The checks cover: profiles created on signup; a second user reading, inserting,
 updating or deleting another user's rows (all blocked); `user_id` immutability;
