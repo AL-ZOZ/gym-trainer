@@ -159,11 +159,18 @@ export class HumanRig {
     // it skin.
     const armEdge = 0.235
     const inTorso = (p: THREE.Vector3) => armEdge - Math.abs(p.x - midX)
+    // Regions are tried independently, not as else-if, so each triangle must
+    // match exactly one: a plain catch-all would also push every garment
+    // triangle into the skin bucket, and the two surfaces would fight for the
+    // same depth and show up as a sawtooth hem. The last region is therefore
+    // "outside every band", written as one keep that takes the max of the three
+    // ways of being outside.
+    const outside = (p: THREE.Vector3) =>
+      Math.max(hem - p.y, p.y - neck(p), Math.abs(p.x - midX) - armEdge)
     const regions: Array<{ keep: Array<(p: THREE.Vector3) => number>; mat: number }> = [
-      { keep: [(p) => hem - p.y], mat: 0 },
       { keep: [(p) => p.y - hem, (p) => waist - p.y, inTorso], mat: 1 },
       { keep: [(p) => p.y - waist, (p) => neck(p) - p.y, inTorso], mat: 2 },
-      { keep: [], mat: 0 },
+      { keep: [outside], mat: 0 },
     ]
     // Split every triangle once before cutting. The collar is a curve, and a
     // boundary can only bend at the points where it crosses a mesh edge, so on
@@ -298,7 +305,18 @@ export class HumanRig {
       const len = this.pos(c).distanceTo(this.pos(a))
       this.aim(a, c, this.pos(a).add(spine.clone().multiplyScalar(len)))
     }
-    this.aim('neck_01', 'Head', V(j.head))
+    // A bent-over row gives a head target well above the shoulders, and aiming
+    // the neck straight at it made him look at the ceiling. Keep the neck within
+    // 40 degrees of the spine, so the head follows the torso and still takes the
+    // pose's own turn.
+    {
+      const neck = this.pos('neck_01')
+      const want = V(j.head).sub(neck).normalize()
+      const ang = want.angleTo(spine)
+      const limit = 0.7
+      const dir = ang > limit ? spine.clone().lerp(want, limit / ang).normalize() : want
+      this.aim('neck_01', 'Head', neck.clone().add(dir.multiplyScalar(this.pos('Head').distanceTo(neck) || 0.2)))
+    }
 
     for (const s of ['l', 'r'] as const) {
       this.aim(`clavicle_${s}`, `upperarm_${s}`, V(j.shoulders[s]))
