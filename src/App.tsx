@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { BottomNav } from './components/ui'
 import { applyLang, type Lang } from './i18n'
 import { loadLanguage, loadProfile, saveLanguage, saveProfile, clearProfile } from './db/repo'
+import { EXERCISE_BY_ID } from './data/exercises'
 import { EMPTY_PROFILE, type Profile } from './data/profile'
 import type { Exercise } from './data/types'
 import Onboarding from './screens/Onboarding'
@@ -118,6 +119,7 @@ export default function App() {
             onOpenLibrary={() => setTab('library')}
             onStartDay={(day) => setSessionDay(day)}
             onDaysChange={(days) => void handleDays(days)}
+            onOpenExercise={(id) => setOpen(EXERCISE_BY_ID[id] ?? null)}
           />
         )}
         {tab === 'library' && <Library onOpen={setOpen} />}

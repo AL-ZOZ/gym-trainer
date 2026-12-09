@@ -3,6 +3,7 @@ import { Card, KV, Pill, Stat } from '../components/ui'
 import { ALL_EXERCISES, coveredMuscles } from '../data/exercises'
 import { MUSCLES, MUSCLE_BY_ID } from '../data/muscles'
 import { bmi, type Profile } from '../data/profile'
+import CoachCard from '../components/CoachCard'
 import TodayPlan from './TodayPlan'
 import type { ProgramDay } from '../engine/types'
 
@@ -11,11 +12,13 @@ export default function Dashboard({
   onOpenLibrary,
   onStartDay,
   onDaysChange,
+  onOpenExercise,
 }: {
   profile: Profile
   onOpenLibrary: () => void
   onStartDay: (day: ProgramDay) => void
   onDaysChange: (days: number) => void
+  onOpenExercise: (id: string) => void
 }) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
@@ -38,6 +41,8 @@ export default function Dashboard({
       </div>
 
       <TodayPlan profile={profile} onStart={onStartDay} onDaysChange={onDaysChange} />
+
+      <CoachCard profile={profile} onOpenExercise={onOpenExercise} />
 
       <Card>
         <div className="row between">

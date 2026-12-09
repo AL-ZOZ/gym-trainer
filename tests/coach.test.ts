@@ -1,0 +1,112 @@
+import { describe, expect, it } from 'vitest'
+import { coachAnswer, findExerciseInQuestion, liftsFor, stalledLifts } from '../src/engine/coach'
+import { EMPTY_PROFILE } from '../src/data/profile'
+import type { Profile } from '../src/data/profile'
+import type { Program } from '../src/engine/types'
+import type { SessionLog } from '../src/engine/session'
+
+const profile: Profile = { ...EMPTY_PROFILE, experience: 'intermediate' }
+
+const slot = (exerciseId: string) => ({ exerciseId, sets: 3, repsLow: 8, repsHigh: 12, restSec: 90, rpe: 8 })
+
+const program: Program = {
+  id: 'current',
+  splitId: 'upper-lower',
+  goal: 'hypertrophy',
+  daysPerWeek: 2,
+  sessionMinutes: 60,
+  days: [
+    { key: 'upper-a', nameEn: 'Upper A', nameAr: 'علوي أ', focus: ['pec_major'], slots: [slot('barbell-bench-press'), slot('barbell-row')] },
+    { key: 'lower-a', nameEn: 'Lower A', nameAr: 'سفلي أ', focus: ['quads'], slots: [slot('back-squat')] },
+  ],
+  avoided: [],
+  createdAt: '2026-12-01T00:00:00.000Z',
+  version: 1,
+}
+
+const log = (date: string, exerciseId: string, sets: Array<[number, number]>): SessionLog => ({
+  id: `log-${date}`,
+  date,
+  programDayKey: 'upper-a',
+  minutes: 45,
+  volumeKg: 0,
+  entries: [{ exerciseId, sets: sets.map(([reps, weightKg]) => ({ reps, weightKg, done: true })) }],
+})
+
+const logs = [
+  log('2026-12-01T10:00:00.000Z', 'barbell-bench-press', [[10, 60], [10, 60]]),
+  log('2026-12-08T10:00:00.000Z', 'barbell-bench-press', [[10, 60], [10, 60]]),
+  log('2026-12-08T10:00:00.000Z', 'barbell-row', [[8, 50]]),
+]
+
+describe('coach routing', () => {
+  it('answers what to train today from the plan', () => {
+    const a = coachAnswer('أتمرن إيه النهاردة؟', { profile, program, logs, today: new Date('2026-12-07T10:00:00.000Z') })
+    expect(a.intent).toBe('today')
+    expect(['upper-a', 'lower-a']).toContain(a.dayKey)
+    expect(a.exerciseCount).toBeGreaterThan(0)
+    expect(a.minutes).toBeGreaterThan(0)
+  })
+
+  it('says it is a rest day on a day the plan does not train', () => {
+    const a = coachAnswer('أتمرن إيه النهاردة؟', { profile, program, logs, today: new Date('2026-12-09T10:00:00.000Z') })
+    expect(a.intent).toBe('today')
+    expect(a.rest).toBe(true)
+    expect(a.exerciseCount).toBe(0)
+  })
+
+  it('says there is nothing planned when there is no program', () => {
+    const a = coachAnswer('what should I train today', { profile, program: null, logs, today: new Date() })
+    expect(a.intent).toBe('today')
+    expect(a.exerciseCount).toBe(0)
+  })
+
+  it('reports weekly volume per muscle', () => {
+    const a = coachAnswer('كام مجموعة في الأسبوع؟', { profile, program, logs, today: new Date() })
+    expect(a.intent).toBe('volume')
+    const chest = a.muscles?.find((m) => m.muscle === 'pec_major')
+    expect(chest?.sets).toBeGreaterThan(0)
+  })
+
+  it('lists the lifts he has logged for progress', () => {
+    const a = coachAnswer('أرقامي اتقدمت؟', { profile, program, logs, today: new Date() })
+    expect(a.intent).toBe('progress')
+    expect(a.lifts?.[0]?.exerciseId).toBe('barbell-bench-press')
+    expect(a.lifts?.[0]?.bestWeightKg).toBe(60)
+  })
+
+  it('finds a stalled lift', () => {
+    const a = coachAnswer('مفيش تحسن في البنش', { profile, program, logs, today: new Date() })
+    expect(a.intent).toBe('stall')
+    expect(a.stalled).toContain('barbell-bench-press')
+  })
+
+  it('opens an exercise when he names it', () => {
+    const ex = findExerciseInQuestion('إزاي أعمل ضغط البنش بالبار؟')
+    expect(ex?.id).toBe('barbell-bench-press')
+    const a = coachAnswer('إزاي أعمل ضغط البنش بالبار؟', { profile, program, logs, today: new Date() })
+    expect(a.intent).toBe('exercise')
+    expect(a.exerciseId).toBe('barbell-bench-press')
+  })
+
+  it('falls back when it does not understand', () => {
+    const a = coachAnswer('xyzzy', { profile, program, logs, today: new Date() })
+    expect(a.intent).toBe('fallback')
+  })
+})
+
+describe('lift summaries', () => {
+  it('orders lifts by how often they were trained', () => {
+    const lifts = liftsFor(logs)
+    expect(lifts[0].exerciseId).toBe('barbell-bench-press')
+    expect(lifts[0].sessions).toBe(2)
+  })
+
+  it('does not call a lift stalled when it improved', () => {
+    const improving = [
+      log('2026-12-01T10:00:00.000Z', 'barbell-bench-press', [[10, 60]]),
+      log('2026-12-08T10:00:00.000Z', 'barbell-bench-press', [[8, 70]]),
+    ]
+    expect(stalledLifts(improving)).not.toContain('barbell-bench-press')
+  })
+})
