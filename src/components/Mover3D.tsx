@@ -48,12 +48,13 @@ export default function Mover3D({ id }: { id: MoverId }) {
     // The rigged human mesh gets a warmer, less shiny skin than the clay surface,
     // so it reads as a person under the same studio light.
     const humanMat = new THREE.MeshStandardMaterial({
-      color: '#ffffff',
-      vertexColors: true,
+      color: '#c69a76',
       roughness: 0.85,
       metalness: 0.0,
       envMapIntensity: 0.3,
     })
+    const eyeMat = new THREE.MeshStandardMaterial({ color: '#3b332c', roughness: 0.35, metalness: 0 })
+    const browMat = new THREE.MeshStandardMaterial({ color: '#5b4636', roughness: 0.8, metalness: 0 })
     const barMat = new THREE.MeshStandardMaterial({ color: BAR, roughness: 0.28, metalness: 0.85, envMapIntensity: 0.9 })
     const plateMat = new THREE.MeshStandardMaterial({ color: PLATE, roughness: 0.55, metalness: 0.35 })
     const benchMat = new THREE.MeshStandardMaterial({ color: BENCH, roughness: 0.8, metalness: 0.05 })
@@ -90,7 +91,7 @@ export default function Mover3D({ id }: { id: MoverId }) {
         root.traverse((o) => {
           const m = o as THREE.Mesh
           if (m.isMesh) {
-            m.material = humanMat
+            m.material = /brow/i.test(m.name) ? browMat : /eye/i.test(m.name) ? eyeMat : humanMat
             m.frustumCulled = false
           }
         })
@@ -187,6 +188,18 @@ export default function Mover3D({ id }: { id: MoverId }) {
       const j = pose((i / 16) * cycle)
       const sp = buildSkin(skinPrims(j)).positions
       for (let q = 0; q < sp.length; q += 12) points.push(new THREE.Vector3(sp[q], sp[q + 1], sp[q + 2]))
+      // The head comes from the model, not from the procedural skin, so frame a
+      // generous sphere round the head joint as well or the crown leaves the
+      // top of the shot in the tall phases.
+      const hc = v3(j.head)
+      const up = new THREE.Vector3().subVectors(hc, v3(j.neck)).normalize()
+      const hub = hc.clone().addScaledVector(up, 0.05)
+      for (let k = 0; k < 10; k++) {
+        const a = (k / 10) * Math.PI * 2
+        points.push(hub.clone().add(new THREE.Vector3(Math.cos(a) * 0.13, 0, Math.sin(a) * 0.13)))
+        points.push(hub.clone().add(new THREE.Vector3(Math.cos(a) * 0.09, up.y * 0.14, Math.sin(a) * 0.09)))
+      }
+      points.push(hub.clone().addScaledVector(up, 0.19))
       if (j.bar) {
         const b = v3(j.bar.center)
         for (const x of [-0.58, 0.58]) {
@@ -311,6 +324,8 @@ export default function Mover3D({ id }: { id: MoverId }) {
       })
       bodyMat.dispose()
       humanMat.dispose()
+      eyeMat.dispose()
+      browMat.dispose()
       barMat.dispose()
       plateMat.dispose()
       benchMat.dispose()
