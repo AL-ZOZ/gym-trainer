@@ -1,0 +1,3995 @@
+{
+ "schemaVersion": 1,
+ "generatedFor": "AL-ZOZ/gym-trainer",
+ "model": {
+  "file": "anatomy.glb",
+  "format": "glTF 2.0 binary",
+  "triangles": 124752,
+  "vertices": 62675,
+  "bytes": 1973120,
+  "meshes": 108,
+  "muscles": 54,
+  "units": "metres",
+  "axes": "Y up, +Z front of the body, +X on the subject's right (their left hand is on -X)",
+  "origin": "between the feet, soles at y = 0",
+  "materials": "one base material per muscle group; the app is expected to override colour for highlight"
+ },
+ "licence": {
+  "name": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "BodyParts3D 4.0",
+  "sourceUrl": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+  "licencePage": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "requiredAttribution": "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International"
+ },
+ "groups": [
+  {
+   "id": "chest",
+   "label": {
+    "en": "Chest",
+    "ar": "الصدر"
+   }
+  },
+  {
+   "id": "shoulders",
+   "label": {
+    "en": "Shoulders",
+    "ar": "الأكتاف"
+   }
+  },
+  {
+   "id": "arms_front",
+   "label": {
+    "en": "Arms - front",
+    "ar": "الذراعان - أمامي"
+   }
+  },
+  {
+   "id": "arms_back",
+   "label": {
+    "en": "Arms - back",
+    "ar": "الذراعان - خلفي"
+   }
+  },
+  {
+   "id": "forearms",
+   "label": {
+    "en": "Forearms",
+    "ar": "الساعدان"
+   }
+  },
+  {
+   "id": "back",
+   "label": {
+    "en": "Back",
+    "ar": "الظهر"
+   }
+  },
+  {
+   "id": "neck_shoulders",
+   "label": {
+    "en": "Neck and shoulder girdle",
+    "ar": "الرقبة وحزام الكتف"
+   }
+  },
+  {
+   "id": "core",
+   "label": {
+    "en": "Core and trunk",
+    "ar": "الجذع والعضلات العميقة"
+   }
+  },
+  {
+   "id": "glutes",
+   "label": {
+    "en": "Glutes and hip rotators",
+    "ar": "الألية وعضلات دوران الورك"
+   }
+  },
+  {
+   "id": "hip_flexors",
+   "label": {
+    "en": "Hip flexors",
+    "ar": "مثنيات الورك"
+   }
+  },
+  {
+   "id": "thighs_front",
+   "label": {
+    "en": "Quadriceps",
+    "ar": "العضلة الرباعية الفخذية"
+   }
+  },
+  {
+   "id": "adductors",
+   "label": {
+    "en": "Adductors",
+    "ar": "العضلات المقربة"
+   }
+  },
+  {
+   "id": "hamstrings",
+   "label": {
+    "en": "Hamstrings",
+    "ar": "العضلات المأبضية"
+   }
+  },
+  {
+   "id": "calves",
+   "label": {
+    "en": "Calves",
+    "ar": "السمانة"
+   }
+  },
+  {
+   "id": "shins",
+   "label": {
+    "en": "Shin and ankle",
+    "ar": "الساق الأمامية والكاحل"
+   }
+  }
+ ],
+ "movements": [
+  {
+   "id": "ankle_dorsiflexion",
+   "label": {
+    "en": "Ankle dorsiflexion",
+    "ar": "ثني الكاحل ظهرياً"
+   }
+  },
+  {
+   "id": "ankle_eversion",
+   "label": {
+    "en": "Ankle eversion",
+    "ar": "قلب الكاحل للخارج"
+   }
+  },
+  {
+   "id": "ankle_inversion",
+   "label": {
+    "en": "Ankle inversion",
+    "ar": "قلب الكاحل للداخل"
+   }
+  },
+  {
+   "id": "ankle_plantarflexion",
+   "label": {
+    "en": "Ankle plantar flexion",
+    "ar": "ثني الكاحل أخمصياً"
+   }
+  },
+  {
+   "id": "anti_rotation",
+   "label": {
+    "en": "Anti-rotation",
+    "ar": "مقاومة الدوران"
+   }
+  },
+  {
+   "id": "elbow_extension",
+   "label": {
+    "en": "Elbow extension",
+    "ar": "بسط المرفق"
+   }
+  },
+  {
+   "id": "elbow_flexion",
+   "label": {
+    "en": "Elbow flexion",
+    "ar": "ثني المرفق"
+   }
+  },
+  {
+   "id": "finger_extension",
+   "label": {
+    "en": "Finger extension",
+    "ar": "بسط الأصابع"
+   }
+  },
+  {
+   "id": "finger_flexion",
+   "label": {
+    "en": "Finger flexion",
+    "ar": "ثني الأصابع"
+   }
+  },
+  {
+   "id": "forearm_pronation",
+   "label": {
+    "en": "Forearm pronation",
+    "ar": "كب الساعد"
+   }
+  },
+  {
+   "id": "forearm_supination",
+   "label": {
+    "en": "Forearm supination",
+    "ar": "استلقاء الساعد"
+   }
+  },
+  {
+   "id": "grip",
+   "label": {
+    "en": "Grip strength",
+    "ar": "قوة القبض"
+   }
+  },
+  {
+   "id": "hip_abduction",
+   "label": {
+    "en": "Hip abduction",
+    "ar": "إبعاد الورك"
+   }
+  },
+  {
+   "id": "hip_adduction",
+   "label": {
+    "en": "Hip adduction",
+    "ar": "تقريب الورك"
+   }
+  },
+  {
+   "id": "hip_extension",
+   "label": {
+    "en": "Hip extension",
+    "ar": "بسط الورك"
+   }
+  },
+  {
+   "id": "hip_external_rotation",
+   "label": {
+    "en": "Hip external rotation",
+    "ar": "تدوير الورك خارجياً"
+   }
+  },
+  {
+   "id": "hip_flexion",
+   "label": {
+    "en": "Hip flexion",
+    "ar": "ثني الورك"
+   }
+  },
+  {
+   "id": "hip_internal_rotation",
+   "label": {
+    "en": "Hip internal rotation",
+    "ar": "تدوير الورك داخلياً"
+   }
+  },
+  {
+   "id": "hip_stabilisation",
+   "label": {
+    "en": "Hip stabilisation",
+    "ar": "تثبيت الورك"
+   }
+  },
+  {
+   "id": "knee_extension",
+   "label": {
+    "en": "Knee extension",
+    "ar": "بسط الركبة"
+   }
+  },
+  {
+   "id": "knee_external_rotation",
+   "label": {
+    "en": "Knee external rotation",
+    "ar": "تدوير الركبة خارجياً"
+   }
+  },
+  {
+   "id": "knee_flexion",
+   "label": {
+    "en": "Knee flexion",
+    "ar": "ثني الركبة"
+   }
+  },
+  {
+   "id": "knee_internal_rotation",
+   "label": {
+    "en": "Knee internal rotation",
+    "ar": "تدوير الركبة داخلياً"
+   }
+  },
+  {
+   "id": "neck_extension",
+   "label": {
+    "en": "Neck extension",
+    "ar": "بسط الرقبة"
+   }
+  },
+  {
+   "id": "neck_flexion",
+   "label": {
+    "en": "Neck flexion",
+    "ar": "ثني الرقبة"
+   }
+  },
+  {
+   "id": "neck_lateral_flexion",
+   "label": {
+    "en": "Neck side bend",
+    "ar": "إمالة الرقبة جانبياً"
+   }
+  },
+  {
+   "id": "neck_rotation",
+   "label": {
+    "en": "Neck rotation",
+    "ar": "تدوير الرقبة"
+   }
+  },
+  {
+   "id": "scapular_depression",
+   "label": {
+    "en": "Scapular depression",
+    "ar": "خفض لوح الكتف"
+   }
+  },
+  {
+   "id": "scapular_downward_rotation",
+   "label": {
+    "en": "Scapular downward rotation",
+    "ar": "تدوير لوح الكتف للأسفل"
+   }
+  },
+  {
+   "id": "scapular_elevation",
+   "label": {
+    "en": "Scapular elevation",
+    "ar": "رفع لوح الكتف"
+   }
+  },
+  {
+   "id": "scapular_protraction",
+   "label": {
+    "en": "Scapular protraction",
+    "ar": "دفع لوح الكتف للأمام"
+   }
+  },
+  {
+   "id": "scapular_retraction",
+   "label": {
+    "en": "Scapular retraction",
+    "ar": "سحب لوح الكتف للخلف"
+   }
+  },
+  {
+   "id": "scapular_upward_rotation",
+   "label": {
+    "en": "Scapular upward rotation",
+    "ar": "تدوير لوح الكتف للأعلى"
+   }
+  },
+  {
+   "id": "shoulder_abduction",
+   "label": {
+    "en": "Shoulder abduction",
+    "ar": "إبعاد الكتف"
+   }
+  },
+  {
+   "id": "shoulder_adduction",
+   "label": {
+    "en": "Shoulder adduction",
+    "ar": "تقريب الكتف"
+   }
+  },
+  {
+   "id": "shoulder_extension",
+   "label": {
+    "en": "Shoulder extension",
+    "ar": "بسط الكتف"
+   }
+  },
+  {
+   "id": "shoulder_external_rotation",
+   "label": {
+    "en": "Shoulder external rotation",
+    "ar": "تدوير الكتف خارجياً"
+   }
+  },
+  {
+   "id": "shoulder_flexion",
+   "label": {
+    "en": "Shoulder flexion",
+    "ar": "ثني الكتف"
+   }
+  },
+  {
+   "id": "shoulder_horizontal_adduction",
+   "label": {
+    "en": "Horizontal adduction",
+    "ar": "التقريب الأفقي للكتف"
+   }
+  },
+  {
+   "id": "shoulder_internal_rotation",
+   "label": {
+    "en": "Shoulder internal rotation",
+    "ar": "تدوير الكتف داخلياً"
+   }
+  },
+  {
+   "id": "spine_extension",
+   "label": {
+    "en": "Spine extension",
+    "ar": "بسط العمود الفقري"
+   }
+  },
+  {
+   "id": "spine_lateral_flexion",
+   "label": {
+    "en": "Spine side bend",
+    "ar": "إمالة العمود الفقري جانبياً"
+   }
+  },
+  {
+   "id": "spine_rotation",
+   "label": {
+    "en": "Spine rotation",
+    "ar": "تدوير العمود الفقري"
+   }
+  },
+  {
+   "id": "toe_extension",
+   "label": {
+    "en": "Toe extension",
+    "ar": "بسط أصابع القدم"
+   }
+  },
+  {
+   "id": "trunk_flexion",
+   "label": {
+    "en": "Trunk flexion",
+    "ar": "ثني الجذع"
+   }
+  },
+  {
+   "id": "trunk_lateral_flexion",
+   "label": {
+    "en": "Trunk side bend",
+    "ar": "إمالة الجذع جانبياً"
+   }
+  },
+  {
+   "id": "trunk_rotation",
+   "label": {
+    "en": "Trunk rotation",
+    "ar": "تدوير الجذع"
+   }
+  },
+  {
+   "id": "wrist_extension",
+   "label": {
+    "en": "Wrist extension",
+    "ar": "بسط الرسغ"
+   }
+  },
+  {
+   "id": "wrist_flexion",
+   "label": {
+    "en": "Wrist flexion",
+    "ar": "ثني الرسغ"
+   }
+  }
+ ],
+ "muscles": [
+  {
+   "id": "deltoid",
+   "name": {
+    "en": "Deltoid",
+    "ar": "العضلة المثلثة"
+   },
+   "group": "shoulders",
+   "groupLabel": {
+    "en": "Shoulders",
+    "ar": "الأكتاف"
+   },
+   "location": {
+    "en": "Outer shoulder cap, wrapping the shoulder joint from clavicle to scapular spine.",
+    "ar": "قبعة الكتف الخارجية، تحيط بمفصل الكتف من الترقوة إلى شوك الكتف."
+   },
+   "function": {
+    "en": "Main abductor of the arm and the muscle that gives the shoulder its round shape; front fibres flex, rear fibres extend the arm.",
+    "ar": "العضلة الرئيسية لإبعاد الذراع، وهي التي تعطي الكتف شكله المستدير؛ الألياف الأمامية تثني الذراع والخلفية تبسطه."
+   },
+   "origin": {
+    "en": "Anterior border and upper surface of the lateral third of the clavicle, the acromion, and the spine of the scapula.",
+    "ar": "الحافة الأمامية والسطح العلوي للثلث الوحشي من الترقوة، والأخرمة، وشوك الكتف."
+   },
+   "insertion": {
+    "en": "Deltoid tuberosity on the lateral surface of the humerus.",
+    "ar": "الحديبة المثلثية على السطح الوحشي لعظم العضد."
+   },
+   "movements": [
+    "shoulder_abduction",
+    "shoulder_flexion",
+    "shoulder_extension"
+   ],
+   "movementLabels": {
+    "shoulder_abduction": {
+     "en": "Shoulder abduction",
+     "ar": "إبعاد الكتف"
+    },
+    "shoulder_flexion": {
+     "en": "Shoulder flexion",
+     "ar": "ثني الكتف"
+    },
+    "shoulder_extension": {
+     "en": "Shoulder extension",
+     "ar": "بسط الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Overhead press",
+     "ar": "الضغط فوق الرأس"
+    },
+    {
+     "en": "Lateral raise",
+     "ar": "الرفرفة الجانبية"
+    },
+    {
+     "en": "Front raise",
+     "ar": "الرفرفة الأمامية"
+    }
+   ],
+   "nodes": [
+    "deltoid.left",
+    "deltoid.right"
+   ],
+   "fma": [
+    "FMA34681",
+    "FMA34683",
+    "FMA34685"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Deltoid_muscle"
+  },
+  {
+   "id": "pectoralis_major",
+   "name": {
+    "en": "Pectoralis major",
+    "ar": "العضلة الصدرية الكبيرة"
+   },
+   "group": "chest",
+   "groupLabel": {
+    "en": "Chest",
+    "ar": "الصدر"
+   },
+   "location": {
+    "en": "Large fan-shaped muscle covering the front of the chest, under the breast tissue.",
+    "ar": "عضلة كبيرة مروحية الشكل تغطي مقدمة الصدر تحت نسيج الثدي."
+   },
+   "function": {
+    "en": "Adducts, internally rotates and flexes the humerus; the sternocostal part pulls the arm across the body.",
+    "ar": "تقرّب عظم العضد وتدوّره داخلياً وتثنيه؛ الجزء القصي الضلعي يسحب الذراع عبر الجسم."
+   },
+   "origin": {
+    "en": "Clavicular head: anterior surface of the medial half of the clavicle. Sternocostal head: anterior surface of the sternum, the superior six costal cartilages and the aponeurosis of the external oblique.",
+    "ar": "الرأس الترقوي: السطح الأمامي للنصف الإنسي من الترقوة. الرأس القصي الضلعي: السطح الأمامي للقص والغضاريف الضلعية الستة العلوية وصفيقة العضلة المائلة الخارجية."
+   },
+   "insertion": {
+    "en": "Lateral lip of the bicipital groove of the humerus.",
+    "ar": "الحفة الوحشية للثلم ثنائي الرؤوس في عظم العضد."
+   },
+   "movements": [
+    "shoulder_adduction",
+    "shoulder_internal_rotation",
+    "shoulder_flexion",
+    "shoulder_horizontal_adduction"
+   ],
+   "movementLabels": {
+    "shoulder_adduction": {
+     "en": "Shoulder adduction",
+     "ar": "تقريب الكتف"
+    },
+    "shoulder_internal_rotation": {
+     "en": "Shoulder internal rotation",
+     "ar": "تدوير الكتف داخلياً"
+    },
+    "shoulder_flexion": {
+     "en": "Shoulder flexion",
+     "ar": "ثني الكتف"
+    },
+    "shoulder_horizontal_adduction": {
+     "en": "Horizontal adduction",
+     "ar": "التقريب الأفقي للكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Bench press",
+     "ar": "ضغط البنش"
+    },
+    {
+     "en": "Incline press",
+     "ar": "الضغط المائل"
+    },
+    {
+     "en": "Cable fly",
+     "ar": "تفتيح الكابل"
+    },
+    {
+     "en": "Push-up",
+     "ar": "تمرين الضغط"
+    }
+   ],
+   "nodes": [
+    "pectoralis_major.left",
+    "pectoralis_major.right"
+   ],
+   "fma": [
+    "FMA34691",
+    "FMA45875",
+    "FMA79980"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pectoralis_major"
+  },
+  {
+   "id": "pectoralis_minor",
+   "name": {
+    "en": "Pectoralis minor",
+    "ar": "العضلة الصدرية الصغيرة"
+   },
+   "group": "chest",
+   "groupLabel": {
+    "en": "Chest",
+    "ar": "الصدر"
+   },
+   "location": {
+    "en": "Thin triangular muscle deep to the pectoralis major, at the upper chest.",
+    "ar": "عضلة مثلثية رقيقة تقع تحت العضلة الصدرية الكبيرة في أعلى الصدر."
+   },
+   "function": {
+    "en": "Stabilises the scapula against the rib cage and draws it forward and down.",
+    "ar": "تثبّت لوح الكتف على القفص الصدري وتسحبه إلى الأمام والأسفل."
+   },
+   "origin": {
+    "en": "Third to fifth ribs, near the costochondral junction.",
+    "ar": "الأضلاع الثالث إلى الخامس قرب الوصل الضلعي الغضروفي."
+   },
+   "insertion": {
+    "en": "Medial border and superior surface of the coracoid process of the scapula.",
+    "ar": "الحافة الإنسية والسطح العلوي للناتئ الغرابي في لوح الكتف."
+   },
+   "movements": [
+    "scapular_protraction",
+    "scapular_depression"
+   ],
+   "movementLabels": {
+    "scapular_protraction": {
+     "en": "Scapular protraction",
+     "ar": "دفع لوح الكتف للأمام"
+    },
+    "scapular_depression": {
+     "en": "Scapular depression",
+     "ar": "خفض لوح الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Dip (bottom position)",
+     "ar": "الغطس في وضعية الانخفاض"
+    },
+    {
+     "en": "Push-up plus",
+     "ar": "الضغط مع دفع إضافي"
+    }
+   ],
+   "nodes": [
+    "pectoralis_minor.left",
+    "pectoralis_minor.right"
+   ],
+   "fma": [
+    "FMA13376"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pectoralis_minor"
+  },
+  {
+   "id": "biceps_brachii",
+   "name": {
+    "en": "Biceps brachii",
+    "ar": "العضلة ذات الرأسين العضدية"
+   },
+   "group": "arms_front",
+   "groupLabel": {
+    "en": "Arms - front",
+    "ar": "الذراعان - أمامي"
+   },
+   "location": {
+    "en": "Front of the upper arm, between shoulder and elbow, with a long and a short head.",
+    "ar": "مقدمة العضد بين الكتف والمرفق، برأس طويلة وأخرى قصيرة."
+   },
+   "function": {
+    "en": "Flexes the elbow and supinates the forearm; the long head also assists shoulder flexion.",
+    "ar": "تثني المرفق وتقلب الساعد إلى الاستلقاء (البطنية للأعلى)؛ الرأس الطويلة تساعد في ثني الكتف."
+   },
+   "origin": {
+    "en": "Short head: coracoid process of the scapula. Long head: supraglenoid tubercle of the scapula.",
+    "ar": "الرأس القصيرة: الناتئ الغرابي للوح الكتف. الرأس الطويلة: الحدبة فوق الحُقّية للوح الكتف."
+   },
+   "insertion": {
+    "en": "Radial tuberosity and, through the bicipital aponeurosis, the deep fascia of the medial forearm.",
+    "ar": "الحديبة الكعبرية، وعبر الصفيقة ذات الرأسين، اللفافة العميقة للساعد الإنسي."
+   },
+   "movements": [
+    "elbow_flexion",
+    "forearm_supination",
+    "shoulder_flexion"
+   ],
+   "movementLabels": {
+    "elbow_flexion": {
+     "en": "Elbow flexion",
+     "ar": "ثني المرفق"
+    },
+    "forearm_supination": {
+     "en": "Forearm supination",
+     "ar": "استلقاء الساعد"
+    },
+    "shoulder_flexion": {
+     "en": "Shoulder flexion",
+     "ar": "ثني الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Barbell curl",
+     "ar": "مرجحة البار"
+    },
+    {
+     "en": "Dumbbell curl",
+     "ar": "مرجحة الدمبل"
+    },
+    {
+     "en": "Chin-up",
+     "ar": "السحب بالكفين للأمام"
+    },
+    {
+     "en": "Incline curl",
+     "ar": "المرجحة على مقعد مائل"
+    }
+   ],
+   "nodes": [
+    "biceps_brachii.left",
+    "biceps_brachii.right"
+   ],
+   "fma": [
+    "FMA37685",
+    "FMA37687"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Biceps"
+  },
+  {
+   "id": "triceps_brachii",
+   "name": {
+    "en": "Triceps brachii",
+    "ar": "العضلة ثلاثية الرؤوس العضدية"
+   },
+   "group": "arms_back",
+   "groupLabel": {
+    "en": "Arms - back",
+    "ar": "الذراعان - خلفي"
+   },
+   "location": {
+    "en": "Back of the upper arm, with long, lateral and medial heads.",
+    "ar": "خلف العضد، برؤوس طويلة ووحشية وإنسية."
+   },
+   "function": {
+    "en": "Principal extensor of the elbow; the long head also extends and adducts the shoulder.",
+    "ar": "العضلة الرئيسية لبسط المرفق؛ الرأس الطويلة تبسط الكتف وتقرّبه أيضاً."
+   },
+   "origin": {
+    "en": "Long head: infraglenoid tubercle of the scapula. Lateral head: posterior humerus above the radial groove. Medial head: posterior humerus below the radial groove.",
+    "ar": "الرأس الطويلة: الحدبة تحت الحُقّية للوح الكتف. الرأس الوحشية: السطح الخلفي للعضد فوق الثلم الكعبري. الرأس الإنسية: السطح الخلفي للعضد تحت الثلم الكعبري."
+   },
+   "insertion": {
+    "en": "Olecranon process of the ulna.",
+    "ar": "الناتئ الزُّجّي للزند."
+   },
+   "movements": [
+    "elbow_extension",
+    "shoulder_extension",
+    "shoulder_adduction"
+   ],
+   "movementLabels": {
+    "elbow_extension": {
+     "en": "Elbow extension",
+     "ar": "بسط المرفق"
+    },
+    "shoulder_extension": {
+     "en": "Shoulder extension",
+     "ar": "بسط الكتف"
+    },
+    "shoulder_adduction": {
+     "en": "Shoulder adduction",
+     "ar": "تقريب الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Close-grip bench press",
+     "ar": "ضغط البنش بقبضة ضيقة"
+    },
+    {
+     "en": "Triceps pushdown",
+     "ar": "دفع الحبل للأسفل"
+    },
+    {
+     "en": "Overhead triceps extension",
+     "ar": "تمديد الترايسبس فوق الرأس"
+    },
+    {
+     "en": "Dip",
+     "ar": "الغطس"
+    }
+   ],
+   "nodes": [
+    "triceps_brachii.left",
+    "triceps_brachii.right"
+   ],
+   "fma": [
+    "FMA37696",
+    "FMA37698",
+    "FMA37700"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Triceps"
+  },
+  {
+   "id": "brachialis",
+   "name": {
+    "en": "Brachialis",
+    "ar": "العضلة العضدية"
+   },
+   "group": "arms_front",
+   "groupLabel": {
+    "en": "Arms - front",
+    "ar": "الذراعان - أمامي"
+   },
+   "location": {
+    "en": "Deep to the biceps on the lower front of the upper arm.",
+    "ar": "تحت العضلة ذات الرأسين في الجزء الأمامي السفلي من العضد."
+   },
+   "function": {
+    "en": "Prime mover of elbow flexion, roughly 50 percent stronger than the biceps at the elbow.",
+    "ar": "المحرك الأساسي لثني المرفق، وقوتها عند المرفق تزيد نحو 50 بالمئة عن العضلة ذات الرأسين."
+   },
+   "origin": {
+    "en": "Anterior surface of the distal half of the humerus.",
+    "ar": "السطح الأمامي للنصف البعيد من عظم العضد."
+   },
+   "insertion": {
+    "en": "Coronoid process and tuberosity of the ulna.",
+    "ar": "الناتئ الإكليلي وحديبة الزند."
+   },
+   "movements": [
+    "elbow_flexion"
+   ],
+   "movementLabels": {
+    "elbow_flexion": {
+     "en": "Elbow flexion",
+     "ar": "ثني المرفق"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hammer curl",
+     "ar": "مرجحة المطرقة"
+    },
+    {
+     "en": "Preacher curl",
+     "ar": "المرجحة على مقعد الواعظ"
+    },
+    {
+     "en": "Reverse curl",
+     "ar": "المرجحة العكسية"
+    }
+   ],
+   "nodes": [
+    "brachialis.left",
+    "brachialis.right"
+   ],
+   "fma": [
+    "FMA37669"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Brachialis_muscle"
+  },
+  {
+   "id": "brachioradialis",
+   "name": {
+    "en": "Brachioradialis",
+    "ar": "العضلة العضدية الكعبرية"
+   },
+   "group": "forearms",
+   "groupLabel": {
+    "en": "Forearms",
+    "ar": "الساعدان"
+   },
+   "location": {
+    "en": "Upper lateral forearm, running from the outer humerus to the wrist.",
+    "ar": "الجزء العلوي الوحشي للساعد، تمتد من العضد الخارجي إلى الرسغ."
+   },
+   "function": {
+    "en": "Flexes the elbow most strongly with the forearm in a neutral grip; also pronates and supinates toward neutral.",
+    "ar": "تثني المرفق بأقصى قوة عندما يكون الساعد في قبضة محايدة، وتساعد في الكب والاستلقاء نحو الوضع المحايد."
+   },
+   "origin": {
+    "en": "Lateral supracondylar ridge of the humerus and the annular ligament of the radius.",
+    "ar": "الحرف فوق اللقمة الوحشي للعضد والرباط الحلقي للكعبرة."
+   },
+   "insertion": {
+    "en": "Distal radius at the radial styloid process.",
+    "ar": "النهاية البعيدة للكعبرة عند الناتئ الإبري الكعبري."
+   },
+   "movements": [
+    "elbow_flexion",
+    "forearm_pronation",
+    "forearm_supination"
+   ],
+   "movementLabels": {
+    "elbow_flexion": {
+     "en": "Elbow flexion",
+     "ar": "ثني المرفق"
+    },
+    "forearm_pronation": {
+     "en": "Forearm pronation",
+     "ar": "كب الساعد"
+    },
+    "forearm_supination": {
+     "en": "Forearm supination",
+     "ar": "استلقاء الساعد"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hammer curl",
+     "ar": "مرجحة المطرقة"
+    },
+    {
+     "en": "Reverse curl",
+     "ar": "المرجحة العكسية"
+    },
+    {
+     "en": "Zottman curl",
+     "ar": "مرجحة زوتمان"
+    }
+   ],
+   "nodes": [
+    "brachioradialis.left",
+    "brachioradialis.right"
+   ],
+   "fma": [
+    "FMA38487"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Brachioradialis"
+  },
+  {
+   "id": "coracobrachialis",
+   "name": {
+    "en": "Coracobrachialis",
+    "ar": "العضلة الغرابية العضدية"
+   },
+   "group": "arms_front",
+   "groupLabel": {
+    "en": "Arms - front",
+    "ar": "الذراعان - أمامي"
+   },
+   "location": {
+    "en": "Upper medial arm, deep to the short head of the biceps.",
+    "ar": "الجزء العلوي الإنسي من العضد، تحت الرأس القصيرة للعضلة ذات الرأسين."
+   },
+   "function": {
+    "en": "Adducts and flexes the arm at the shoulder.",
+    "ar": "تقرّب الذراع وتثنيها عند مفصل الكتف."
+   },
+   "origin": {
+    "en": "Coracoid process of the scapula.",
+    "ar": "الناتئ الغرابي للوح الكتف."
+   },
+   "insertion": {
+    "en": "Middle of the medial surface of the humerus.",
+    "ar": "منتصف السطح الإنسي لعظم العضد."
+   },
+   "movements": [
+    "shoulder_adduction",
+    "shoulder_flexion"
+   ],
+   "movementLabels": {
+    "shoulder_adduction": {
+     "en": "Shoulder adduction",
+     "ar": "تقريب الكتف"
+    },
+    "shoulder_flexion": {
+     "en": "Shoulder flexion",
+     "ar": "ثني الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Cable adduction",
+     "ar": "تقريب الكابل"
+    },
+    {
+     "en": "Close-grip row",
+     "ar": "السحب بقبضة ضيقة"
+    }
+   ],
+   "nodes": [
+    "coracobrachialis.left",
+    "coracobrachialis.right"
+   ],
+   "fma": [
+    "FMA37666"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Coracobrachialis_muscle"
+  },
+  {
+   "id": "trapezius",
+   "name": {
+    "en": "Trapezius",
+    "ar": "العضلة شبه المنحرفة"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Large diamond-shaped muscle from the skull and spine to the shoulder blade, in three parts (upper, middle, lower).",
+    "ar": "عضلة كبيرة معينية الشكل تمتد من الجمجمة والعمود الفقري إلى لوح الكتف، وتتكون من ثلاثة أجزاء: علوي ووسطي وسفلي."
+   },
+   "function": {
+    "en": "Upper part elevates and supports the scapula, middle part retracts it, lower part depresses and upwardly rotates it.",
+    "ar": "الجزء العلوي يرفع لوح الكتف ويدعمه، والوسطي يسحبه للخلف، والسفلي يخفضه ويدوّره للأعلى."
+   },
+   "origin": {
+    "en": "Medial third of the superior nuchal line, external occipital protuberance, nuchal ligament, and spinous processes of C7 to T12.",
+    "ar": "الثلث الإنسي من الخط القفوي العلوي، والناتئ القفوي الخارجي، والرباط القفوي، والنواتئ الشوكية من الفقرة العنقية السابعة إلى الصدرية الثانية عشرة."
+   },
+   "insertion": {
+    "en": "Posterior border of the lateral third of the clavicle, acromion and spine of the scapula.",
+    "ar": "الحافة الخلفية للثلث الوحشي من الترقوة، والأخرمة، وشوك لوح الكتف."
+   },
+   "movements": [
+    "scapular_elevation",
+    "scapular_retraction",
+    "scapular_depression",
+    "scapular_upward_rotation"
+   ],
+   "movementLabels": {
+    "scapular_elevation": {
+     "en": "Scapular elevation",
+     "ar": "رفع لوح الكتف"
+    },
+    "scapular_retraction": {
+     "en": "Scapular retraction",
+     "ar": "سحب لوح الكتف للخلف"
+    },
+    "scapular_depression": {
+     "en": "Scapular depression",
+     "ar": "خفض لوح الكتف"
+    },
+    "scapular_upward_rotation": {
+     "en": "Scapular upward rotation",
+     "ar": "تدوير لوح الكتف للأعلى"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Barbell shrug",
+     "ar": "الرفع بالبار للكتفين"
+    },
+    {
+     "en": "Face pull",
+     "ar": "سحب الحبل إلى الوجه"
+    },
+    {
+     "en": "Seated row",
+     "ar": "السحب الأرضي الجالس"
+    },
+    {
+     "en": "Y-raise",
+     "ar": "الرفرفة على شكل حرف Y"
+    }
+   ],
+   "nodes": [
+    "trapezius.left",
+    "trapezius.right"
+   ],
+   "fma": [
+    "FMA33583",
+    "FMA33585",
+    "FMA33587"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Trapezius"
+  },
+  {
+   "id": "rhomboid_major",
+   "name": {
+    "en": "Rhomboid major",
+    "ar": "العضلة المعينية الكبيرة"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Between the spine and the inner border of the shoulder blade, under the trapezius.",
+    "ar": "بين العمود الفقري والحافة الإنسية للوح الكتف، تحت العضلة شبه المنحرفة."
+   },
+   "function": {
+    "en": "Retracts and downwardly rotates the scapula and holds it against the rib cage.",
+    "ar": "تسحب لوح الكتف للخلف وتدوّره للأسفل وتثبّته على القفص الصدري."
+   },
+   "origin": {
+    "en": "Spinous processes of the thoracic vertebrae T2 to T5 and the supraspinous ligament.",
+    "ar": "النواتئ الشوكية للفقرات الصدرية من الثانية إلى الخامسة والرباط فوق الشوكي."
+   },
+   "insertion": {
+    "en": "Medial border of the scapula, below the insertion of rhomboid minor.",
+    "ar": "الحافة الإنسية للوح الكتف تحت انغراز العضلة المعينية الصغيرة."
+   },
+   "movements": [
+    "scapular_retraction",
+    "scapular_downward_rotation"
+   ],
+   "movementLabels": {
+    "scapular_retraction": {
+     "en": "Scapular retraction",
+     "ar": "سحب لوح الكتف للخلف"
+    },
+    "scapular_downward_rotation": {
+     "en": "Scapular downward rotation",
+     "ar": "تدوير لوح الكتف للأسفل"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Seated row",
+     "ar": "السحب الأرضي الجالس"
+    },
+    {
+     "en": "Bent-over row",
+     "ar": "السحب المنحني"
+    },
+    {
+     "en": "Face pull",
+     "ar": "سحب الحبل إلى الوجه"
+    }
+   ],
+   "nodes": [
+    "rhomboid_major.left",
+    "rhomboid_major.right"
+   ],
+   "fma": [
+    "FMA13382"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rhomboid_major_muscle"
+  },
+  {
+   "id": "rhomboid_minor",
+   "name": {
+    "en": "Rhomboid minor",
+    "ar": "العضلة المعينية الصغيرة"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Small band above rhomboid major, at the base of the neck between C7-T1 and the shoulder blade.",
+    "ar": "شريط صغير أعلى العضلة المعينية الكبيرة عند قاعدة الرقبة بين الفقرة العنقية السابعة والصدرية الأولى ولوح الكتف."
+   },
+   "function": {
+    "en": "Retracts and rotates the scapula and fixes it to the thoracic wall.",
+    "ar": "تسحب لوح الكتف وتدوّره وتثبّته على جدار الصدر."
+   },
+   "origin": {
+    "en": "Nuchal ligament and spinous processes of C7 and T1.",
+    "ar": "الرباط القفوي والنواتئ الشوكية للفقرتين العنقية السابعة والصدرية الأولى."
+   },
+   "insertion": {
+    "en": "Medial border of the scapula, above the insertion of rhomboid major.",
+    "ar": "الحافة الإنسية للوح الكتف فوق انغراز العضلة المعينية الكبيرة."
+   },
+   "movements": [
+    "scapular_retraction",
+    "scapular_downward_rotation"
+   ],
+   "movementLabels": {
+    "scapular_retraction": {
+     "en": "Scapular retraction",
+     "ar": "سحب لوح الكتف للخلف"
+    },
+    "scapular_downward_rotation": {
+     "en": "Scapular downward rotation",
+     "ar": "تدوير لوح الكتف للأسفل"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Face pull",
+     "ar": "سحب الحبل إلى الوجه"
+    },
+    {
+     "en": "Seated row",
+     "ar": "السحب الأرضي الجالس"
+    }
+   ],
+   "nodes": [
+    "rhomboid_minor.left",
+    "rhomboid_minor.right"
+   ],
+   "fma": [
+    "FMA13384"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rhomboid_minor_muscle"
+  },
+  {
+   "id": "levator_scapulae",
+   "name": {
+    "en": "Levator scapulae",
+    "ar": "العضلة الرافعة للكتف"
+   },
+   "group": "neck_shoulders",
+   "groupLabel": {
+    "en": "Neck and shoulder girdle",
+    "ar": "الرقبة وحزام الكتف"
+   },
+   "location": {
+    "en": "Side of the back of the neck, from the upper cervical vertebrae to the top of the shoulder blade.",
+    "ar": "جانب مؤخرة الرقبة، من الفقرات العنقية العليا إلى أعلى لوح الكتف."
+   },
+   "function": {
+    "en": "Elevates the scapula and tilts its glenoid cavity downward.",
+    "ar": "ترفع لوح الكتف وتميل تجويفه الحقاني إلى الأسفل."
+   },
+   "origin": {
+    "en": "Posterior tubercles of the transverse processes of the C1 to C4 vertebrae.",
+    "ar": "الحدبات الخلفية للنواتئ المستعرضة للفقرات العنقية من الأولى إلى الرابعة."
+   },
+   "insertion": {
+    "en": "Superior part of the medial border of the scapula.",
+    "ar": "الجزء العلوي من الحافة الإنسية للوح الكتف."
+   },
+   "movements": [
+    "scapular_elevation",
+    "scapular_downward_rotation",
+    "neck_lateral_flexion"
+   ],
+   "movementLabels": {
+    "scapular_elevation": {
+     "en": "Scapular elevation",
+     "ar": "رفع لوح الكتف"
+    },
+    "scapular_downward_rotation": {
+     "en": "Scapular downward rotation",
+     "ar": "تدوير لوح الكتف للأسفل"
+    },
+    "neck_lateral_flexion": {
+     "en": "Neck side bend",
+     "ar": "إمالة الرقبة جانبياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Shrug",
+     "ar": "رفع الكتفين"
+    },
+    {
+     "en": "Face pull",
+     "ar": "سحب الحبل إلى الوجه"
+    }
+   ],
+   "nodes": [
+    "levator_scapulae.left",
+    "levator_scapulae.right"
+   ],
+   "fma": [
+    "FMA32541"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Levator_scapulae_muscle"
+  },
+  {
+   "id": "serratus_anterior",
+   "name": {
+    "en": "Serratus anterior",
+    "ar": "العضلة المنشارية الأمامية"
+   },
+   "group": "chest",
+   "groupLabel": {
+    "en": "Chest",
+    "ar": "الصدر"
+   },
+   "location": {
+    "en": "Side of the rib cage, from the upper ribs to the inner border of the shoulder blade.",
+    "ar": "جانب القفص الصدري، من الأضلاع العليا إلى الحافة الإنسية للوح الكتف."
+   },
+   "function": {
+    "en": "Protracts the scapula around the chest and upwardly rotates it, key for overhead reach.",
+    "ar": "تدفع لوح الكتف إلى الأمام حول الصدر وتدوّره للأعلى، وهي أساسية لرفع الذراع فوق الرأس."
+   },
+   "origin": {
+    "en": "Fleshy slips from the outer surface of the first to the ninth ribs.",
+    "ar": "ألياف لحمية من السطح الخارجي للأضلاع من الأول إلى التاسع."
+   },
+   "insertion": {
+    "en": "Costal aspect of the medial border of the scapula.",
+    "ar": "الوجه الضلعي للحافة الإنسية للوح الكتف."
+   },
+   "movements": [
+    "scapular_protraction",
+    "scapular_upward_rotation"
+   ],
+   "movementLabels": {
+    "scapular_protraction": {
+     "en": "Scapular protraction",
+     "ar": "دفع لوح الكتف للأمام"
+    },
+    "scapular_upward_rotation": {
+     "en": "Scapular upward rotation",
+     "ar": "تدوير لوح الكتف للأعلى"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Push-up",
+     "ar": "تمرين الضغط"
+    },
+    {
+     "en": "Overhead press",
+     "ar": "الضغط فوق الرأس"
+    },
+    {
+     "en": "Cable punch",
+     "ar": "دفع الكابل إلى الأمام"
+    }
+   ],
+   "nodes": [
+    "serratus_anterior.left",
+    "serratus_anterior.right"
+   ],
+   "fma": [
+    "FMA13399"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Serratus_anterior_muscle"
+  },
+  {
+   "id": "teres_major",
+   "name": {
+    "en": "Teres major",
+    "ar": "العضلة المدورة الكبيرة"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Lower outer corner of the shoulder blade, running to the front of the upper arm.",
+    "ar": "الزاوية السفلية الوحشية للوح الكتف، تمتد إلى مقدمة العضد."
+   },
+   "function": {
+    "en": "Adducts and internally rotates the humerus and extends it from a flexed position.",
+    "ar": "تقرّب عظم العضد وتدوّره داخلياً وتبسطه من وضع الثني."
+   },
+   "origin": {
+    "en": "Posterior aspect of the inferior angle of the scapula.",
+    "ar": "السطح الخلفي للزاوية السفلية للوح الكتف."
+   },
+   "insertion": {
+    "en": "Medial lip of the intertubercular sulcus of the humerus.",
+    "ar": "الحفة الإنسية للثلم بين الحدبتين في عظم العضد."
+   },
+   "movements": [
+    "shoulder_adduction",
+    "shoulder_internal_rotation",
+    "shoulder_extension"
+   ],
+   "movementLabels": {
+    "shoulder_adduction": {
+     "en": "Shoulder adduction",
+     "ar": "تقريب الكتف"
+    },
+    "shoulder_internal_rotation": {
+     "en": "Shoulder internal rotation",
+     "ar": "تدوير الكتف داخلياً"
+    },
+    "shoulder_extension": {
+     "en": "Shoulder extension",
+     "ar": "بسط الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Lat pulldown",
+     "ar": "السحب العلوي"
+    },
+    {
+     "en": "Bent-over row",
+     "ar": "السحب المنحني"
+    },
+    {
+     "en": "Straight-arm pulldown",
+     "ar": "السحب بالذراع الممدودة"
+    }
+   ],
+   "nodes": [
+    "teres_major.left",
+    "teres_major.right"
+   ],
+   "fma": [
+    "FMA32552"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Teres_major_muscle"
+  },
+  {
+   "id": "teres_minor",
+   "name": {
+    "en": "Teres minor",
+    "ar": "العضلة المدورة الصغيرة"
+   },
+   "group": "shoulders",
+   "groupLabel": {
+    "en": "Shoulders",
+    "ar": "الأكتاف"
+   },
+   "location": {
+    "en": "Narrow muscle at the outer border of the shoulder blade, part of the rotator cuff.",
+    "ar": "عضلة ضيقة عند الحافة الوحشية للوح الكتف، وجزء من الكفة المدورة."
+   },
+   "function": {
+    "en": "Externally rotates the humerus and keeps the head of the humerus centred during abduction.",
+    "ar": "تدوّر عظم العضد خارجياً وتحافظ على تمركز رأس العضد أثناء الإبعاد."
+   },
+   "origin": {
+    "en": "Lateral border and adjacent posterior surface of the scapula.",
+    "ar": "الحافة الوحشية والسطح الخلفي المجاور للوح الكتف."
+   },
+   "insertion": {
+    "en": "Inferior facet of the greater tubercle of the humerus.",
+    "ar": "الوجيه السفلي للحديبة الكبرى في عظم العضد."
+   },
+   "movements": [
+    "shoulder_external_rotation",
+    "shoulder_abduction"
+   ],
+   "movementLabels": {
+    "shoulder_external_rotation": {
+     "en": "Shoulder external rotation",
+     "ar": "تدوير الكتف خارجياً"
+    },
+    "shoulder_abduction": {
+     "en": "Shoulder abduction",
+     "ar": "إبعاد الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Face pull",
+     "ar": "سحب الحبل إلى الوجه"
+    },
+    {
+     "en": "External rotation",
+     "ar": "التدوير الخارجي بالكابل"
+    }
+   ],
+   "nodes": [
+    "teres_minor.left",
+    "teres_minor.right"
+   ],
+   "fma": [
+    "FMA32554"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Teres_minor_muscle"
+  },
+  {
+   "id": "infraspinatus",
+   "name": {
+    "en": "Infraspinatus",
+    "ar": "العضلة تحت الشوكة"
+   },
+   "group": "shoulders",
+   "groupLabel": {
+    "en": "Shoulders",
+    "ar": "الأكتاف"
+   },
+   "location": {
+    "en": "Fills the fossa below the spine of the shoulder blade; rotator cuff muscle.",
+    "ar": "تملأ الحفرة تحت شوك لوح الكتف، وهي من عضلات الكفة المدورة."
+   },
+   "function": {
+    "en": "Chief external rotator of the humerus and stabiliser of the shoulder joint.",
+    "ar": "العضلة الرئيسية للتدوير الخارجي لعظم العضد وتثبيت مفصل الكتف."
+   },
+   "origin": {
+    "en": "Infraspinous fossa of the scapula.",
+    "ar": "الحفرة تحت الشوكية للوح الكتف."
+   },
+   "insertion": {
+    "en": "Middle facet of the greater tubercle of the humerus.",
+    "ar": "الوجيه الأوسط للحديبة الكبرى في عظم العضد."
+   },
+   "movements": [
+    "shoulder_external_rotation"
+   ],
+   "movementLabels": {
+    "shoulder_external_rotation": {
+     "en": "Shoulder external rotation",
+     "ar": "تدوير الكتف خارجياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Face pull",
+     "ar": "سحب الحبل إلى الوجه"
+    },
+    {
+     "en": "External rotation",
+     "ar": "التدوير الخارجي بالكابل"
+    },
+    {
+     "en": "Band pull-apart",
+     "ar": "فتح الشريط المطاطي"
+    }
+   ],
+   "nodes": [
+    "infraspinatus.left",
+    "infraspinatus.right"
+   ],
+   "fma": [
+    "FMA32548"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Infraspinatus_muscle"
+  },
+  {
+   "id": "supraspinatus",
+   "name": {
+    "en": "Supraspinatus",
+    "ar": "العضلة فوق الشوكة"
+   },
+   "group": "shoulders",
+   "groupLabel": {
+    "en": "Shoulders",
+    "ar": "الأكتاف"
+   },
+   "location": {
+    "en": "Above the spine of the shoulder blade, under the trapezius; rotator cuff muscle.",
+    "ar": "فوق شوك لوح الكتف تحت العضلة شبه المنحرفة، وهي من عضلات الكفة المدورة."
+   },
+   "function": {
+    "en": "Initiates abduction of the arm in the first degrees and stabilises the shoulder joint.",
+    "ar": "تبدأ إبعاد الذراع في الدرجات الأولى وتثبّت مفصل الكتف."
+   },
+   "origin": {
+    "en": "Supraspinous fossa of the scapula.",
+    "ar": "الحفرة فوق الشوكية للوح الكتف."
+   },
+   "insertion": {
+    "en": "Superior facet of the greater tubercle of the humerus.",
+    "ar": "الوجيه العلوي للحديبة الكبرى في عظم العضد."
+   },
+   "movements": [
+    "shoulder_abduction"
+   ],
+   "movementLabels": {
+    "shoulder_abduction": {
+     "en": "Shoulder abduction",
+     "ar": "إبعاد الكتف"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Lateral raise",
+     "ar": "الرفرفة الجانبية"
+    },
+    {
+     "en": "Overhead press",
+     "ar": "الضغط فوق الرأس"
+    }
+   ],
+   "nodes": [
+    "supraspinatus.left",
+    "supraspinatus.right"
+   ],
+   "fma": [
+    "FMA32545"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Supraspinatus_muscle"
+  },
+  {
+   "id": "subscapularis",
+   "name": {
+    "en": "Subscapularis",
+    "ar": "العضلة تحت الكتف"
+   },
+   "group": "shoulders",
+   "groupLabel": {
+    "en": "Shoulders",
+    "ar": "الأكتاف"
+   },
+   "location": {
+    "en": "Front surface of the shoulder blade, facing the ribs; rotator cuff muscle.",
+    "ar": "السطح الأمامي للوح الكتف المواجه للأضلاع، وهي من عضلات الكفة المدورة."
+   },
+   "function": {
+    "en": "Internally rotates the humerus and stabilises the front of the shoulder joint.",
+    "ar": "تدوّر عظم العضد داخلياً وتثبّت الجزء الأمامي من مفصل الكتف."
+   },
+   "origin": {
+    "en": "Subscapular fossa of the scapula.",
+    "ar": "الحفرة تحت الكتفية للوح الكتف."
+   },
+   "insertion": {
+    "en": "Lesser tubercle of the humerus and the front of the shoulder joint capsule.",
+    "ar": "الحديبة الصغرى لعظم العضد ومقدمة محفظة مفصل الكتف."
+   },
+   "movements": [
+    "shoulder_internal_rotation"
+   ],
+   "movementLabels": {
+    "shoulder_internal_rotation": {
+     "en": "Shoulder internal rotation",
+     "ar": "تدوير الكتف داخلياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Internal rotation",
+     "ar": "التدوير الداخلي بالكابل"
+    },
+    {
+     "en": "Bench press",
+     "ar": "ضغط البنش"
+    }
+   ],
+   "nodes": [
+    "subscapularis.left",
+    "subscapularis.right"
+   ],
+   "fma": [
+    "FMA13415"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Subscapularis_muscle"
+  },
+  {
+   "id": "forearm_flexors",
+   "name": {
+    "en": "Forearm flexors",
+    "ar": "مثنيات الساعد"
+   },
+   "group": "forearms",
+   "groupLabel": {
+    "en": "Forearms",
+    "ar": "الساعدان"
+   },
+   "location": {
+    "en": "Front of the forearm: flexor carpi radialis, palmaris longus and flexor digitorum superficialis.",
+    "ar": "مقدمة الساعد: العضلة المثنية الكعبرية للرسغ والعضلة الراحية الطويلة والعضلة المثنية السطحية للأصابع."
+   },
+   "function": {
+    "en": "Flex the wrist and fingers and help steady the wrist during gripping.",
+    "ar": "تثني الرسغ والأصابع وتساعد في تثبيت الرسغ أثناء القبض."
+   },
+   "origin": {
+    "en": "Medial epicondyle of the humerus through the common flexor tendon, with extra heads from the radius and ulna.",
+    "ar": "اللقمة الإنسية للعضد عبر الوتر المثني المشترك، مع رؤوس إضافية من الكعبرة والزند."
+   },
+   "insertion": {
+    "en": "Bases of the second and third metacarpals, the palmar aponeurosis, and the middle phalanges of the fingers.",
+    "ar": "قواعد مشط اليد الثاني والثالث، والصفيقة الراحية، والسلاميات الوسطى للأصابع."
+   },
+   "movements": [
+    "wrist_flexion",
+    "finger_flexion",
+    "grip"
+   ],
+   "movementLabels": {
+    "wrist_flexion": {
+     "en": "Wrist flexion",
+     "ar": "ثني الرسغ"
+    },
+    "finger_flexion": {
+     "en": "Finger flexion",
+     "ar": "ثني الأصابع"
+    },
+    "grip": {
+     "en": "Grip strength",
+     "ar": "قوة القبض"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Wrist curl",
+     "ar": "ثني الرسغ"
+    },
+    {
+     "en": "Farmer carry",
+     "ar": "حمل الأثقال باليدين"
+    },
+    {
+     "en": "Dead hang",
+     "ar": "التعلق على البار"
+    }
+   ],
+   "nodes": [
+    "forearm_flexors.left",
+    "forearm_flexors.right"
+   ],
+   "fma": [
+    "FMA38461",
+    "FMA38464",
+    "FMA38471"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Flexor_carpi_radialis_muscle"
+  },
+  {
+   "id": "forearm_extensors",
+   "name": {
+    "en": "Forearm extensors",
+    "ar": "باسطات الساعد"
+   },
+   "group": "forearms",
+   "groupLabel": {
+    "en": "Forearms",
+    "ar": "الساعدان"
+   },
+   "location": {
+    "en": "Back of the forearm: extensor digitorum and the radial and ulnar wrist extensors.",
+    "ar": "ظهر الساعد: العضلة الباسطة للأصابع وباسطات الرسغ الكعبرية والزندية."
+   },
+   "function": {
+    "en": "Extend the wrist and fingers and stabilise the wrist in pushing and pulling.",
+    "ar": "تبسط الرسغ والأصابع وتثبّت الرسغ في الدفع والسحب."
+   },
+   "origin": {
+    "en": "Lateral epicondyle of the humerus through the common extensor tendon, and the lateral supracondylar ridge.",
+    "ar": "اللقمة الوحشية للعضد عبر الوتر الباسط المشترك والحرف فوق اللقمة الوحشي."
+   },
+   "insertion": {
+    "en": "Extensor expansion of the fingers and the bases of the second, third and fifth metacarpals.",
+    "ar": "البسّاطة الوترية للأصابع وقواعد مشط اليد الثاني والثالث والخامس."
+   },
+   "movements": [
+    "wrist_extension",
+    "finger_extension"
+   ],
+   "movementLabels": {
+    "wrist_extension": {
+     "en": "Wrist extension",
+     "ar": "بسط الرسغ"
+    },
+    "finger_extension": {
+     "en": "Finger extension",
+     "ar": "بسط الأصابع"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Reverse wrist curl",
+     "ar": "ثني الرسغ العكسي"
+    },
+    {
+     "en": "Reverse curl",
+     "ar": "المرجحة العكسية"
+    },
+    {
+     "en": "Wrist extension",
+     "ar": "بسط الرسغ"
+    }
+   ],
+   "nodes": [
+    "forearm_extensors.left",
+    "forearm_extensors.right"
+   ],
+   "fma": [
+    "FMA38496",
+    "FMA38499",
+    "FMA38502",
+    "FMA38508"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Extensor_digitorum_muscle"
+  },
+  {
+   "id": "external_oblique",
+   "name": {
+    "en": "External oblique",
+    "ar": "العضلة المائلة الخارجية"
+   },
+   "group": "core",
+   "groupLabel": {
+    "en": "Core and trunk",
+    "ar": "الجذع والعضلات العميقة"
+   },
+   "location": {
+    "en": "Outermost flat muscle of the side and front of the abdomen, from the lower ribs to the pelvis.",
+    "ar": "العضلة المسطحة الخارجية لجانب البطن وأمامه، من الأضلاع السفلية إلى الحوض."
+   },
+   "function": {
+    "en": "Flexes and side-bends the trunk, rotates it to the opposite side, and compresses the abdomen.",
+    "ar": "تثني الجذع وتميله جانبياً وتدوّره إلى الجهة المقابلة وتضغط البطن."
+   },
+   "origin": {
+    "en": "Outer surfaces of ribs 5 to 12.",
+    "ar": "الأسطح الخارجية للأضلاع من الخامس إلى الثاني عشر."
+   },
+   "insertion": {
+    "en": "Xiphoid process, outer lip of the iliac crest, pubic crest and tubercle, linea alba and inguinal ligament.",
+    "ar": "الناتئ الرهابي، والحفة الخارجية للحرقفة، والعانة، والخط الأبيض، والرباط الأربي."
+   },
+   "movements": [
+    "trunk_flexion",
+    "trunk_rotation",
+    "trunk_lateral_flexion",
+    "anti_rotation"
+   ],
+   "movementLabels": {
+    "trunk_flexion": {
+     "en": "Trunk flexion",
+     "ar": "ثني الجذع"
+    },
+    "trunk_rotation": {
+     "en": "Trunk rotation",
+     "ar": "تدوير الجذع"
+    },
+    "trunk_lateral_flexion": {
+     "en": "Trunk side bend",
+     "ar": "إمالة الجذع جانبياً"
+    },
+    "anti_rotation": {
+     "en": "Anti-rotation",
+     "ar": "مقاومة الدوران"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Cable chop",
+     "ar": "قطع الكابل المائل"
+    },
+    {
+     "en": "Side plank",
+     "ar": "اللوح الجانبي"
+    },
+    {
+     "en": "Russian twist",
+     "ar": "الدوران الروسي"
+    },
+    {
+     "en": "Hanging leg raise",
+     "ar": "رفع الساقين معلقاً"
+    }
+   ],
+   "nodes": [
+    "external_oblique.left",
+    "external_oblique.right"
+   ],
+   "fma": [
+    "FMA13337"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Abdominal_external_oblique_muscle"
+  },
+  {
+   "id": "iliocostalis",
+   "name": {
+    "en": "Iliocostalis",
+    "ar": "العضلة الحرقفية الضلعية"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Outermost column of the erector spinae, running from the pelvis and lower back up over the ribs to the neck.",
+    "ar": "العمود الوحشي لعضلات ناصبة الفقار، يمتد من الحوض وأسفل الظهر على الأضلاع إلى الرقبة."
+   },
+   "function": {
+    "en": "Extends the spine and, on one side, side-bends it to the same side.",
+    "ar": "تبسط العمود الفقري، وعند العمل من جهة واحدة تميله جانبياً إلى نفس الجهة."
+   },
+   "origin": {
+    "en": "Sacrum, iliac crest, thoracolumbar fascia and the spinous processes of T11 to L5.",
+    "ar": "العجز، وحرفة الحرقفة، واللفافة الصدرية القطنية، والنواتئ الشوكية من الصدرية الحادية عشرة إلى القطنية الخامسة."
+   },
+   "insertion": {
+    "en": "Angles of the lower ribs and the transverse processes of the cervical vertebrae.",
+    "ar": "زوايا الأضلاع السفلية والنواتئ المستعرضة للفقرات العنقية."
+   },
+   "movements": [
+    "spine_extension",
+    "spine_lateral_flexion"
+   ],
+   "movementLabels": {
+    "spine_extension": {
+     "en": "Spine extension",
+     "ar": "بسط العمود الفقري"
+    },
+    "spine_lateral_flexion": {
+     "en": "Spine side bend",
+     "ar": "إمالة العمود الفقري جانبياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Deadlift",
+     "ar": "الرفعة الميتة"
+    },
+    {
+     "en": "Back extension",
+     "ar": "تمديد الظهر"
+    },
+    {
+     "en": "Barbell row",
+     "ar": "السحب بالبار"
+    }
+   ],
+   "nodes": [
+    "iliocostalis.left",
+    "iliocostalis.right"
+   ],
+   "fma": [
+    "FMA22741",
+    "FMA22743",
+    "FMA22745"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iliocostalis"
+  },
+  {
+   "id": "longissimus",
+   "name": {
+    "en": "Longissimus",
+    "ar": "العضلة الطولى"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Middle and largest column of the erector spinae, from the pelvis and lumbar spine to the skull base.",
+    "ar": "العمود الأوسط والأكبر لعضلات ناصبة الفقار، من الحوض والقطنية إلى قاعدة الجمجمة."
+   },
+   "function": {
+    "en": "Extends the spine and the head and neck, and side-bends them on one side.",
+    "ar": "تبسط العمود الفقري والرأس والرقبة، وتميلها جانبياً عند العمل من جهة واحدة."
+   },
+   "origin": {
+    "en": "Transverse processes of the lumbar and thoracic vertebrae and the thoracolumbar fascia.",
+    "ar": "النواتئ المستعرضة للفقرات القطنية والصدرية واللفافة الصدرية القطنية."
+   },
+   "insertion": {
+    "en": "Transverse processes of the upper vertebrae and the mastoid process of the temporal bone.",
+    "ar": "النواتئ المستعرضة للفقرات العليا والناتئ الحلمي للعظم الصدغي."
+   },
+   "movements": [
+    "spine_extension",
+    "neck_extension",
+    "spine_lateral_flexion"
+   ],
+   "movementLabels": {
+    "spine_extension": {
+     "en": "Spine extension",
+     "ar": "بسط العمود الفقري"
+    },
+    "neck_extension": {
+     "en": "Neck extension",
+     "ar": "بسط الرقبة"
+    },
+    "spine_lateral_flexion": {
+     "en": "Spine side bend",
+     "ar": "إمالة العمود الفقري جانبياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Deadlift",
+     "ar": "الرفعة الميتة"
+    },
+    {
+     "en": "Good morning",
+     "ar": "صباح الخير"
+    },
+    {
+     "en": "Back extension",
+     "ar": "تمديد الظهر"
+    }
+   ],
+   "nodes": [
+    "longissimus.left",
+    "longissimus.right"
+   ],
+   "fma": [
+    "FMA22753",
+    "FMA22756",
+    "FMA22758"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Longissimus"
+  },
+  {
+   "id": "spinalis",
+   "name": {
+    "en": "Spinalis",
+    "ar": "العضلة الشوكية"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Innermost column of the erector spinae, lying closest to the spinous processes.",
+    "ar": "العمود الإنسي لعضلات ناصبة الفقار، وهو الأقرب إلى النواتئ الشوكية."
+   },
+   "function": {
+    "en": "Extends the vertebral column and, on one side, side-bends it to the same side.",
+    "ar": "تبسط العمود الفقري، وعند العمل من جهة واحدة تميله جانبياً إلى نفس الجهة."
+   },
+   "origin": {
+    "en": "Spinous processes of the upper lumbar and lower thoracic vertebrae.",
+    "ar": "النواتئ الشوكية للفقرات القطنية العليا والصدرية السفلى."
+   },
+   "insertion": {
+    "en": "Spinous processes of the upper thoracic vertebrae.",
+    "ar": "النواتئ الشوكية للفقرات الصدرية العليا."
+   },
+   "movements": [
+    "spine_extension",
+    "spine_lateral_flexion"
+   ],
+   "movementLabels": {
+    "spine_extension": {
+     "en": "Spine extension",
+     "ar": "بسط العمود الفقري"
+    },
+    "spine_lateral_flexion": {
+     "en": "Spine side bend",
+     "ar": "إمالة العمود الفقري جانبياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Back extension",
+     "ar": "تمديد الظهر"
+    },
+    {
+     "en": "Deadlift",
+     "ar": "الرفعة الميتة"
+    }
+   ],
+   "nodes": [
+    "spinalis.left",
+    "spinalis.right"
+   ],
+   "fma": [
+    "FMA22780"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Spinalis"
+  },
+  {
+   "id": "semispinalis",
+   "name": {
+    "en": "Semispinalis",
+    "ar": "العضلة نصف الشوكية"
+   },
+   "group": "back",
+   "groupLabel": {
+    "en": "Back",
+    "ar": "الظهر"
+   },
+   "location": {
+    "en": "Deep layer of the back and neck: semispinalis capitis, cervicis and thoracis.",
+    "ar": "الطبقة العميقة من الظهر والرقبة: نصف الشوكية الرأسية والعنقية والصدرية."
+   },
+   "function": {
+    "en": "Extends the thoracic and cervical spine and rotates the head and trunk to the opposite side.",
+    "ar": "تبسط الفقرات الصدرية والعنقية وتدوّر الرأس والجذع إلى الجهة المقابلة."
+   },
+   "origin": {
+    "en": "Transverse processes of the thoracic and cervical vertebrae.",
+    "ar": "النواتئ المستعرضة للفقرات الصدرية والعنقية."
+   },
+   "insertion": {
+    "en": "Spinous processes of the vertebrae above, and the occipital bone for the capitis part.",
+    "ar": "النواتئ الشوكية للفقرات الأعلى، والعظم القفوي بالنسبة للجزء الرأسي."
+   },
+   "movements": [
+    "spine_extension",
+    "spine_rotation",
+    "neck_extension"
+   ],
+   "movementLabels": {
+    "spine_extension": {
+     "en": "Spine extension",
+     "ar": "بسط العمود الفقري"
+    },
+    "spine_rotation": {
+     "en": "Spine rotation",
+     "ar": "تدوير العمود الفقري"
+    },
+    "neck_extension": {
+     "en": "Neck extension",
+     "ar": "بسط الرقبة"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Back extension",
+     "ar": "تمديد الظهر"
+    },
+    {
+     "en": "Prone Y-raise",
+     "ar": "الرفرفة Y على البطن"
+    },
+    {
+     "en": "Deadlift",
+     "ar": "الرفعة الميتة"
+    }
+   ],
+   "nodes": [
+    "semispinalis.left",
+    "semispinalis.right"
+   ],
+   "fma": [
+    "FMA22873",
+    "FMA22875",
+    "FMA22877"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Semispinalis_muscles"
+  },
+  {
+   "id": "sternocleidomastoid",
+   "name": {
+    "en": "Sternocleidomastoid",
+    "ar": "العضلة القصية الترقوية الحلمية"
+   },
+   "group": "neck_shoulders",
+   "groupLabel": {
+    "en": "Neck and shoulder girdle",
+    "ar": "الرقبة وحزام الكتف"
+   },
+   "location": {
+    "en": "Front and side of the neck, from the breastbone and collarbone to behind the ear.",
+    "ar": "مقدمة الرقبة وجانبها، من عظم القص والترقوة إلى خلف الأذن."
+   },
+   "function": {
+    "en": "Rotates the head to the opposite side and flexes the neck; both sides together flex the neck and lift the chest in forced breathing.",
+    "ar": "تدوّر الرأس إلى الجهة المقابلة وتثني الرقبة؛ وعند عمل الجانبين معاً تثني الرقبة وتساعد في التنفس القسري."
+   },
+   "origin": {
+    "en": "Manubrium of the sternum and the medial part of the clavicle.",
+    "ar": "قبضة عظم القص والجزء الإنسي من الترقوة."
+   },
+   "insertion": {
+    "en": "Mastoid process of the temporal bone and the superior nuchal line.",
+    "ar": "الناتئ الحلمي للعظم الصدغي والخط القفوي العلوي."
+   },
+   "movements": [
+    "neck_flexion",
+    "neck_rotation",
+    "neck_lateral_flexion"
+   ],
+   "movementLabels": {
+    "neck_flexion": {
+     "en": "Neck flexion",
+     "ar": "ثني الرقبة"
+    },
+    "neck_rotation": {
+     "en": "Neck rotation",
+     "ar": "تدوير الرقبة"
+    },
+    "neck_lateral_flexion": {
+     "en": "Neck side bend",
+     "ar": "إمالة الرقبة جانبياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Neck curl",
+     "ar": "ثني الرقبة"
+    },
+    {
+     "en": "Chin tuck",
+     "ar": "سحب الذقن"
+    }
+   ],
+   "nodes": [
+    "sternocleidomastoid.left",
+    "sternocleidomastoid.right"
+   ],
+   "fma": [
+    "FMA13409"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sternocleidomastoid_muscle"
+  },
+  {
+   "id": "gluteus_maximus",
+   "name": {
+    "en": "Gluteus maximus",
+    "ar": "العضلة الألوية الكبرى"
+   },
+   "group": "glutes",
+   "groupLabel": {
+    "en": "Glutes and hip rotators",
+    "ar": "الألية وعضلات دوران الورك"
+   },
+   "location": {
+    "en": "Largest and most superficial muscle of the buttock.",
+    "ar": "أكبر عضلات الألية وأكثرها سطحية."
+   },
+   "function": {
+    "en": "Chief hip extensor and the main antigravity muscle when rising from sitting; also externally rotates the hip.",
+    "ar": "العضلة الرئيسية لبسط الورك والعضلة الأساسية المقاومة للجاذبية عند النهوض من الجلوس، وتدوّر الورك خارجياً."
+   },
+   "origin": {
+    "en": "Gluteal surface of the ilium, lumbar fascia, sacrum and sacrotuberous ligament.",
+    "ar": "السطح الألوي للحرقفة، واللفافة القطنية، والعجز، والرباط العجزي الحدبي."
+   },
+   "insertion": {
+    "en": "Gluteal tuberosity of the femur and the iliotibial tract.",
+    "ar": "الحديبة الألوية لعظم الفخذ والشريط الظنبوبي الحرقفي."
+   },
+   "movements": [
+    "hip_extension",
+    "hip_external_rotation",
+    "hip_abduction"
+   ],
+   "movementLabels": {
+    "hip_extension": {
+     "en": "Hip extension",
+     "ar": "بسط الورك"
+    },
+    "hip_external_rotation": {
+     "en": "Hip external rotation",
+     "ar": "تدوير الورك خارجياً"
+    },
+    "hip_abduction": {
+     "en": "Hip abduction",
+     "ar": "إبعاد الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Back squat",
+     "ar": "القرفصاء الخلفية"
+    },
+    {
+     "en": "Hip thrust",
+     "ar": "دفع الورك"
+    },
+    {
+     "en": "Romanian deadlift",
+     "ar": "الرفعة الرومانية"
+    },
+    {
+     "en": "Bulgarian split squat",
+     "ar": "القرفصاء البلغارية"
+    }
+   ],
+   "nodes": [
+    "gluteus_maximus.left",
+    "gluteus_maximus.right"
+   ],
+   "fma": [
+    "FMA22329"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gluteus_maximus"
+  },
+  {
+   "id": "gluteus_medius",
+   "name": {
+    "en": "Gluteus medius",
+    "ar": "العضلة الألوية الوسطى"
+   },
+   "group": "glutes",
+   "groupLabel": {
+    "en": "Glutes and hip rotators",
+    "ar": "الألية وعضلات دوران الورك"
+   },
+   "location": {
+    "en": "Outer surface of the pelvis between the front and back gluteal lines, covered partly by the gluteus maximus.",
+    "ar": "السطح الخارجي للحوض بين الخطين الألويين الأمامي والخلفي، ويغطيها جزئياً العضلة الألوية الكبرى."
+   },
+   "function": {
+    "en": "Abducts the hip and stops the pelvis dropping on the opposite side when standing on one leg; front fibres rotate medially, rear fibres laterally.",
+    "ar": "تبعّد الورك وتمنع هبوط الحوض في الجهة المقابلة عند الوقوف على ساق واحدة؛ الألياف الأمامية تدوّر إنسياً والخلفية وحشياً."
+   },
+   "origin": {
+    "en": "Gluteal surface of the ilium below the iliac crest, and the gluteal aponeurosis.",
+    "ar": "السطح الألوي للحرقفة تحت حرف الحرقفة والصفيقة الألوية."
+   },
+   "insertion": {
+    "en": "Lateral surface of the greater trochanter of the femur.",
+    "ar": "السطح الوحشي للمدور الكبير لعظم الفخذ."
+   },
+   "movements": [
+    "hip_abduction",
+    "hip_internal_rotation",
+    "hip_external_rotation"
+   ],
+   "movementLabels": {
+    "hip_abduction": {
+     "en": "Hip abduction",
+     "ar": "إبعاد الورك"
+    },
+    "hip_internal_rotation": {
+     "en": "Hip internal rotation",
+     "ar": "تدوير الورك داخلياً"
+    },
+    "hip_external_rotation": {
+     "en": "Hip external rotation",
+     "ar": "تدوير الورك خارجياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Lateral band walk",
+     "ar": "المشي الجانبي بالشريط"
+    },
+    {
+     "en": "Hip abduction",
+     "ar": "تبعيد الورك"
+    },
+    {
+     "en": "Single-leg squat",
+     "ar": "القرفصاء على ساق واحدة"
+    }
+   ],
+   "nodes": [
+    "gluteus_medius.left",
+    "gluteus_medius.right"
+   ],
+   "fma": [
+    "FMA22331"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gluteus_medius"
+  },
+  {
+   "id": "gluteus_minimus",
+   "name": {
+    "en": "Gluteus minimus",
+    "ar": "العضلة الألوية الصغرى"
+   },
+   "group": "glutes",
+   "groupLabel": {
+    "en": "Glutes and hip rotators",
+    "ar": "الألية وعضلات دوران الورك"
+   },
+   "location": {
+    "en": "Smallest gluteal muscle, lying deep to the gluteus medius.",
+    "ar": "أصغر العضلات الألوية، تقع تحت العضلة الألوية الوسطى."
+   },
+   "function": {
+    "en": "Works with the gluteus medius to abduct the hip and keep the pelvis level, and rotates the thigh medially.",
+    "ar": "تعمل مع العضلة الألوية الوسطى في تبعيد الورك والحفاظ على استواء الحوض، وتدوّر الفخذ إنسياً."
+   },
+   "origin": {
+    "en": "Gluteal surface of the ilium between the anterior and inferior gluteal lines.",
+    "ar": "السطح الألوي للحرقفة بين الخطين الألويين الأمامي والسفلي."
+   },
+   "insertion": {
+    "en": "Anterior surface of the greater trochanter of the femur.",
+    "ar": "السطح الأمامي للمدور الكبير لعظم الفخذ."
+   },
+   "movements": [
+    "hip_abduction",
+    "hip_internal_rotation"
+   ],
+   "movementLabels": {
+    "hip_abduction": {
+     "en": "Hip abduction",
+     "ar": "إبعاد الورك"
+    },
+    "hip_internal_rotation": {
+     "en": "Hip internal rotation",
+     "ar": "تدوير الورك داخلياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hip abduction",
+     "ar": "تبعيد الورك"
+    },
+    {
+     "en": "Lateral band walk",
+     "ar": "المشي الجانبي بالشريط"
+    }
+   ],
+   "nodes": [
+    "gluteus_minimus.left",
+    "gluteus_minimus.right"
+   ],
+   "fma": [
+    "FMA22333"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gluteus_minimus"
+  },
+  {
+   "id": "tensor_fasciae_latae",
+   "name": {
+    "en": "Tensor fasciae latae",
+    "ar": "العضلة المشدّة لللفافة العريضة"
+   },
+   "group": "glutes",
+   "groupLabel": {
+    "en": "Glutes and hip rotators",
+    "ar": "الألية وعضلات دوران الورك"
+   },
+   "location": {
+    "en": "Front outer hip, running into the iliotibial band on the outside of the thigh.",
+    "ar": "الجزء الأمامي الوحشي من الورك، تتصل بالشريط الظنبوبي الحرقفي على الجانب الوحشي للفخذ."
+   },
+   "function": {
+    "en": "Flexes, abducts and internally rotates the hip and tightens the iliotibial band to steady the pelvis in standing, walking and running.",
+    "ar": "تثني الورك وتبعده وتدوّره إنسياً، وتشد الشريط الظنبوبي الحرقفي لتثبيت الحوض في الوقوف والمشي والجري."
+   },
+   "origin": {
+    "en": "Anterior part of the iliac crest and the anterior superior iliac spine.",
+    "ar": "الجزء الأمامي من حرف الحرقفة والشوكة الحرقفية الأمامية العلوية."
+   },
+   "insertion": {
+    "en": "Iliotibial tract, which reaches the lateral tibial condyle.",
+    "ar": "الشريط الظنبوبي الحرقفي الذي يصل إلى اللقمة الظنبوبية الوحشية."
+   },
+   "movements": [
+    "hip_flexion",
+    "hip_abduction",
+    "hip_internal_rotation"
+   ],
+   "movementLabels": {
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    },
+    "hip_abduction": {
+     "en": "Hip abduction",
+     "ar": "إبعاد الورك"
+    },
+    "hip_internal_rotation": {
+     "en": "Hip internal rotation",
+     "ar": "تدوير الورك داخلياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Lateral band walk",
+     "ar": "المشي الجانبي بالشريط"
+    },
+    {
+     "en": "Hip abduction",
+     "ar": "تبعيد الورك"
+    },
+    {
+     "en": "Side plank",
+     "ar": "اللوح الجانبي"
+    }
+   ],
+   "nodes": [
+    "tensor_fasciae_latae.left",
+    "tensor_fasciae_latae.right"
+   ],
+   "fma": [
+    "FMA22426"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tensor_fasciae_latae_muscle"
+  },
+  {
+   "id": "piriformis",
+   "name": {
+    "en": "Piriformis",
+    "ar": "العضلة الكمثرية"
+   },
+   "group": "glutes",
+   "groupLabel": {
+    "en": "Glutes and hip rotators",
+    "ar": "الألية وعضلات دوران الورك"
+   },
+   "location": {
+    "en": "Deep in the buttock, running from the sacrum through the greater sciatic notch to the top of the femur.",
+    "ar": "في عمق الألية، تمتد من العجز عبر الثلمة الوركية الكبرى إلى أعلى عظم الفخذ."
+   },
+   "function": {
+    "en": "Externally rotates the extended thigh and abducts the flexed thigh; a key stabiliser of the hip.",
+    "ar": "تدوّر الفخذ الممدود خارجياً وتبعده عند ثنيه، وهي مثبّت أساسي لمفصل الورك."
+   },
+   "origin": {
+    "en": "Anterior surface of the sacrum between the first and fourth sacral foramina.",
+    "ar": "السطح الأمامي للعجز بين الثقبتين العجزيتين الأولى والرابعة."
+   },
+   "insertion": {
+    "en": "Superior border of the greater trochanter of the femur.",
+    "ar": "الحافة العلوية للمدور الكبير لعظم الفخذ."
+   },
+   "movements": [
+    "hip_external_rotation",
+    "hip_abduction"
+   ],
+   "movementLabels": {
+    "hip_external_rotation": {
+     "en": "Hip external rotation",
+     "ar": "تدوير الورك خارجياً"
+    },
+    "hip_abduction": {
+     "en": "Hip abduction",
+     "ar": "إبعاد الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Seated hip external rotation",
+     "ar": "التدوير الخارجي للورك جالساً"
+    },
+    {
+     "en": "Clamshell",
+     "ar": "تمرين الصدفة"
+    }
+   ],
+   "nodes": [
+    "piriformis.left",
+    "piriformis.right"
+   ],
+   "fma": [
+    "FMA22341"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Piriformis_muscle"
+  },
+  {
+   "id": "deep_hip_rotators",
+   "name": {
+    "en": "Deep hip rotators",
+    "ar": "العضلات المدوّرة العميقة للورك"
+   },
+   "group": "glutes",
+   "groupLabel": {
+    "en": "Glutes and hip rotators",
+    "ar": "الألية وعضلات دوران الورك"
+   },
+   "location": {
+    "en": "Short muscles behind the hip joint: obturator internus and externus, the gemelli and quadratus femoris.",
+    "ar": "عضلات قصيرة خلف مفصل الورك: السدادية الغائرة والخارجية والتوأميتان والمربعة الفخذية."
+   },
+   "function": {
+    "en": "Externally rotate the hip and hold the head of the femur in the socket.",
+    "ar": "تدوّر الورك خارجياً وتثبّت رأس عظم الفخذ في الحُق."
+   },
+   "origin": {
+    "en": "Inner surface of the obturator membrane and the ischiopubic ramus, with the ischial tuberosity for quadratus femoris.",
+    "ar": "السطح الداخلي لغشاء السداد والفرع الإسكي العاني، مع حديبة الإسك بالنسبة للعضلة المربعة الفخذية."
+   },
+   "insertion": {
+    "en": "Medial surface of the greater trochanter, the trochanteric fossa and the intertrochanteric crest.",
+    "ar": "السطح الإنسي للمدور الكبير والحفرة المدورية والعارض بين المدورين."
+   },
+   "movements": [
+    "hip_external_rotation",
+    "hip_stabilisation"
+   ],
+   "movementLabels": {
+    "hip_external_rotation": {
+     "en": "Hip external rotation",
+     "ar": "تدوير الورك خارجياً"
+    },
+    "hip_stabilisation": {
+     "en": "Hip stabilisation",
+     "ar": "تثبيت الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Clamshell",
+     "ar": "تمرين الصدفة"
+    },
+    {
+     "en": "Seated hip external rotation",
+     "ar": "التدوير الخارجي للورك جالساً"
+    }
+   ],
+   "nodes": [
+    "deep_hip_rotators.left",
+    "deep_hip_rotators.right"
+   ],
+   "fma": [
+    "FMA22325",
+    "FMA22327",
+    "FMA22335",
+    "FMA22337",
+    "FMA22339"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Internal_obturator_muscle"
+  },
+  {
+   "id": "psoas_major",
+   "name": {
+    "en": "Psoas major",
+    "ar": "العضلة القطنية الكبيرة"
+   },
+   "group": "hip_flexors",
+   "groupLabel": {
+    "en": "Hip flexors",
+    "ar": "مثنيات الورك"
+   },
+   "location": {
+    "en": "Deep muscle beside the lumbar spine, running from the vertebrae through the pelvis to the top of the femur.",
+    "ar": "عضلة عميقة بجانب الفقرات القطنية، تمتد من الفقرات عبر الحوض إلى أعلى عظم الفخذ."
+   },
+   "function": {
+    "en": "Powerful hip flexor and a stabiliser of the lumbar spine; with the iliacus it forms the iliopsoas.",
+    "ar": "مثنية قوية للورك ومثبّتة للفقرات القطنية، وتشكل مع العضلة الحرقفية العضلة الحرقفية القطنية."
+   },
+   "origin": {
+    "en": "Transverse processes of T12 to L4 and the sides of the discs between them.",
+    "ar": "النواتئ المستعرضة للفقرة الصدرية الثانية عشرة إلى القطنية الرابعة وجوانب الأقراص بينها."
+   },
+   "insertion": {
+    "en": "Lesser trochanter of the femur.",
+    "ar": "المدور الصغير لعظم الفخذ."
+   },
+   "movements": [
+    "hip_flexion",
+    "trunk_flexion",
+    "hip_stabilisation"
+   ],
+   "movementLabels": {
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    },
+    "trunk_flexion": {
+     "en": "Trunk flexion",
+     "ar": "ثني الجذع"
+    },
+    "hip_stabilisation": {
+     "en": "Hip stabilisation",
+     "ar": "تثبيت الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hanging leg raise",
+     "ar": "رفع الساقين معلقاً"
+    },
+    {
+     "en": "L-sit",
+     "ar": "وضعية L"
+    },
+    {
+     "en": "Dead bug",
+     "ar": "الحشرة الميتة"
+    }
+   ],
+   "nodes": [
+    "psoas_major.left",
+    "psoas_major.right"
+   ],
+   "fma": [
+    "FMA22343"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Psoas_major_muscle"
+  },
+  {
+   "id": "iliacus",
+   "name": {
+    "en": "Iliacus",
+    "ar": "العضلة الحرقفية"
+   },
+   "group": "hip_flexors",
+   "groupLabel": {
+    "en": "Hip flexors",
+    "ar": "مثنيات الورك"
+   },
+   "location": {
+    "en": "Flat triangular muscle filling the inside of the iliac bone of the pelvis.",
+    "ar": "عضلة مثلثية مسطحة تملأ داخل عظم الحرقفة في الحوض."
+   },
+   "function": {
+    "en": "Flexes the hip and rotates the thigh medially; lateral part of the iliopsoas.",
+    "ar": "تثني الورك وتدوّر الفخذ إنسياً، وهي الجزء الوحشي من العضلة الحرقفية القطنية."
+   },
+   "origin": {
+    "en": "Upper two thirds of the iliac fossa.",
+    "ar": "الثلثان العلويان من الحفرة الحرقفية."
+   },
+   "insertion": {
+    "en": "Base of the lesser trochanter of the femur, joining the psoas tendon.",
+    "ar": "قاعدة المدور الصغير لعظم الفخذ، متحدة مع وتر العضلة القطنية."
+   },
+   "movements": [
+    "hip_flexion",
+    "hip_internal_rotation"
+   ],
+   "movementLabels": {
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    },
+    "hip_internal_rotation": {
+     "en": "Hip internal rotation",
+     "ar": "تدوير الورك داخلياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hanging leg raise",
+     "ar": "رفع الساقين معلقاً"
+    },
+    {
+     "en": "Cable hip flexion",
+     "ar": "ثني الورك بالكابل"
+    }
+   ],
+   "nodes": [
+    "iliacus.left",
+    "iliacus.right"
+   ],
+   "fma": [
+    "FMA22323"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iliacus_muscle"
+  },
+  {
+   "id": "sartorius",
+   "name": {
+    "en": "Sartorius",
+    "ar": "العضلة الخياطية"
+   },
+   "group": "thighs_front",
+   "groupLabel": {
+    "en": "Quadriceps",
+    "ar": "العضلة الرباعية الفخذية"
+   },
+   "location": {
+    "en": "Longest muscle in the body, crossing diagonally from the front of the hip to the inner knee.",
+    "ar": "أطول عضلة في الجسم، تعبر مائلاً من أمام الورك إلى الجانب الإنسي للركبة."
+   },
+   "function": {
+    "en": "Flexes, abducts and externally rotates the hip and flexes the knee.",
+    "ar": "تثني الورك وتبعده وتدوّره خارجياً وتثني الركبة."
+   },
+   "origin": {
+    "en": "Anterior superior iliac spine.",
+    "ar": "الشوكة الحرقفية الأمامية العلوية."
+   },
+   "insertion": {
+    "en": "Anteromedial surface of the proximal tibia at the pes anserinus.",
+    "ar": "السطح الأمامي الإنسي للجزء العلوي من الظنبوب عند القدم الإوزية."
+   },
+   "movements": [
+    "hip_flexion",
+    "hip_abduction",
+    "hip_external_rotation",
+    "knee_flexion"
+   ],
+   "movementLabels": {
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    },
+    "hip_abduction": {
+     "en": "Hip abduction",
+     "ar": "إبعاد الورك"
+    },
+    "hip_external_rotation": {
+     "en": "Hip external rotation",
+     "ar": "تدوير الورك خارجياً"
+    },
+    "knee_flexion": {
+     "en": "Knee flexion",
+     "ar": "ثني الركبة"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Cable hip flexion",
+     "ar": "ثني الورك بالكابل"
+    },
+    {
+     "en": "Step-up",
+     "ar": "الصعود على الدرج"
+    }
+   ],
+   "nodes": [
+    "sartorius.left",
+    "sartorius.right"
+   ],
+   "fma": [
+    "FMA22355"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sartorius_muscle"
+  },
+  {
+   "id": "rectus_femoris",
+   "name": {
+    "en": "Rectus femoris",
+    "ar": "العضلة المستقيمة الفخذية"
+   },
+   "group": "thighs_front",
+   "groupLabel": {
+    "en": "Quadriceps",
+    "ar": "العضلة الرباعية الفخذية"
+   },
+   "location": {
+    "en": "Middle of the front of the thigh, the only quadriceps muscle that also crosses the hip.",
+    "ar": "منتصف مقدمة الفخذ، وهي العضلة الوحيدة من الرباعية التي تعبر مفصل الورك أيضاً."
+   },
+   "function": {
+    "en": "Extends the knee and flexes the hip.",
+    "ar": "تبسط الركبة وتثني الورك."
+   },
+   "origin": {
+    "en": "Anterior inferior iliac spine and the ridge above the acetabulum.",
+    "ar": "الشوكة الحرقفية الأمامية السفلى والحرف فوق الحُق."
+   },
+   "insertion": {
+    "en": "Base of the patella through the quadriceps tendon, then the tibial tuberosity through the patellar ligament.",
+    "ar": "قاعدة الرضفة عبر وتر الرباعية، ثم حديبة الظنبوب عبر الرباط الرضفي."
+   },
+   "movements": [
+    "knee_extension",
+    "hip_flexion"
+   ],
+   "movementLabels": {
+    "knee_extension": {
+     "en": "Knee extension",
+     "ar": "بسط الركبة"
+    },
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Back squat",
+     "ar": "القرفصاء الخلفية"
+    },
+    {
+     "en": "Leg extension",
+     "ar": "تمديد الساق"
+    },
+    {
+     "en": "Lunge",
+     "ar": "الطعن"
+    },
+    {
+     "en": "Leg press",
+     "ar": "دفع الأرجل"
+    }
+   ],
+   "nodes": [
+    "rectus_femoris.left",
+    "rectus_femoris.right"
+   ],
+   "fma": [
+    "FMA38929"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rectus_femoris_muscle"
+  },
+  {
+   "id": "vastus_lateralis",
+   "name": {
+    "en": "Vastus lateralis",
+    "ar": "العضلة المتسعة الوحشية"
+   },
+   "group": "thighs_front",
+   "groupLabel": {
+    "en": "Quadriceps",
+    "ar": "العضلة الرباعية الفخذية"
+   },
+   "location": {
+    "en": "Outer side of the thigh; the largest and strongest part of the quadriceps.",
+    "ar": "الجانب الوحشي للفخذ، وهي أكبر أجزاء العضلة الرباعية وأقواها."
+   },
+   "function": {
+    "en": "Extends and stabilises the knee.",
+    "ar": "تبسط الركبة وتثبّتها."
+   },
+   "origin": {
+    "en": "Greater trochanter, intertrochanteric line and linea aspera of the femur.",
+    "ar": "المدور الكبير والعارض بين المدورين والخط الخشن لعظم الفخذ."
+   },
+   "insertion": {
+    "en": "Lateral border of the patella through the quadriceps tendon, and the tibial tuberosity through the patellar ligament.",
+    "ar": "الحافة الوحشية للرضفة عبر وتر الرباعية، وحديبة الظنبوب عبر الرباط الرضفي."
+   },
+   "movements": [
+    "knee_extension"
+   ],
+   "movementLabels": {
+    "knee_extension": {
+     "en": "Knee extension",
+     "ar": "بسط الركبة"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Back squat",
+     "ar": "القرفصاء الخلفية"
+    },
+    {
+     "en": "Leg extension",
+     "ar": "تمديد الساق"
+    },
+    {
+     "en": "Leg press",
+     "ar": "دفع الأرجل"
+    }
+   ],
+   "nodes": [
+    "vastus_lateralis.left",
+    "vastus_lateralis.right"
+   ],
+   "fma": [
+    "FMA38931"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vastus_lateralis_muscle"
+  },
+  {
+   "id": "vastus_medialis",
+   "name": {
+    "en": "Vastus medialis",
+    "ar": "العضلة المتسعة الإنسية"
+   },
+   "group": "thighs_front",
+   "groupLabel": {
+    "en": "Quadriceps",
+    "ar": "العضلة الرباعية الفخذية"
+   },
+   "location": {
+    "en": "Inner side of the thigh above the knee, with the teardrop-shaped lower fibres.",
+    "ar": "الجانب الإنسي للفخذ فوق الركبة، بأليافها السفلية ذات الشكل الدمعة."
+   },
+   "function": {
+    "en": "Extends the knee and stabilises the patella, especially in the last degrees of extension.",
+    "ar": "تبسط الركبة وتثبّت الرضفة، خصوصاً في الدرجات الأخيرة من البسط."
+   },
+   "origin": {
+    "en": "Medial side of the femur and the medial intermuscular septum.",
+    "ar": "الجانب الإنسي لعظم الفخذ والحاجز بين العضلات الإنسي."
+   },
+   "insertion": {
+    "en": "Medial border of the patella through the quadriceps tendon, and the tibial tuberosity through the patellar ligament.",
+    "ar": "الحافة الإنسية للرضفة عبر وتر الرباعية، وحديبة الظنبوب عبر الرباط الرضفي."
+   },
+   "movements": [
+    "knee_extension"
+   ],
+   "movementLabels": {
+    "knee_extension": {
+     "en": "Knee extension",
+     "ar": "بسط الركبة"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Back squat",
+     "ar": "القرفصاء الخلفية"
+    },
+    {
+     "en": "Terminal knee extension",
+     "ar": "البسط النهائي للركبة"
+    },
+    {
+     "en": "Leg press",
+     "ar": "دفع الأرجل"
+    }
+   ],
+   "nodes": [
+    "vastus_medialis.left",
+    "vastus_medialis.right"
+   ],
+   "fma": [
+    "FMA38933"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vastus_medialis"
+  },
+  {
+   "id": "vastus_intermedius",
+   "name": {
+    "en": "Vastus intermedius",
+    "ar": "العضلة المتسعة المتوسطة"
+   },
+   "group": "thighs_front",
+   "groupLabel": {
+    "en": "Quadriceps",
+    "ar": "العضلة الرباعية الفخذية"
+   },
+   "location": {
+    "en": "Deep part of the quadriceps lying under the rectus femoris.",
+    "ar": "الجزء العميق من العضلة الرباعية، يقع تحت العضلة المستقيمة الفخذية."
+   },
+   "function": {
+    "en": "Extends the knee.",
+    "ar": "تبسط الركبة."
+   },
+   "origin": {
+    "en": "Anterior and lateral surfaces of the upper two thirds of the femur.",
+    "ar": "الأسطح الأمامية والوحشية للثلثين العلويين من عظم الفخذ."
+   },
+   "insertion": {
+    "en": "Deep part of the quadriceps tendon to the patella.",
+    "ar": "الجزء العميق من وتر الرباعية المتصل بالرضفة."
+   },
+   "movements": [
+    "knee_extension"
+   ],
+   "movementLabels": {
+    "knee_extension": {
+     "en": "Knee extension",
+     "ar": "بسط الركبة"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Leg extension",
+     "ar": "تمديد الساق"
+    },
+    {
+     "en": "Back squat",
+     "ar": "القرفصاء الخلفية"
+    }
+   ],
+   "nodes": [
+    "vastus_intermedius.left",
+    "vastus_intermedius.right"
+   ],
+   "fma": [
+    "FMA38935"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vastus_intermedius_muscle"
+  },
+  {
+   "id": "adductor_longus",
+   "name": {
+    "en": "Adductor longus",
+    "ar": "العضلة المقربة الطويلة"
+   },
+   "group": "adductors",
+   "groupLabel": {
+    "en": "Adductors",
+    "ar": "العضلات المقربة"
+   },
+   "location": {
+    "en": "Inner upper thigh, forming the medial wall of the femoral triangle.",
+    "ar": "الجزء العلوي الإنسي من الفخذ، وتشكّل الجدار الإنسي للمثلث الفخذي."
+   },
+   "function": {
+    "en": "Adducts and flexes the hip.",
+    "ar": "تقرّب الورك وتثنيه."
+   },
+   "origin": {
+    "en": "Body of the pubis just below the pubic crest.",
+    "ar": "جسم عظم العانة أسفل الحرف العاني مباشرة."
+   },
+   "insertion": {
+    "en": "Middle third of the linea aspera of the femur.",
+    "ar": "الثلث الأوسط من الخط الخشن لعظم الفخذ."
+   },
+   "movements": [
+    "hip_adduction",
+    "hip_flexion"
+   ],
+   "movementLabels": {
+    "hip_adduction": {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    {
+     "en": "Copenhagen plank",
+     "ar": "لوح كوبنهاجن"
+    },
+    {
+     "en": "Sumo deadlift",
+     "ar": "الرفعة الميتة سومو"
+    }
+   ],
+   "nodes": [
+    "adductor_longus.left",
+    "adductor_longus.right"
+   ],
+   "fma": [
+    "FMA22457"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Adductor_longus_muscle"
+  },
+  {
+   "id": "adductor_brevis",
+   "name": {
+    "en": "Adductor brevis",
+    "ar": "العضلة المقربة القصيرة"
+   },
+   "group": "adductors",
+   "groupLabel": {
+    "en": "Adductors",
+    "ar": "العضلات المقربة"
+   },
+   "location": {
+    "en": "Deep to the pectineus and adductor longus on the inner thigh.",
+    "ar": "تحت العضلة العانية والعضلة المقربة الطويلة على الجانب الإنسي للفخذ."
+   },
+   "function": {
+    "en": "Adducts the thigh, and helps flex the hip and steady the trunk.",
+    "ar": "تقرّب الفخذ وتساعد في ثني الورك وتثبيت الجذع."
+   },
+   "origin": {
+    "en": "Anterior surface of the inferior pubic ramus and the body of the pubis.",
+    "ar": "السطح الأمامي للفرع العاني السفلي وجسم العانة."
+   },
+   "insertion": {
+    "en": "Lesser trochanter and the linea aspera of the femur.",
+    "ar": "المدور الصغير والخط الخشن لعظم الفخذ."
+   },
+   "movements": [
+    "hip_adduction",
+    "hip_flexion"
+   ],
+   "movementLabels": {
+    "hip_adduction": {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    {
+     "en": "Copenhagen plank",
+     "ar": "لوح كوبنهاجن"
+    }
+   ],
+   "nodes": [
+    "adductor_brevis.left",
+    "adductor_brevis.right"
+   ],
+   "fma": [
+    "FMA22454"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Adductor_brevis_muscle"
+  },
+  {
+   "id": "adductor_magnus",
+   "name": {
+    "en": "Adductor magnus",
+    "ar": "العضلة المقربة الكبيرة"
+   },
+   "group": "adductors",
+   "groupLabel": {
+    "en": "Adductors",
+    "ar": "العضلات المقربة"
+   },
+   "location": {
+    "en": "Largest adductor, on the inner and back of the thigh, in two parts.",
+    "ar": "أكبر العضلات المقربة، على الجانب الإنسي والخلفي للفخذ، وتتكون من جزأين."
+   },
+   "function": {
+    "en": "Adducts the hip; its hamstring part also extends the hip.",
+    "ar": "تقرّب الورك، وجزؤها الخلفي (الشبيه بالعضلات المأبضية) يبسط الورك أيضاً."
+   },
+   "origin": {
+    "en": "Inferior pubic ramus and the ischial tuberosity.",
+    "ar": "الفرع العاني السفلي وحديبة الإسك."
+   },
+   "insertion": {
+    "en": "Linea aspera and the adductor tubercle of the femur.",
+    "ar": "الخط الخشن والحديبة المقربة لعظم الفخذ."
+   },
+   "movements": [
+    "hip_adduction",
+    "hip_extension"
+   ],
+   "movementLabels": {
+    "hip_adduction": {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    "hip_extension": {
+     "en": "Hip extension",
+     "ar": "بسط الورك"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Sumo deadlift",
+     "ar": "الرفعة الميتة سومو"
+    },
+    {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    {
+     "en": "Back squat",
+     "ar": "القرفصاء الخلفية"
+    }
+   ],
+   "nodes": [
+    "adductor_magnus.left",
+    "adductor_magnus.right"
+   ],
+   "fma": [
+    "FMA22460"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Adductor_magnus_muscle"
+  },
+  {
+   "id": "pectineus",
+   "name": {
+    "en": "Pectineus",
+    "ar": "العضلة العانية"
+   },
+   "group": "adductors",
+   "groupLabel": {
+    "en": "Adductors",
+    "ar": "العضلات المقربة"
+   },
+   "location": {
+    "en": "Flat quadrangular muscle at the front of the upper inner thigh.",
+    "ar": "عضلة مسطحة رباعية تقع في أعلى الجزء الأمامي الإنسي من الفخذ."
+   },
+   "function": {
+    "en": "Flexes and adducts the hip and rotates it externally.",
+    "ar": "تثني الورك وتقرّبه وتدوّره خارجياً."
+   },
+   "origin": {
+    "en": "Pectineal line of the pubic bone.",
+    "ar": "الخط العاني لعظم العانة."
+   },
+   "insertion": {
+    "en": "Pectineal line of the femur, between the lesser trochanter and the linea aspera.",
+    "ar": "الخط العاني لعظم الفخذ بين المدور الصغير والخط الخشن."
+   },
+   "movements": [
+    "hip_flexion",
+    "hip_adduction",
+    "hip_external_rotation"
+   ],
+   "movementLabels": {
+    "hip_flexion": {
+     "en": "Hip flexion",
+     "ar": "ثني الورك"
+    },
+    "hip_adduction": {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    "hip_external_rotation": {
+     "en": "Hip external rotation",
+     "ar": "تدوير الورك خارجياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    {
+     "en": "Cable hip flexion",
+     "ar": "ثني الورك بالكابل"
+    }
+   ],
+   "nodes": [
+    "pectineus.left",
+    "pectineus.right"
+   ],
+   "fma": [
+    "FMA22451"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pectineus_muscle"
+  },
+  {
+   "id": "gracilis",
+   "name": {
+    "en": "Gracilis",
+    "ar": "العضلة الرقيقة"
+   },
+   "group": "adductors",
+   "groupLabel": {
+    "en": "Adductors",
+    "ar": "العضلات المقربة"
+   },
+   "location": {
+    "en": "Most superficial muscle on the inner thigh, long and thin.",
+    "ar": "أكثر عضلات الجانب الإنسي للفخذ سطحية، وهي طويلة ورقيقة."
+   },
+   "function": {
+    "en": "Adducts the hip, flexes the knee and rotates the leg medially.",
+    "ar": "تقرّب الورك وتثني الركبة وتدوّر الساق إنسياً."
+   },
+   "origin": {
+    "en": "Body of the pubis and the inferior pubic ramus.",
+    "ar": "جسم العانة والفرع العاني السفلي."
+   },
+   "insertion": {
+    "en": "Upper medial surface of the tibia at the pes anserinus.",
+    "ar": "السطح الإنسي العلوي للظنبوب عند القدم الإوزية."
+   },
+   "movements": [
+    "hip_adduction",
+    "knee_flexion",
+    "hip_internal_rotation"
+   ],
+   "movementLabels": {
+    "hip_adduction": {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    "knee_flexion": {
+     "en": "Knee flexion",
+     "ar": "ثني الركبة"
+    },
+    "hip_internal_rotation": {
+     "en": "Hip internal rotation",
+     "ar": "تدوير الورك داخلياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Hip adduction",
+     "ar": "تقريب الورك"
+    },
+    {
+     "en": "Leg curl",
+     "ar": "ثني الركبة"
+    },
+    {
+     "en": "Copenhagen plank",
+     "ar": "لوح كوبنهاجن"
+    }
+   ],
+   "nodes": [
+    "gracilis.left",
+    "gracilis.right"
+   ],
+   "fma": [
+    "FMA43884"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gracilis_muscle"
+  },
+  {
+   "id": "biceps_femoris",
+   "name": {
+    "en": "Biceps femoris",
+    "ar": "العضلة ذات الرأسين الفخذية"
+   },
+   "group": "hamstrings",
+   "groupLabel": {
+    "en": "Hamstrings",
+    "ar": "العضلات المأبضية"
+   },
+   "location": {
+    "en": "Back of the thigh, on the outer side, with a long and a short head.",
+    "ar": "خلف الفخذ من الجهة الوحشية، برأس طويلة وأخرى قصيرة."
+   },
+   "function": {
+    "en": "Flexes the knee and rotates it laterally; the long head also extends the hip.",
+    "ar": "تثني الركبة وتدوّرها وحشياً، والرأس الطويلة تبسط الورك أيضاً."
+   },
+   "origin": {
+    "en": "Long head: ischial tuberosity. Short head: linea aspera and lateral supracondylar line of the femur.",
+    "ar": "الرأس الطويلة: حديبة الإسك. الرأس القصيرة: الخط الخشن والخط فوق اللقمة الوحشي لعظم الفخذ."
+   },
+   "insertion": {
+    "en": "Head of the fibula.",
+    "ar": "رأس عظم الشظية."
+   },
+   "movements": [
+    "knee_flexion",
+    "hip_extension",
+    "knee_external_rotation"
+   ],
+   "movementLabels": {
+    "knee_flexion": {
+     "en": "Knee flexion",
+     "ar": "ثني الركبة"
+    },
+    "hip_extension": {
+     "en": "Hip extension",
+     "ar": "بسط الورك"
+    },
+    "knee_external_rotation": {
+     "en": "Knee external rotation",
+     "ar": "تدوير الركبة خارجياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Romanian deadlift",
+     "ar": "الرفعة الرومانية"
+    },
+    {
+     "en": "Leg curl",
+     "ar": "ثني الركبة"
+    },
+    {
+     "en": "Nordic curl",
+     "ar": "المرجحة الشمالية"
+    },
+    {
+     "en": "Hip thrust",
+     "ar": "دفع الورك"
+    }
+   ],
+   "nodes": [
+    "biceps_femoris.left",
+    "biceps_femoris.right"
+   ],
+   "fma": [
+    "FMA45889",
+    "FMA45892"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Biceps_femoris_muscle"
+  },
+  {
+   "id": "semitendinosus",
+   "name": {
+    "en": "Semitendinosus",
+    "ar": "العضلة نصف الوترية"
+   },
+   "group": "hamstrings",
+   "groupLabel": {
+    "en": "Hamstrings",
+    "ar": "العضلات المأبضية"
+   },
+   "location": {
+    "en": "Superficial muscle on the inner back of the thigh, with a long tendon.",
+    "ar": "عضلة سطحية في الجزء الإنسي الخلفي من الفخذ، بوتر طويل."
+   },
+   "function": {
+    "en": "Flexes the knee, extends the hip and rotates the leg medially.",
+    "ar": "تثني الركبة وتبسط الورك وتدوّر الساق إنسياً."
+   },
+   "origin": {
+    "en": "Lower part of the ischial tuberosity.",
+    "ar": "الجزء السفلي من حديبة الإسك."
+   },
+   "insertion": {
+    "en": "Upper medial surface of the tibia at the pes anserinus.",
+    "ar": "السطح الإنسي العلوي للظنبوب عند القدم الإوزية."
+   },
+   "movements": [
+    "knee_flexion",
+    "hip_extension",
+    "knee_internal_rotation"
+   ],
+   "movementLabels": {
+    "knee_flexion": {
+     "en": "Knee flexion",
+     "ar": "ثني الركبة"
+    },
+    "hip_extension": {
+     "en": "Hip extension",
+     "ar": "بسط الورك"
+    },
+    "knee_internal_rotation": {
+     "en": "Knee internal rotation",
+     "ar": "تدوير الركبة داخلياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Romanian deadlift",
+     "ar": "الرفعة الرومانية"
+    },
+    {
+     "en": "Leg curl",
+     "ar": "ثني الركبة"
+    },
+    {
+     "en": "Good morning",
+     "ar": "صباح الخير"
+    }
+   ],
+   "nodes": [
+    "semitendinosus.left",
+    "semitendinosus.right"
+   ],
+   "fma": [
+    "FMA22359"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Semitendinosus_muscle"
+  },
+  {
+   "id": "semimembranosus",
+   "name": {
+    "en": "Semimembranosus",
+    "ar": "العضلة نصف الغشائية"
+   },
+   "group": "hamstrings",
+   "groupLabel": {
+    "en": "Hamstrings",
+    "ar": "العضلات المأبضية"
+   },
+   "location": {
+    "en": "Most medial of the hamstrings, deep to the semitendinosus.",
+    "ar": "أكثر عضلات المأبض إنسيةً، تقع تحت العضلة نصف الوترية."
+   },
+   "function": {
+    "en": "Extends the hip and flexes the knee.",
+    "ar": "تبسط الورك وتثني الركبة."
+   },
+   "origin": {
+    "en": "Upper lateral part of the ischial tuberosity.",
+    "ar": "الجزء الوحشي العلوي من حديبة الإسك."
+   },
+   "insertion": {
+    "en": "Posterior part of the medial tibial condyle.",
+    "ar": "الجزء الخلفي من اللقمة الظنبوبية الإنسية."
+   },
+   "movements": [
+    "hip_extension",
+    "knee_flexion"
+   ],
+   "movementLabels": {
+    "hip_extension": {
+     "en": "Hip extension",
+     "ar": "بسط الورك"
+    },
+    "knee_flexion": {
+     "en": "Knee flexion",
+     "ar": "ثني الركبة"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Romanian deadlift",
+     "ar": "الرفعة الرومانية"
+    },
+    {
+     "en": "Leg curl",
+     "ar": "ثني الركبة"
+    },
+    {
+     "en": "Hip thrust",
+     "ar": "دفع الورك"
+    }
+   ],
+   "nodes": [
+    "semimembranosus.left",
+    "semimembranosus.right"
+   ],
+   "fma": [
+    "FMA22449"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Semimembranosus_muscle"
+  },
+  {
+   "id": "gastrocnemius",
+   "name": {
+    "en": "Gastrocnemius",
+    "ar": "العضلة التوأمية"
+   },
+   "group": "calves",
+   "groupLabel": {
+    "en": "Calves",
+    "ar": "السمانة"
+   },
+   "location": {
+    "en": "Superficial two-headed calf muscle forming the bulge of the back of the lower leg.",
+    "ar": "عضلة سطحية ذات رأسين تشكّل انتفاخ الجزء الخلفي من الساق."
+   },
+   "function": {
+    "en": "Plantar flexes the foot and flexes the knee.",
+    "ar": "تثني القدم أخمصياً وتثني الركبة."
+   },
+   "origin": {
+    "en": "Posterior surfaces of the lateral and medial condyles of the femur.",
+    "ar": "الأسطح الخلفية للقمتين الوحشية والإنسية لعظم الفخذ."
+   },
+   "insertion": {
+    "en": "Calcaneus through the Achilles tendon.",
+    "ar": "العقب عبر وتر أخيل."
+   },
+   "movements": [
+    "ankle_plantarflexion",
+    "knee_flexion"
+   ],
+   "movementLabels": {
+    "ankle_plantarflexion": {
+     "en": "Ankle plantar flexion",
+     "ar": "ثني الكاحل أخمصياً"
+    },
+    "knee_flexion": {
+     "en": "Knee flexion",
+     "ar": "ثني الركبة"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Standing calf raise",
+     "ar": "رفع السمانة واقفاً"
+    },
+    {
+     "en": "Jump rope",
+     "ar": "نط الحبل"
+    },
+    {
+     "en": "Squat jump",
+     "ar": "القفز من القرفصاء"
+    }
+   ],
+   "nodes": [
+    "gastrocnemius.left",
+    "gastrocnemius.right"
+   ],
+   "fma": [
+    "FMA45958",
+    "FMA45961"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gastrocnemius_muscle"
+  },
+  {
+   "id": "soleus",
+   "name": {
+    "en": "Soleus",
+    "ar": "العضلة النعلية"
+   },
+   "group": "calves",
+   "groupLabel": {
+    "en": "Calves",
+    "ar": "السمانة"
+   },
+   "location": {
+    "en": "Broad flat muscle deep to the gastrocnemius, from just below the knee to the heel.",
+    "ar": "عضلة عريضة مسطحة تحت العضلة التوأمية، من أسفل الركبة إلى العقب."
+   },
+   "function": {
+    "en": "Powerful plantar flexor of the ankle, key for standing and walking endurance.",
+    "ar": "مثنية أخمصية قوية للكاحل، وأساسية لتحمل الوقوف والمشي."
+   },
+   "origin": {
+    "en": "Posterior surface of the fibula and the soleal line of the tibia.",
+    "ar": "السطح الخلفي للشظية والخط النعلي للظنبوب."
+   },
+   "insertion": {
+    "en": "Calcaneus through the Achilles tendon.",
+    "ar": "العقب عبر وتر أخيل."
+   },
+   "movements": [
+    "ankle_plantarflexion"
+   ],
+   "movementLabels": {
+    "ankle_plantarflexion": {
+     "en": "Ankle plantar flexion",
+     "ar": "ثني الكاحل أخمصياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Seated calf raise",
+     "ar": "رفع السمانة جالساً"
+    },
+    {
+     "en": "Standing calf raise",
+     "ar": "رفع السمانة واقفاً"
+    },
+    {
+     "en": "Farmer carry",
+     "ar": "حمل الأثقال باليدين"
+    }
+   ],
+   "nodes": [
+    "soleus.left",
+    "soleus.right"
+   ],
+   "fma": [
+    "FMA22559"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Soleus_muscle"
+  },
+  {
+   "id": "tibialis_anterior",
+   "name": {
+    "en": "Tibialis anterior",
+    "ar": "العضلة الظنبوبية الأمامية"
+   },
+   "group": "shins",
+   "groupLabel": {
+    "en": "Shin and ankle",
+    "ar": "الساق الأمامية والكاحل"
+   },
+   "location": {
+    "en": "Front of the shin, just lateral to the tibial bone.",
+    "ar": "مقدمة الساق بجانب عظم الظنبوب من الجهة الوحشية."
+   },
+   "function": {
+    "en": "Dorsiflexes and inverts the foot.",
+    "ar": "تثني القدم ظهرياً وتقلبها للداخل."
+   },
+   "origin": {
+    "en": "Upper half to two thirds of the lateral surface of the tibia and the adjacent interosseous membrane.",
+    "ar": "النصف إلى الثلثين العلويين من السطح الوحشي للظنبوب والغشاء بين العظمين المجاور."
+   },
+   "insertion": {
+    "en": "Medial cuneiform and the base of the first metatarsal.",
+    "ar": "العظم الإسفيني الإنسي وقاعدة مشط القدم الأول."
+   },
+   "movements": [
+    "ankle_dorsiflexion",
+    "ankle_inversion"
+   ],
+   "movementLabels": {
+    "ankle_dorsiflexion": {
+     "en": "Ankle dorsiflexion",
+     "ar": "ثني الكاحل ظهرياً"
+    },
+    "ankle_inversion": {
+     "en": "Ankle inversion",
+     "ar": "قلب الكاحل للداخل"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Tibialis raise",
+     "ar": "رفع مقدمة القدم"
+    },
+    {
+     "en": "Toe walk",
+     "ar": "المشي على أطراف الأصابع"
+    }
+   ],
+   "nodes": [
+    "tibialis_anterior.left",
+    "tibialis_anterior.right"
+   ],
+   "fma": [
+    "FMA22545"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tibialis_anterior_muscle"
+  },
+  {
+   "id": "tibialis_posterior",
+   "name": {
+    "en": "Tibialis posterior",
+    "ar": "العضلة الظنبوبية الخلفية"
+   },
+   "group": "calves",
+   "groupLabel": {
+    "en": "Calves",
+    "ar": "السمانة"
+   },
+   "location": {
+    "en": "Deep in the back of the lower leg, behind the shin bone.",
+    "ar": "في عمق الجزء الخلفي من الساق خلف عظم الظنبوب."
+   },
+   "function": {
+    "en": "Inverts the foot, assists plantar flexion and supports the arch of the foot.",
+    "ar": "تقلب القدم للداخل وتساعد في الثني الأخمصي وتدعم قوس القدم."
+   },
+   "origin": {
+    "en": "Posterior surfaces of the tibia and fibula and the interosseous membrane.",
+    "ar": "الأسطح الخلفية للظنبوب والشظية والغشاء بين العظمين."
+   },
+   "insertion": {
+    "en": "Navicular and medial cuneiform bones, with slips to other midfoot bones.",
+    "ar": "العظم الزورقي والإسفيني الإنسي مع ألياف إلى عظام أخرى في منتصف القدم."
+   },
+   "movements": [
+    "ankle_inversion",
+    "ankle_plantarflexion"
+   ],
+   "movementLabels": {
+    "ankle_inversion": {
+     "en": "Ankle inversion",
+     "ar": "قلب الكاحل للداخل"
+    },
+    "ankle_plantarflexion": {
+     "en": "Ankle plantar flexion",
+     "ar": "ثني الكاحل أخمصياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Tibialis raise",
+     "ar": "رفع مقدمة القدم"
+    },
+    {
+     "en": "Calf raise",
+     "ar": "رفع السمانة"
+    }
+   ],
+   "nodes": [
+    "tibialis_posterior.left",
+    "tibialis_posterior.right"
+   ],
+   "fma": [
+    "FMA65019"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tibialis_posterior_muscle"
+  },
+  {
+   "id": "fibularis_longus",
+   "name": {
+    "en": "Fibularis longus",
+    "ar": "العضلة الشظوية الطويلة"
+   },
+   "group": "shins",
+   "groupLabel": {
+    "en": "Shin and ankle",
+    "ar": "الساق الأمامية والكاحل"
+   },
+   "location": {
+    "en": "Outer side of the lower leg, the most superficial of the fibular muscles.",
+    "ar": "الجانب الوحشي للساق، وهي أكثر العضلات الشظوية سطحية."
+   },
+   "function": {
+    "en": "Everts and plantar flexes the foot and supports the transverse arch.",
+    "ar": "تقلب القدم للخارج وتثنيها أخمصياً وتدعم القوس المستعرض."
+   },
+   "origin": {
+    "en": "Proximal part of the lateral surface of the fibula.",
+    "ar": "الجزء العلوي من السطح الوحشي لعظم الشظية."
+   },
+   "insertion": {
+    "en": "First metatarsal and medial cuneiform, under the sole of the foot.",
+    "ar": "مشط القدم الأول والإسفيني الإنسي عبر أخمص القدم."
+   },
+   "movements": [
+    "ankle_eversion",
+    "ankle_plantarflexion"
+   ],
+   "movementLabels": {
+    "ankle_eversion": {
+     "en": "Ankle eversion",
+     "ar": "قلب الكاحل للخارج"
+    },
+    "ankle_plantarflexion": {
+     "en": "Ankle plantar flexion",
+     "ar": "ثني الكاحل أخمصياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Calf raise",
+     "ar": "رفع السمانة"
+    },
+    {
+     "en": "Lateral band walk",
+     "ar": "المشي الجانبي بالشريط"
+    }
+   ],
+   "nodes": [
+    "fibularis_longus.left",
+    "fibularis_longus.right"
+   ],
+   "fma": [
+    "FMA22553"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fibularis_longus"
+  },
+  {
+   "id": "fibularis_brevis",
+   "name": {
+    "en": "Fibularis brevis",
+    "ar": "العضلة الشظوية القصيرة"
+   },
+   "group": "shins",
+   "groupLabel": {
+    "en": "Shin and ankle",
+    "ar": "الساق الأمامية والكاحل"
+   },
+   "location": {
+    "en": "Outer side of the lower leg, beneath the fibularis longus.",
+    "ar": "الجانب الوحشي للساق تحت العضلة الشظوية الطويلة."
+   },
+   "function": {
+    "en": "Everts and plantar flexes the foot.",
+    "ar": "تقلب القدم للخارج وتثنيها أخمصياً."
+   },
+   "origin": {
+    "en": "Lower two thirds of the lateral surface of the fibula.",
+    "ar": "الثلثان السفليان من السطح الوحشي لعظم الشظية."
+   },
+   "insertion": {
+    "en": "Tuberosity at the base of the fifth metatarsal.",
+    "ar": "الحديبة عند قاعدة مشط القدم الخامس."
+   },
+   "movements": [
+    "ankle_eversion",
+    "ankle_plantarflexion"
+   ],
+   "movementLabels": {
+    "ankle_eversion": {
+     "en": "Ankle eversion",
+     "ar": "قلب الكاحل للخارج"
+    },
+    "ankle_plantarflexion": {
+     "en": "Ankle plantar flexion",
+     "ar": "ثني الكاحل أخمصياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Calf raise",
+     "ar": "رفع السمانة"
+    },
+    {
+     "en": "Band eversion",
+     "ar": "القلب الخارجي بالشريط"
+    }
+   ],
+   "nodes": [
+    "fibularis_brevis.left",
+    "fibularis_brevis.right"
+   ],
+   "fma": [
+    "FMA22555"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fibularis_brevis"
+  },
+  {
+   "id": "extensor_digitorum_longus",
+   "name": {
+    "en": "Extensor digitorum longus",
+    "ar": "العضلة الباسطة الطويلة للأصابع"
+   },
+   "group": "shins",
+   "groupLabel": {
+    "en": "Shin and ankle",
+    "ar": "الساق الأمامية والكاحل"
+   },
+   "location": {
+    "en": "Outer front of the lower leg, running to the toes.",
+    "ar": "الجزء الأمامي الوحشي للساق، تمتد إلى أصابع القدم."
+   },
+   "function": {
+    "en": "Extends the toes and dorsiflexes the ankle.",
+    "ar": "تبسط أصابع القدم وتثني الكاحل ظهرياً."
+   },
+   "origin": {
+    "en": "Lateral condyle of the tibia, anterior shaft of the fibula and the upper part of the interosseous membrane.",
+    "ar": "اللقمة الوحشية للظنبوب والجزء الأمامي من جسم الشظية والجزء العلوي من الغشاء بين العظمين."
+   },
+   "insertion": {
+    "en": "Dorsal surfaces of the middle and distal phalanges of the lateral four toes.",
+    "ar": "الأسطح الظهرية للسلاميات الوسطى والبعيدة للأصابع الأربعة الوحشية."
+   },
+   "movements": [
+    "toe_extension",
+    "ankle_dorsiflexion"
+   ],
+   "movementLabels": {
+    "toe_extension": {
+     "en": "Toe extension",
+     "ar": "بسط أصابع القدم"
+    },
+    "ankle_dorsiflexion": {
+     "en": "Ankle dorsiflexion",
+     "ar": "ثني الكاحل ظهرياً"
+    }
+   },
+   "exercises": [
+    {
+     "en": "Tibialis raise",
+     "ar": "رفع مقدمة القدم"
+    },
+    {
+     "en": "Toe walk",
+     "ar": "المشي على أطراف الأصابع"
+    }
+   ],
+   "nodes": [
+    "extensor_digitorum_longus.left",
+    "extensor_digitorum_longus.right"
+   ],
+   "fma": [
+    "FMA22549"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Extensor_digitorum_longus_muscle"
+  }
+ ]
+}
