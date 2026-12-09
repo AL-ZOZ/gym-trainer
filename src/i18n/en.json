@@ -234,5 +234,15 @@
   "coach.answerBodyHigh": "That is over {{max}} sets a week. Drop a set and recover.",
   "coach.answerBodyLibrary": "Nothing in your plan trains {{part}}. From the library: {{list}}.",
   "coach.answerPain": "Do not train through pain. Best to stay off {{list}} until it settles. If it is sharp or does not settle, get it looked at, and record the injury in your profile so I keep it out of your plan.",
-  "coach.answerPainNoList": "Do not train through pain. If it is sharp or does not settle, get it looked at, and record the injury in your profile so I keep it out of your plan."
+  "coach.answerPainNoList": "Do not train through pain. If it is sharp or does not settle, get it looked at, and record the injury in your profile so I keep it out of your plan.",
+  "nutrition.title": "Nutrition",
+  "nutrition.optional": "optional",
+  "nutrition.calories": "calories a day",
+  "nutrition.protein": "protein",
+  "nutrition.fat": "fat",
+  "nutrition.carbs": "carbs",
+  "nutrition.gram": "g",
+  "nutrition.needProfile": "Fill in {{fields}} in your profile and I can work out your numbers.",
+  "nutrition.why": "Worked out with Mifflin-St Jeor: your resting burn is {{bmr}} calories and your daily spend is about {{maintenance}}.",
+  "nutrition.note": "These are estimates, not a prescription. Watch your weight for two weeks; if it is not moving, shift 200 calories and look again."
 }

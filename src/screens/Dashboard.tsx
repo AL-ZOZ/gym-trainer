@@ -4,6 +4,7 @@ import { ALL_EXERCISES, coveredMuscles } from '../data/exercises'
 import { MUSCLES, MUSCLE_BY_ID } from '../data/muscles'
 import { bmi, type Profile } from '../data/profile'
 import CoachCard from '../components/CoachCard'
+import NutritionCard from '../components/NutritionCard'
 import TodayPlan from './TodayPlan'
 import type { ProgramDay } from '../engine/types'
 
@@ -43,6 +44,8 @@ export default function Dashboard({
       <TodayPlan profile={profile} onStart={onStartDay} onDaysChange={onDaysChange} />
 
       <CoachCard profile={profile} onOpenExercise={onOpenExercise} />
+
+      <NutritionCard profile={profile} />
 
       <Card>
         <div className="row between">
