@@ -312,5 +312,8 @@
   "motion3d.up": "Press up and slightly back",
   "motion3d.top": "Locked out",
   "motion3d.sample": "Bench press",
-  "ex.muscleMapHint": "Lit on the body: the muscles this exercise works first, and the ones that help."
+  "ex.muscleMapHint": "Lit on the body: the muscles this exercise works first, and the ones that help.",
+  "mover.title": "The movement",
+  "mover.hint": "A full rep at a real lifting tempo: a slow lowering, a short pause, then a faster drive. The muscles this works are lit on the body below.",
+  "mover.paused": "Motion is reduced in your phone settings, so this is a still frame."
 }

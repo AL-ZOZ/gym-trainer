@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Body3D from '../components/Body3D'
 import MotionFigure from '../components/MotionFigure'
+import Mover3D from '../components/Mover3D'
+import { moverFor } from '../engine/mover'
 import { Pill, Stat } from '../components/ui'
 import { MUSCLE_BY_ID } from '../data/muscles'
 import type { Exercise } from '../data/types'
@@ -84,7 +86,7 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
 
           <div className="card">
             <h3>{t('motion.title')}</h3>
-            <MotionFigure exerciseId={e.id} />
+            {moverFor(e.id) ? <Mover3D id={moverFor(e.id)!} /> : <MotionFigure exerciseId={e.id} />}
           </div>
 
           <div className="card">

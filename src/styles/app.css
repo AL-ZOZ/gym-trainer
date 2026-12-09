@@ -561,3 +561,12 @@ body.editing .nav { display: none; }
 .lift3d-phase { font-size: 12px; color: var(--text); font-weight: 600; }
 .lift3d-name { font-size: 12px; color: var(--text-dim); }
 .exercise-body3d { position: relative; height: 320px; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 90% at 50% 25%, rgba(255,255,255,0.05), transparent 70%); }
+
+.mover3d {
+  position: relative;
+  height: 340px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 20%, rgba(255,255,255,0.06), transparent 72%);
+}
+.mover3d canvas { display: block; }
