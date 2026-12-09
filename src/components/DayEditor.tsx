@@ -10,6 +10,7 @@ import {
   moveSlot,
   removeSlot,
   setSlotReps,
+  setSlotRest,
   setSlotSets,
   swapSlot,
 } from '../engine/plan'
@@ -52,6 +53,9 @@ export default function DayEditor({
     const ex = EXERCISE_BY_ID[id]
     return ex ? (ar ? ex.nameAr : ex.nameEn) : id
   }
+  // 90 reads as 1:30 on a watch and in the session timer, so the editor uses
+  // the same shape instead of a raw second count.
+  const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
   const candidates = dayCandidates(profile, day)
 
   return (
@@ -116,6 +120,27 @@ export default function DayEditor({
                     aria-label={t('plan.repsMore')}
                     disabled={slot.repsHigh >= 30}
                     onClick={() => apply(setSlotReps(program, day.key, i, 1))}
+                  >
+                    +
+                  </button>
+                </span>
+                <span className="stepper">
+                  <button
+                    type="button"
+                    className="btn tiny"
+                    aria-label={t('plan.restLess')}
+                    disabled={slot.restSec <= 15}
+                    onClick={() => apply(setSlotRest(program, day.key, i, slot.restSec - 15))}
+                  >
+                    −
+                  </button>
+                  <strong>{`${clock(slot.restSec)} ${t('plan.rest')}`}</strong>
+                  <button
+                    type="button"
+                    className="btn tiny"
+                    aria-label={t('plan.restMore')}
+                    disabled={slot.restSec >= 300}
+                    onClick={() => apply(setSlotRest(program, day.key, i, slot.restSec + 15))}
                   >
                     +
                   </button>

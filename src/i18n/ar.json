@@ -298,5 +298,8 @@
   "plan.repsMore": "زوّد التكرار",
   "plan.moveUp": "اطلع بيه",
   "plan.moveDown": "نزّل بيه",
-  "plan.reps": "تكرار"
+  "plan.reps": "تكرار",
+  "plan.rest": "راحة",
+  "plan.restLess": "قلل الراحة",
+  "plan.restMore": "زوّد الراحة"
 }

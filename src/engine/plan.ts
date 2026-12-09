@@ -416,3 +416,21 @@ export function setSlotReps(program: Program, dayKey: string, slotIndex: number,
     ),
   }
 }
+
+// Rest is the number a session actually feels, so it is his to set: quarter
+// minutes, floored at 15 seconds and capped at five minutes, which covers
+// everything from a superset to a heavy single.
+export function setSlotRest(program: Program, dayKey: string, slotIndex: number, sec: number): Program {
+  const restSec = Math.max(15, Math.min(300, Math.round(sec / 15) * 15))
+  return {
+    ...program,
+    days: program.days.map((d) =>
+      d.key !== dayKey
+        ? d
+        : {
+            ...d,
+            slots: d.slots.map((slot, i) => (i === slotIndex ? { ...slot, restSec } : slot)),
+          },
+    ),
+  }
+}

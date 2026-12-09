@@ -11,6 +11,7 @@ import {
   moveSlot,
   removeSlot,
   setSlotReps,
+  setSlotRest,
   setSlotSets,
 } from '../src/engine/plan'
 
@@ -139,5 +140,27 @@ describe('editing a day by hand', () => {
     const ceiling = reps(99)
     expect(ceiling[1]).toBe(30)
     expect(ceiling[0]).toBeLessThanOrEqual(30)
+  })
+
+  it('sets the rest in quarter minutes and keeps it inside a usable range', () => {
+    const rest = (sec: number) =>
+      setSlotRest(program, day.key, 0, sec).days.find((d) => d.key === day.key)!.slots[0].restSec
+    const start = day.slots[0].restSec
+    expect(rest(start + 15)).toBe(Math.min(300, start + 15))
+    expect(rest(start - 15)).toBe(Math.max(15, start - 15))
+    expect(rest(7)).toBe(15)
+    expect(rest(97)).toBe(90)
+    expect(rest(9999)).toBe(300)
+  })
+
+  it('changes the rest on one exercise and nothing else', () => {
+    const after = setSlotRest(program, day.key, 1, 60)
+    const slots = after.days.find((d) => d.key === day.key)!.slots
+    expect(slots[1].restSec).toBe(60)
+    expect(slots[1].exerciseId).toBe(day.slots[1].exerciseId)
+    expect(slots.filter((_, i) => i !== 1)).toEqual(day.slots.filter((_, i) => i !== 1))
+    for (const other of program.days.filter((d) => d.key !== day.key)) {
+      expect(after.days.find((d) => d.key === other.key)).toEqual(other)
+    }
   })
 })

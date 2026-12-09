@@ -286,5 +286,8 @@
   "plan.repsMore": "One rep more",
   "plan.moveUp": "Move up",
   "plan.moveDown": "Move down",
-  "plan.reps": "reps"
+  "plan.reps": "reps",
+  "plan.rest": "rest",
+  "plan.restLess": "15 seconds less rest",
+  "plan.restMore": "15 seconds more rest"
 }
