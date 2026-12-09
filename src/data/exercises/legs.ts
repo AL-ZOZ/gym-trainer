@@ -311,7 +311,7 @@ export const LEGS: Exercise[] = [
     stepsAr: [
       'نزّل الكعب لشد كامل والركبة لسه مثنية.',
       'اطلع على المشط واشدّ.',
-      'انزل ببطء في تانية لثلاث ثواني.',
+      'انزل ببطء على 2-3 ثواني.',
     ],
     breathingEn: 'Exhale as you rise, inhale as you lower.',
     breathingAr: 'زفير مع الطلوع، وشهيق مع النزول.',

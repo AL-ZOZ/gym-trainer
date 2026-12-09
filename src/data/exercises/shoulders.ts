@@ -79,7 +79,7 @@ export const SHOULDERS: Exercise[] = [
     stepsAr: [
       'ارفع الذراعين على الجنب والكوع هو اللي يقود.',
       'وقّف عند مستوى الكتف والرسغ في مستوى الكوع.',
-      'انزل ببطء في تانية لثلاث ثواني.',
+      'انزل ببطء على 2-3 ثواني.',
     ],
     breathingEn: 'Exhale as you raise, inhale as you lower.',
     breathingAr: 'زفير مع الرفع، وشهيق مع النزول.',

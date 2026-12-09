@@ -99,7 +99,7 @@ export const EXTRAS: Exercise[] = [
     primary: ['glute_med'],
     secondary: ['glute_max', 'quads', 'transversus'],
     setupEn: 'Place a loop band just above the knees or around the ankles, feet hip width, knees slightly bent.',
-    setupAr: 'حط حزام دائري فوق الركبتين أو حوالين الكعبين، والقدمين بعرض الحوض والركبة مثنية قليلًا.',
+    setupAr: 'حط أستيك دائري فوق الركبتين أو حوالين الكعبين، والقدمين بعرض الحوض والركبة مثنية قليلًا.',
     stepsEn: [
       'Sit into a quarter squat and keep the chest up.',
       'Step sideways with control, keeping tension on the band.',
@@ -107,14 +107,14 @@ export const EXTRAS: Exercise[] = [
     ],
     stepsAr: [
       'انزل نص سكوات بسيط وخلي الصدر مرفوع.',
-      'خطّي لجنب بتحكم وخلي الشد على الحزام.',
+      'خطّي لجنب بتحكم وخلي الشد على الأستيك.',
       'قرّب الرجل التانية من غير ما الركبة تدخل للداخل.',
     ],
     breathingEn: 'Breathe steadily through the steps.',
     breathingAr: 'تنفّس بانتظام خلال الخطوات.',
     mistakesEn: ['Standing up tall so the band goes slack.', 'Letting the trailing foot drag without control.'],
-    mistakesAr: ['فرد الجسم فالحزام يرتخي.', 'سحب الرجل التانية من غير تحكم.'],
+    mistakesAr: ['فرد الجسم عشان الأستيك يرتخي.', 'سحب الرجل التانية من غير تحكم.'],
     cueEn: 'Stay low and keep the band tight the whole set.',
-    cueAr: 'خليك واطي والحزام مشدود طول المجموعة.',
+    cueAr: 'خليك واطي والأستيك مشدود طول المجموعة.',
   },
 ]
