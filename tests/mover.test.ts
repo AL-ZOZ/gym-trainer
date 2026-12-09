@@ -3,6 +3,9 @@ import {
   benchPose,
   rowPose,
   squatPose,
+  overheadPressPose,
+  deadliftPose,
+  curlPose,
   kneeAngle,
   elbowAngle,
   RIG,
@@ -144,12 +147,12 @@ describe('back squat form', () => {
 })
 
 describe('mover registry', () => {
-  it('knows the three exercises and nothing else', () => {
-    expect(moverFor('barbell-bench-press')).toBe('barbell-bench-press')
-    expect(moverFor('barbell-row')).toBe('barbell-row')
-    expect(moverFor('back-squat')).toBe('back-squat')
+  it('knows the animated exercises and nothing else', () => {
+    for (const id of ['barbell-bench-press', 'barbell-row', 'back-squat', 'overhead-barbell-press', 'conventional-deadlift', 'barbell-curl']) {
+      expect(moverFor(id)).toBe(id)
+    }
     expect(moverFor('lat-pulldown')).toBeNull()
-    expect(Object.keys(MOVERS)).toHaveLength(3)
+    expect(Object.keys(MOVERS)).toHaveLength(6)
   })
 
   it('loops cleanly: the last frame meets the first', () => {
@@ -183,5 +186,113 @@ describe('mover registry', () => {
     expect(MOVER_CYCLE['barbell-bench-press']).toBeGreaterThan(3.5)
     expect(MOVER_CYCLE['back-squat']).toBeGreaterThan(4)
     expect(MOVER_CYCLE['barbell-row']).toBeGreaterThan(3)
+  })
+})
+
+describe('overhead press form', () => {
+  const cycle = MOVER_CYCLE['overhead-barbell-press']
+  const all = samples(overheadPressPose, cycle)
+  const bottom = all.reduce((a, b) => (b.bar!.center.y < a.bar!.center.y ? b : a))
+  const top = all.reduce((a, b) => (b.bar!.center.y > a.bar!.center.y ? b : a))
+
+  it('starts at the collar and locks out overhead', () => {
+    expect(top.bar!.center.y - bottom.bar!.center.y).toBeGreaterThan(0.4)
+    expect(top.bar!.center.y).toBeGreaterThan(top.head.y + 0.2)
+    expect(bottom.bar!.center.y).toBeLessThan(bottom.head.y)
+  })
+
+  it('bends the elbows in the rack and straightens them at lockout', () => {
+    expect(elbowAngle(bottom)).toBeLessThan(95)
+    expect(elbowAngle(top)).toBeGreaterThan(160)
+  })
+
+  it('keeps both palms on the bar, with the fingers a hand past it', () => {
+    for (const j of all) {
+      expect(dist(j.hands.l, j.bar!.center)).toBeLessThan(0.3)
+      expect(dist(j.hands.r, j.bar!.center)).toBeLessThan(0.3)
+      // The hand runs from the palm on the bar out to the fingertips.
+      expect(Math.abs(j.hands.l.y - j.bar!.center.y)).toBeLessThan(0.08)
+      expect(Math.abs(j.hands.l.x)).toBeGreaterThan(0.21)
+      expect(Math.abs(j.hands.l.x)).toBeLessThan(0.26)
+    }
+  })
+
+  it('keeps the feet planted', () => {
+    for (const j of all) {
+      expect(j.ankles.l.y).toBeCloseTo(RIG.ankleY, 3)
+      expect(j.ankles.r.y).toBeCloseTo(RIG.ankleY, 3)
+    }
+  })
+})
+
+describe('deadlift form', () => {
+  const cycle = MOVER_CYCLE['conventional-deadlift']
+  const all = samples(deadliftPose, cycle)
+  const bottom = all.reduce((a, b) => (b.bar!.center.y < a.bar!.center.y ? b : a))
+  const top = all.reduce((a, b) => (b.bar!.center.y > a.bar!.center.y ? b : a))
+
+  it('starts with the bar on the floor', () => {
+    expect(bottom.bar!.center.y).toBeLessThan(0.3)
+    expect(bottom.bar!.center.y).toBeGreaterThan(0.18)
+  })
+
+  it('stands up and finishes with the bar at the thighs', () => {
+    expect(top.bar!.center.y).toBeGreaterThan(0.7)
+    expect(top.pelvis.y).toBeGreaterThan(bottom.pelvis.y + 0.25)
+  })
+
+  it('hinges the knees at the floor and straightens them at lockout', () => {
+    expect(kneeAngle(bottom)).toBeLessThan(150)
+    expect(kneeAngle(top)).toBeGreaterThan(160)
+  })
+
+  it('keeps the arms long through the pull', () => {
+    for (const j of all) expect(elbowAngle(j)).toBeGreaterThan(130)
+  })
+})
+
+describe('barbell curl form', () => {
+  const cycle = MOVER_CYCLE['barbell-curl']
+  const all = samples(curlPose, cycle)
+  const bottom = all.reduce((a, b) => (b.bar!.center.y < a.bar!.center.y ? b : a))
+  const top = all.reduce((a, b) => (b.bar!.center.y > a.bar!.center.y ? b : a))
+
+  it('lifts the bar from the thighs to the chest', () => {
+    expect(top.bar!.center.y - bottom.bar!.center.y).toBeGreaterThan(0.3)
+    expect(top.bar!.center.z).toBeGreaterThan(bottom.bar!.center.z + 0.2)
+  })
+
+  it('pins the elbows at the sides', () => {
+    for (const j of all) {
+      expect(dist(j.elbows.l, bottom.elbows.l)).toBeLessThan(0.02)
+      expect(Math.abs(j.elbows.l.x - RIG.shoulderX)).toBeLessThan(0.05)
+    }
+  })
+
+  it('closes the elbow at the top and opens it at the bottom', () => {
+    expect(elbowAngle(bottom)).toBeGreaterThan(150)
+    expect(elbowAngle(top)).toBeLessThan(80)
+  })
+})
+
+describe('the animated library', () => {
+  it('animates the six main lifts and nothing else', () => {
+    const ids = ['barbell-bench-press', 'barbell-row', 'back-squat', 'overhead-barbell-press', 'conventional-deadlift', 'barbell-curl']
+    for (const id of ids) expect(moverFor(id)).toBe(id)
+    expect(moverFor('leg-press')).toBeNull()
+  })
+
+  it('moves smoothly, with no frame where a joint jumps', () => {
+    for (const id of Object.keys(MOVERS) as (keyof typeof MOVERS)[]) {
+      const fn = MOVERS[id]
+      const cycle = MOVER_CYCLE[id]
+      let worst = 0
+      for (let i = 0; i < 60; i++) {
+        const a = fn((i / 60) * cycle)
+        const b = fn(((i + 1) / 60) * cycle)
+        worst = Math.max(worst, dist(a.bar!.center, b.bar!.center), dist(a.knees.l, b.knees.l), dist(a.elbows.l, b.elbows.l))
+      }
+      expect(worst).toBeLessThan(0.12)
+    }
   })
 })

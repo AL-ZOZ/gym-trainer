@@ -267,24 +267,201 @@ export function squatPose(t: number): Joints {
   return squatPoseAt(p, phase)
 }
 
-export type MoverId = 'barbell-bench-press' | 'barbell-row' | 'back-squat'
+// Standing, bar at the collar, pressed overhead in front of the face.
+const pressTempo: Tempo = {
+  cycle: 3.6,
+  progress: (t) => {
+    const at = cycleAt(t, 3.6)
+    if (at < 1.15) return { p: drive(clamp01(at / 1.15)), phase: 'press' }
+    if (at < 1.45) return { p: 1, phase: 'lockout' }
+    if (at < 3.25) return { p: 1 - ease(clamp01((at - 1.45) / 1.8)), phase: 'lower' }
+    return { p: 0, phase: 'rack' }
+  },
+}
+
+export function overheadPressPoseAt(p: number, phase = 'press'): Joints {
+  const pelvis: Vec3 = { x: 0, y: 0.965, z: 0 }
+  const lean = lerp(5, 1, p) * DEG
+  const dir = { x: 0, y: Math.cos(lean), z: Math.sin(lean) }
+  const chest = add(pelvis, mul(dir, RIG.spine))
+  const neck = add(chest, mul(dir, RIG.neck))
+  const head = add(chest, mul(dir, RIG.neck + RIG.headR + 0.03))
+  const shoulders = {
+    l: { x: RIG.shoulderX, y: chest.y + 0.02, z: chest.z },
+    r: { x: -RIG.shoulderX, y: chest.y + 0.02, z: chest.z },
+  }
+  const hips = { l: add(pelvis, { x: RIG.hipX, y: -0.02, z: 0 }), r: add(pelvis, { x: -RIG.hipX, y: -0.02, z: 0 }) }
+  const ankles = {
+    l: { x: 0.17, y: RIG.ankleY, z: 0 },
+    r: { x: -0.17, y: RIG.ankleY, z: 0 },
+  }
+  const knees = legsFromHips(hips, ankles, 1)
+  const toes = {
+    l: { x: 0.17, y: RIG.ankleY - 0.04, z: RIG.foot },
+    r: { x: -0.17, y: RIG.ankleY - 0.04, z: RIG.foot },
+  }
+  // The bar travels in front of the face: at the collar it sits a hand's width
+  // ahead of the shoulders, and at lockout it is straight over them.
+  const barY = lerp(chest.y + 0.10, head.y + 0.34, p)
+  const barZ = lerp(chest.z + 0.13, chest.z + 0.03, p)
+  // The hand mesh runs from the wrist to the fingertips, so the palm sits on the
+  // bar and the fingers reach a hand's half past it, along the arm.
+  const grip = 0.22
+  const palm = { l: { x: grip, y: barY, z: barZ }, r: { x: -grip, y: barY, z: barZ } }
+  const reach = (from: Vec3, to: Vec3) => add(to, mul(unit(sub(to, from)), RIG.hand * 0.7))
+  const hands = { l: reach(shoulders.l, palm.l), r: reach(shoulders.r, palm.r) }
+  const { elbows, wrists } = armsToBar(shoulders, hands, { x: 1, y: -0.35, z: 0.35 })
+  const bar = { center: { x: 0, y: barY, z: barZ }, tilt: 0 }
+  return { pelvis, chest, neck, head, shoulders, elbows, wrists, hands, hips, knees, ankles, toes, bar, bench: false, phase }
+}
+
+export function overheadPressPose(t: number): Joints {
+  const { p, phase } = pressTempo.progress(t)
+  return overheadPressPoseAt(p, phase)
+}
+
+// Hinge down to the bar on the floor, then stand up with it against the thighs.
+const deadliftTempo: Tempo = {
+  cycle: 4.6,
+  progress: (t) => {
+    const at = cycleAt(t, 4.6)
+    if (at < 1.7) return { p: drive(clamp01(at / 1.7)), phase: 'pull' }
+    if (at < 2.0) return { p: 1, phase: 'lockout' }
+    if (at < 3.9) return { p: 1 - ease(clamp01((at - 2.0) / 1.9)), phase: 'lower' }
+    return { p: 0, phase: 'floor' }
+  },
+}
+
+export function deadliftPoseAt(p: number, phase = 'deadlift'): Joints {
+  const hipY = lerp(0.68, 0.965, p)
+  const hipZ = lerp(-0.10, 0.0, p)
+  const lean = lerp(50, 6, p) * DEG
+  const dir = { x: 0, y: Math.cos(lean), z: Math.sin(lean) }
+  const pelvis: Vec3 = { x: 0, y: hipY, z: hipZ }
+  const chest = add(pelvis, mul(dir, RIG.spine))
+  const neck = add(chest, mul(dir, RIG.neck))
+  const head = add(chest, mul(dir, RIG.neck + RIG.headR + 0.03))
+  const shoulders = {
+    l: { x: RIG.shoulderX, y: chest.y + 0.02, z: chest.z },
+    r: { x: -RIG.shoulderX, y: chest.y + 0.02, z: chest.z },
+  }
+  const hips = { l: add(pelvis, { x: RIG.hipX, y: -0.02, z: 0 }), r: add(pelvis, { x: -RIG.hipX, y: -0.02, z: 0 }) }
+  const ankles = {
+    l: { x: 0.16, y: RIG.ankleY, z: 0 },
+    r: { x: -0.16, y: RIG.ankleY, z: 0 },
+  }
+  const knees = legsFromHips(hips, ankles, 1)
+  const toes = {
+    l: { x: 0.16, y: RIG.ankleY - 0.04, z: RIG.foot },
+    r: { x: -0.16, y: RIG.ankleY - 0.04, z: RIG.foot },
+  }
+  // Bar over the midfoot on the floor, then against the thighs at lockout.
+  const barY = lerp(0.225, 0.79, p)
+  const barZ = lerp(0.17, 0.05, p)
+  const grip = 0.30
+  const palm = { l: { x: grip, y: barY, z: barZ }, r: { x: -grip, y: barY, z: barZ } }
+  const reach = (from: Vec3, to: Vec3) => add(to, mul(unit(sub(to, from)), RIG.hand * 0.7))
+  const hands = { l: reach(shoulders.l, palm.l), r: reach(shoulders.r, palm.r) }
+  const { elbows, wrists } = armsToBar(shoulders, hands, { x: 1, y: 0, z: 0.2 })
+  const bar = { center: { x: 0, y: barY, z: barZ }, tilt: 0 }
+  return { pelvis, chest, neck, head, shoulders, elbows, wrists, hands, hips, knees, ankles, toes, bar, bench: false, phase }
+}
+
+export function deadliftPose(t: number): Joints {
+  const { p, phase } = deadliftTempo.progress(t)
+  return deadliftPoseAt(p, phase)
+}
+
+// Elbows pinned at the sides, forearms swinging up to the chest.
+const curlTempo: Tempo = {
+  cycle: 3.0,
+  progress: (t) => {
+    const at = cycleAt(t, 3.0)
+    if (at < 1.05) return { p: drive(clamp01(at / 1.05)), phase: 'curl' }
+    if (at < 1.25) return { p: 1, phase: 'top' }
+    if (at < 2.8) return { p: 1 - ease(clamp01((at - 1.25) / 1.55)), phase: 'lower' }
+    return { p: 0, phase: 'hang' }
+  },
+}
+
+export function curlPoseAt(p: number, phase = 'curl'): Joints {
+  const pelvis: Vec3 = { x: 0, y: 0.965, z: 0 }
+  const lean = 3 * DEG
+  const dir = { x: 0, y: Math.cos(lean), z: Math.sin(lean) }
+  const chest = add(pelvis, mul(dir, RIG.spine))
+  const neck = add(chest, mul(dir, RIG.neck))
+  const head = add(chest, mul(dir, RIG.neck + RIG.headR + 0.03))
+  const shoulders = {
+    l: { x: RIG.shoulderX, y: chest.y + 0.02, z: chest.z },
+    r: { x: -RIG.shoulderX, y: chest.y + 0.02, z: chest.z },
+  }
+  const hips = { l: add(pelvis, { x: RIG.hipX, y: -0.02, z: 0 }), r: add(pelvis, { x: -RIG.hipX, y: -0.02, z: 0 }) }
+  const ankles = {
+    l: { x: 0.17, y: RIG.ankleY, z: 0 },
+    r: { x: -0.17, y: RIG.ankleY, z: 0 },
+  }
+  const knees = legsFromHips(hips, ankles, 1)
+  const toes = {
+    l: { x: 0.17, y: RIG.ankleY - 0.04, z: RIG.foot },
+    r: { x: -0.17, y: RIG.ankleY - 0.04, z: RIG.foot },
+  }
+  const elbows = {
+    l: { x: RIG.shoulderX + 0.02, y: chest.y - 0.09, z: chest.z + 0.02 },
+    r: { x: -RIG.shoulderX - 0.02, y: chest.y - 0.09, z: chest.z + 0.02 },
+  }
+  const arm = RIG.forearm + RIG.hand * 0.7
+  const th = lerp(4, 125, p) * DEG
+  // Palm on the bar; the fingers reach a hand's half past it along the forearm.
+  const palm = {
+    l: { x: elbows.l.x, y: elbows.l.y - arm * Math.cos(th), z: elbows.l.z + arm * Math.sin(th) },
+    r: { x: elbows.r.x, y: elbows.r.y - arm * Math.cos(th), z: elbows.r.z + arm * Math.sin(th) },
+  }
+  const ahead = { x: 0, y: -Math.cos(th), z: Math.sin(th) }
+  const hands = { l: add(palm.l, mul(ahead, RIG.hand * 0.7)), r: add(palm.r, mul(ahead, RIG.hand * 0.7)) }
+  const wrists = { l: vlerp(elbows.l, hands.l, 0.72), r: vlerp(elbows.r, hands.r, 0.72) }
+  const bar = { center: { x: 0, y: palm.l.y, z: palm.l.z }, tilt: 0 }
+  return { pelvis, chest, neck, head, shoulders, elbows, wrists, hands, hips, knees, ankles, toes, bar, bench: false, phase }
+}
+
+export function curlPose(t: number): Joints {
+  const { p, phase } = curlTempo.progress(t)
+  return curlPoseAt(p, phase)
+}
+
+export type MoverId =
+  | 'barbell-bench-press'
+  | 'barbell-row'
+  | 'back-squat'
+  | 'overhead-barbell-press'
+  | 'conventional-deadlift'
+  | 'barbell-curl'
+
 
 export const MOVERS: Record<MoverId, (t: number) => Joints> = {
   'barbell-bench-press': benchPose,
   'barbell-row': rowPose,
   'back-squat': squatPose,
+  'overhead-barbell-press': overheadPressPose,
+  'conventional-deadlift': deadliftPose,
+  'barbell-curl': curlPose,
 }
 
 export const MOVER_AT: Record<MoverId, (p: number) => Joints> = {
   'barbell-bench-press': benchPoseAt,
   'barbell-row': rowPoseAt,
   'back-squat': squatPoseAt,
+  'overhead-barbell-press': overheadPressPoseAt,
+  'conventional-deadlift': deadliftPoseAt,
+  'barbell-curl': curlPoseAt,
 }
 
 export const MOVER_CYCLE: Record<MoverId, number> = {
   'barbell-bench-press': benchTempo.cycle,
   'barbell-row': rowTempo.cycle,
   'back-squat': squatTempo.cycle,
+  'overhead-barbell-press': pressTempo.cycle,
+  'conventional-deadlift': deadliftTempo.cycle,
+  'barbell-curl': curlTempo.cycle,
 }
 
 export function moverFor(id: string): MoverId | null {

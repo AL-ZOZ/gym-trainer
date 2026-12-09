@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Chip } from '../components/ui'
 import { ALL_EXERCISES } from '../data/exercises'
+import { moverFor } from '../engine/mover'
 import type { Category, Equipment, Exercise } from '../data/types'
 
 const CATEGORIES: Category[] = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs', 'fullbody']
@@ -76,6 +77,7 @@ export default function Library({ onOpen }: { onOpen: (e: Exercise) => void }) {
                 </span>
               </span>
               <span className="pill">{t(`equip.${e.equipment}`)}</span>
+              {moverFor(e.id) ? <span className="pill pill-3d">3D</span> : null}
             </button>
           ))}
         </div>

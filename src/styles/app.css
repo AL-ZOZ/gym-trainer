@@ -137,6 +137,7 @@ h3 { font-size: 13.5px; font-weight: 700; }
   border: 1px solid var(--line);
   white-space: nowrap;
 }
+.pill.pill-3d { background: var(--accent-soft); color: var(--accent); border-color: rgba(198, 242, 78, 0.28); font-weight: 600; }
 .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(198, 242, 78, 0.28); }
 .pill.warn { color: var(--warn); border-color: rgba(242, 165, 78, 0.3); }
 
