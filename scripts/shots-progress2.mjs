@@ -45,14 +45,18 @@ await page.evaluate(async () => {
       id: `log-seed-${i}`,
       date: when.toISOString(),
       programDayKey: i % 2 === 0 ? 'upper-a' : 'lower-a',
-      entries: ids[i].map((exerciseId) => ({
-        exerciseId,
-        sets: Array.from({ length: 4 }, () => ({
-          reps: 8,
-          weightKg: exerciseId === 'barbell-bench-press' ? benchWeights[i] : 60,
-          done: true,
-        })),
-      })),
+      entries: ids[i].map((exerciseId) => {
+        // A plank is held, so it is logged in seconds with no load at all.
+        const hold = exerciseId === 'plank'
+        return {
+          exerciseId,
+          sets: Array.from({ length: 4 }, () => ({
+            reps: hold ? 45 : 8,
+            weightKg: hold ? null : exerciseId === 'barbell-bench-press' ? benchWeights[i] : 60,
+            done: true,
+          })),
+        }
+      }),
       minutes: minutes[i],
       volumeKg: volumes[i],
     }
@@ -86,6 +90,13 @@ await page.waitForTimeout(600)
 const detailTitle = (await page.locator('.brand-name').first().textContent())?.trim()
 const detailHasHistory = await page.locator('.hist-bars').count()
 await page.screenshot({ path: `${out}70-progress-drilldown-ar.png` })
+const histCard = page.locator('.card').filter({ hasText: 'سجلي في التمرين ده' }).first()
+if ((await histCard.count()) > 0) {
+  await histCard.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(200)
+  await histCard.screenshot({ path: `${out}70b-plank-history-ar.png` })
+}
+const histText = (await histCard.textContent())?.replace(/\s+/g, ' ').slice(0, 200)
 
 await page.getByRole('button', { name: 'إغلاق', exact: true }).click()
 await page.waitForTimeout(400)
@@ -99,5 +110,5 @@ await page.waitForTimeout(200)
 await byExEn.screenshot({ path: `${out}71-progress-by-exercise-en.png` })
 const rowsEn = (await byExEn.locator('.plan-row').allTextContents()).map((s) => s.replace(/\s+/g, ' ').trim())
 
-console.log(JSON.stringify({ rows, rowsEn, detailTitle, detailHasHistory, errors }, null, 2))
+console.log(JSON.stringify({ rows, rowsEn, detailTitle, detailHasHistory, histText, errors }, null, 2))
 await browser.close()

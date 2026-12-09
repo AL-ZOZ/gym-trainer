@@ -136,13 +136,23 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
           <Card key={slot.exerciseId}>
             <div className="row between">
               <h2>{ar ? ex.nameAr : ex.nameEn}</h2>
-              <Pill>{t('dash.planSets', { sets: slot.sets, reps: `${slot.repsLow}-${slot.repsHigh}` })}</Pill>
+              <Pill>
+                {ex.timed
+                  ? t('session.holdPill', { sets: slot.sets, range: `${slot.repsLow}-${slot.repsHigh}` })
+                  : t('dash.planSets', { sets: slot.sets, reps: `${slot.repsLow}-${slot.repsHigh}` })}
+              </Pill>
             </div>
             <p className="note">
-              {t(`session.suggest.${suggestion.text}`, {
-                reps: suggestion.reps,
-                weight: suggestion.weightKg ?? '-',
-              })}
+              {t(
+                ex.timed
+                  ? suggestion.text === 'first'
+                    ? 'session.suggest.firstHold'
+                    : suggestion.text === 'addLoad'
+                      ? 'session.suggest.holdTop'
+                      : 'session.suggest.addRepHold'
+                  : `session.suggest.${suggestion.text}`,
+                { reps: suggestion.reps, secs: suggestion.reps, weight: suggestion.weightKg ?? '-' },
+              )}
             </p>
             {previous[slot.exerciseId] && previous[slot.exerciseId]!.length > 0 ? (
               <p className="note dim">
@@ -151,30 +161,32 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
             ) : null}
             <ul className="set-list">
               {entry?.sets.map((set, i) => (
-                <li key={i} className={`set-row${set.done ? ' is-done' : ''}`}>
+                <li key={i} className={`set-row${set.done ? ' is-done' : ''}${ex.timed ? ' is-timed' : ''}`}>
                   <span className="set-index">{i + 1}</span>
                   <input
                     className="input set-input"
                     type="number"
                     inputMode="numeric"
-                    aria-label={t('session.reps')}
-                    placeholder={t('session.reps')}
+                    aria-label={ex.timed ? t('session.secs') : t('session.reps')}
+                    placeholder={ex.timed ? t('session.secs') : t('session.reps')}
                     value={set.reps === 0 ? '' : set.reps}
                     onChange={(e) => patch(slot.exerciseId, i, { reps: Number(e.target.value) || 0 })}
                   />
-                  <input
-                    className="input set-input"
-                    type="number"
-                    inputMode="decimal"
-                    aria-label={t('session.weight')}
-                    placeholder={t('session.weight')}
-                    value={set.weightKg ?? ''}
-                    onChange={(e) =>
-                      patch(slot.exerciseId, i, {
-                        weightKg: e.target.value === '' ? null : Number(e.target.value),
-                      })
-                    }
-                  />
+                  {ex.timed ? null : (
+                    <input
+                      className="input set-input"
+                      type="number"
+                      inputMode="decimal"
+                      aria-label={t('session.weight')}
+                      placeholder={t('session.weight')}
+                      value={set.weightKg ?? ''}
+                      onChange={(e) =>
+                        patch(slot.exerciseId, i, {
+                          weightKg: e.target.value === '' ? null : Number(e.target.value),
+                        })
+                      }
+                    />
+                  )}
                   <button
                     type="button"
                     className={`btn tiny${set.done ? ' is-done' : ''}`}

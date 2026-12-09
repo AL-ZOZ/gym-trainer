@@ -183,6 +183,18 @@ export default function ProgressCard({
                   {byExercise.map((row) => {
                     const ex = EXERCISE_BY_ID[row.exerciseId]
                     const moved = row.delta !== null && Math.abs(row.delta) >= 0.05
+                    const bestText =
+                      row.measure === 'load'
+                        ? `${row.bestWeightKg}×${row.bestReps}`
+                        : row.measure === 'time'
+                          ? `${row.bestReps} ${t('unit.sec')}`
+                          : `${row.bestReps} ${t('plan.reps')}`
+                    const deltaUnit =
+                      row.measure === 'load'
+                        ? t('field.weightUnit')
+                        : row.measure === 'time'
+                          ? t('unit.sec')
+                          : t('plan.reps')
                     return (
                       <li key={row.exerciseId}>
                         <button
@@ -200,14 +212,10 @@ export default function ProgressCard({
                             {countLabel(t, 'count.sessions', row.sessions)}
                           </span>
                           <span className="plan-rest">
-                            <span dir="ltr">
-                              {row.bestWeightKg > 0
-                                ? `${row.bestWeightKg}×${row.bestReps}`
-                                : `×${row.bestReps}`}
-                            </span>
+                            <span dir={row.measure === 'load' ? 'ltr' : undefined}>{bestText}</span>
                             {moved ? (
                               <span className="by-ex-delta">
-                                {` ${row.delta! > 0 ? '▲' : '▼'} ${Math.abs(row.delta!)} ${t('field.weightUnit')}`}
+                                {` ${row.delta! > 0 ? '▲' : '▼'} ${Math.abs(row.delta!)} ${deltaUnit}`}
                               </span>
                             ) : null}
                           </span>

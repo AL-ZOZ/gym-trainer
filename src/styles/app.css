@@ -540,3 +540,7 @@ body.editing .nav { display: none; }
   cursor: pointer;
 }
 .by-ex-delta { color: var(--accent, #b6f24a); font-weight: 600; }
+
+/* A hold has no weight to type, so its row drops that column instead of
+   leaving an empty box he might think he has to fill. */
+.set-row.is-timed { grid-template-columns: 22px 1fr auto; }

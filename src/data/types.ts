@@ -47,6 +47,8 @@ export interface Exercise {
   equipment: Equipment
   level: Level
   mechanics: Mechanics
+  // A hold is counted in seconds, not reps, and has no load to log.
+  timed?: boolean
   primary: MuscleId[]
   secondary: MuscleId[]
   setupEn: string

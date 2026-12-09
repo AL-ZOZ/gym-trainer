@@ -120,12 +120,17 @@ export function recentSessions(logs: SessionLog[], limit = 5): SessionLog[] {
   return [...logs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, limit)
 }
 
+export type Measure = 'load' | 'reps' | 'time'
+
 export interface TrainedExercise {
   exerciseId: string
   sessions: number
   lastDate: string
   bestWeightKg: number
   bestReps: number
+  // A plank is seconds, a push-up is reps, a bench press is kilos on the bar.
+  // Showing "60×8" for a hold is wrong no matter how small the number is.
+  measure: Measure
   delta: number | null
 }
 
@@ -139,12 +144,15 @@ export function trainedExercises(logs: SessionLog[], limit = 6): TrainedExercise
     const points = exerciseHistory(logs, id)
     if (points.length === 0) continue
     const best = points.reduce((a, p) => (p.bestWeightKg > a.bestWeightKg ? p : a), points[0])
+    const exercise = EXERCISE_BY_ID[id]
+    const measure: Measure = exercise?.timed ? 'time' : best.bestWeightKg > 0 ? 'load' : 'reps'
     rows.push({
       exerciseId: id,
       sessions: points.length,
       lastDate: points[points.length - 1].date,
       bestWeightKg: best.bestWeightKg,
       bestReps: best.bestReps,
+      measure,
       delta: trendSinceFirst(points),
     })
   }

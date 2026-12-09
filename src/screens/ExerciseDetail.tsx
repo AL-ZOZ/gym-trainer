@@ -32,6 +32,15 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
     }
   }, [e.id])
 
+  const best = points && points.length > 0 ? personalBest(points)! : null
+  const bestText = !best
+    ? '-'
+    : e.timed
+      ? `${best.bestReps} ${t('unit.sec')}`
+      : best.bestWeightKg > 0
+        ? `${best.bestWeightKg}×${best.bestReps}`
+        : `${best.bestReps} ${t('plan.reps')}`
+
   const primary = e.primary.map((m) => MUSCLE_BY_ID[m])
   const secondary = e.secondary.map((m) => MUSCLE_BY_ID[m])
 
@@ -118,15 +127,13 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
               <>
                 <div className="stats three">
                   <Stat
-                    value={
-                      <span dir="ltr">
-                        {personalBest(points)!.bestWeightKg || '-'}×{personalBest(points)!.bestReps}
-                      </span>
-                    }
-                    label={t('ex.bestSet')}
+                    value={<span dir={best && best.bestWeightKg > 0 ? 'ltr' : undefined}>{bestText}</span>}
+                    label={e.timed ? t('ex.bestHold') : t('ex.bestSet')}
                   />
-                  <Stat value={personalBest(points)!.e1rm || '-'} label={t('ex.e1rm')} />
-                  <Stat value={totalVolume(points)} label={t('ex.totalVolume')} />
+                  {best && best.e1rm > 0 ? <Stat value={best.e1rm} label={t('ex.e1rm')} /> : null}
+                  {totalVolume(points) > 0 ? (
+                    <Stat value={totalVolume(points)} label={t('ex.totalVolume')} />
+                  ) : null}
                 </div>
                 <div className="hist-bars">
                   {(() => {
@@ -152,8 +159,14 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
                       <span className="hist-date">{fmtDate(p.date)}</span>
                       <span className="hist-figures">
                         {countLabel(t, 'count.sets', p.sets)} ·{' '}
-                        <span dir="ltr">{p.bestWeightKg ? `${p.bestWeightKg}×${p.bestReps}` : `${p.bestReps}`}</span> · {p.volumeKg}{' '}
-                        {t('field.weightUnit')}
+                        <span dir={p.bestWeightKg ? 'ltr' : undefined}>
+                          {e.timed
+                            ? `${p.bestReps} ${t('unit.sec')}`
+                            : p.bestWeightKg
+                              ? `${p.bestWeightKg}×${p.bestReps}`
+                              : `${p.bestReps} ${t('plan.reps')}`}
+                        </span>
+                        {p.volumeKg > 0 ? ` · ${p.volumeKg} ${t('field.weightUnit')}` : ''}
                       </span>
                     </div>
                   ))}

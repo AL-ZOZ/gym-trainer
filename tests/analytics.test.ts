@@ -164,4 +164,24 @@ describe('progress analytics', () => {
     )
     expect(trainedExercises(logs, 3).length).toBe(3)
   })
+
+  it('reads a hold in seconds, a bodyweight set in reps, and a lift in kilos', () => {
+    const entry = (exerciseId: string, reps: number, weightKg: number | null): SessionLog => ({
+      id: `log-${exerciseId}-${reps}`,
+      date: '2026-11-02T10:00:00.000Z',
+      programDayKey: 'upper-a',
+      entries: [{ exerciseId, sets: [{ reps, weightKg, done: true }] }],
+      minutes: 40,
+      volumeKg: 0,
+    })
+    const rows = trainedExercises([
+      entry('plank', 45, null),
+      entry('push-up-plus', 12, null),
+      entry('barbell-bench-press', 8, 60),
+    ])
+    const measure = new Map(rows.map((r) => [r.exerciseId, r.measure]))
+    expect(measure.get('plank')).toBe('time')
+    expect(measure.get('push-up-plus')).toBe('reps')
+    expect(measure.get('barbell-bench-press')).toBe('load')
+  })
 })
