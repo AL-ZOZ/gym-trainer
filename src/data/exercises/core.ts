@@ -12,7 +12,7 @@ export const CORE: Exercise[] = [
     primary: ['rectus_abdominis'],
     secondary: ['obliques_ext'],
     setupEn: 'Lie on your back with the knees bent and the feet flat, hands beside the head without pulling.',
-    setupAr: 'استلقِ على ضهرك والركبة مثنية والقدمين على الأرض، والإيدين جنب الراس من غير شد.',
+    setupAr: 'استلقِ على ضهرك والركبة مثنية والقدمين على الأرض، والإيدين جنب الرأس من غير شد.',
     stepsEn: [
       'Exhale and curl the ribs toward the pelvis.',
       'Lift the shoulder blades a few centimetres off the floor.',
@@ -26,7 +26,7 @@ export const CORE: Exercise[] = [
     breathingEn: 'Exhale as you curl up, inhale as you lower.',
     breathingAr: 'زفير مع الرفع، وشهيق مع النزول.',
     mistakesEn: ['Pulling the head with the hands.', 'Using momentum instead of the abs.'],
-    mistakesAr: ['شد الراس بالإيدين.', 'استخدام الزخم بدل عضلات البطن.'],
+    mistakesAr: ['شد الرأس بالإيدين.', 'استخدام الزخم بدل عضلات البطن.'],
     cueEn: 'The lower back stays on the floor; only the ribs move.',
     cueAr: 'أسفل الضهر يفضل على الأرض، والضلوع بس هي اللي بتتحرك.',
   },
@@ -100,7 +100,7 @@ export const CORE: Exercise[] = [
     primary: ['rectus_abdominis'],
     secondary: ['obliques_ext', 'lats'],
     setupEn: 'Kneel below a high pulley holding a rope beside the head, hips slightly forward.',
-    setupAr: 'اركع تحت بكرة عالية وامسك الحبل جنب الراس، والحوض متقدم شوية.',
+    setupAr: 'اركع تحت بكرة عالية وامسك الحبل جنب الرأس، والحوض متقدم شوية.',
     stepsEn: [
       'Keep the hips fixed and curl the ribs toward the pelvis.',
       'Crunch down until the elbows come near the thighs.',

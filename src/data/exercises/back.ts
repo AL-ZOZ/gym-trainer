@@ -48,7 +48,7 @@ export const BACK: Exercise[] = [
       'Let the bar rise slowly until the arms are straight and the lats stretch.',
     ],
     stepsAr: [
-      'ميّل لورا حوالي ١٠ درجات واسحب البار لأعلى الصدر.',
+      'ميّل لورا حوالي 10 درجات واسحب البار لأعلى الصدر.',
       'حرّك الكوع لتحت ناحية الضلوع.',
       'سيب البار يطلع ببطء لحد ما الذراعين يفردوا والعضلة الظهرية تشد.',
     ],
@@ -70,7 +70,7 @@ export const BACK: Exercise[] = [
     primary: ['lats', 'rhomboids'],
     secondary: ['biceps', 'traps', 'erector', 'hamstrings'],
     setupEn: 'Stand with the bar over mid-foot, hinge at the hips until the torso is about 45 degrees, back flat.',
-    setupAr: 'قف والبار فوق منتصف القدم، اثني من الورك لحد ما الجذع يبقى حوالي ٤٥ درجة والظهر مستقيم.',
+    setupAr: 'قف والبار فوق منتصف القدم، اثني من الورك لحد ما الجذع يبقى حوالي 45 درجة والظهر مستقيم.',
     stepsEn: [
       'Brace the core and hold the bar with the arms straight.',
       'Pull the bar toward the lower ribs, elbows close to the body.',
@@ -135,7 +135,7 @@ export const BACK: Exercise[] = [
       'Lower by hinging the hips back first, then bend the knees.',
     ],
     stepsAr: [
-      'شدّ الفراغ من البار، وثبّت ضهرك مستقيم واشدّ وسطك.',
+      'خد الفراغ من البار الأول، وثبّت ضهرك مستقيم واشدّ وسطك.',
       'ادفع الأرض بعيد عنك واقف، وخلي البار قريب من الرجلين.',
       'انزل بأنك تدفع الورك لورا الأول، وبعدين اثني الركبة.',
     ],

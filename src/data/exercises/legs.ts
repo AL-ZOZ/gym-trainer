@@ -48,7 +48,7 @@ export const LEGS: Exercise[] = [
       'Press back up without locking the knees hard.',
     ],
     stepsAr: [
-      'نزّل المنصة لحد ما الركبة توصل ٩٠ درجة تقريبًا.',
+      'نزّل المنصة لحد ما الركبة توصل 90 درجة تقريبًا.',
       'خلي أسفل ضهرك على المسند والركبة على خط الصوابع.',
       'اضغط لفوق من غير ما تقفل الركبة بعنف.',
     ],
@@ -86,7 +86,7 @@ export const LEGS: Exercise[] = [
     mistakesEn: ['Short steps that push the front knee far past the toes.', 'Leaning the chest forward.'],
     mistakesAr: ['خطوات قصيرة تدفع الركبة الأمامية بعيد عن الصوابع.', 'ميل الصدر للأمام.'],
     cueEn: 'Step long enough that both knees can bend to 90 degrees.',
-    cueAr: 'خطوتك تبقى طويلة كفاية إن الركبتين توصلوا ٩٠ درجة.',
+    cueAr: 'خطوتك تبقى طويلة كفاية إن الركبتين توصلوا 90 درجة.',
   },
   {
     id: 'leg-extension',
@@ -106,9 +106,9 @@ export const LEGS: Exercise[] = [
       'Lower slowly until the knees are bent to about 90 degrees.',
     ],
     stepsAr: [
-      'افرد الركبة لحد ما الرجلين يقربوا من الفرد الكامل.',
+      'افرد الركبة لحد ما الرجل تقرب من الفرد الكامل.',
       'ثبّت ثانية فوق.',
-      'انزل ببطء لحد ما الركبة تنثني ٩٠ درجة.',
+      'انزل ببطء لحد ما الركبة تنثني 90 درجة.',
     ],
     breathingEn: 'Exhale as you extend, inhale as you lower.',
     breathingAr: 'زفير مع الفرد، وشهيق مع النزول.',
@@ -136,7 +136,7 @@ export const LEGS: Exercise[] = [
     ],
     stepsAr: [
       'دفّ الحوض لورا وسيب البار ينزل على الفخذ وضهرك مستقيم.',
-      'قف لما عضلات الفخذ الخلفية تشد بالكامل، عادةً عند منتصف السمانة.',
+      'وقّف لما عضلات الفخذ الخلفية تشد بالكامل، عادةً عند منتصف السمانة.',
       'دفّ الحوض للأمام واقف، وخلي البار قريب.',
     ],
     breathingEn: 'Inhale as you hinge down, exhale as you stand.',
@@ -252,7 +252,7 @@ export const LEGS: Exercise[] = [
     ],
     stepsAr: [
       'انزل من الورك وخلي العمود الفقري طويل.',
-      'قف لما الفخذ الخلفي يشد والضهر فاضل محايد.',
+      'وقّف لما الفخذ الخلفي يشد والضهر فاضل محايد.',
       'اطلع لحد خط مستقيم من غير تقويس زيادة.',
     ],
     breathingEn: 'Inhale as you lower, exhale as you lift.',
@@ -302,7 +302,7 @@ export const LEGS: Exercise[] = [
     primary: ['soleus'],
     secondary: ['gastroc'],
     setupEn: 'Sit with the knees bent about 90 degrees and the pads on the lower thighs.',
-    setupAr: 'اقعد والركبة مثنية ٩٠ درجة والوسائد على أسفل الفخذ.',
+    setupAr: 'اقعد والركبة مثنية 90 درجة والوسائد على أسفل الفخذ.',
     stepsEn: [
       'Lower the heels for a full stretch with the knees still bent.',
       'Rise onto the toes and squeeze.',
@@ -311,7 +311,7 @@ export const LEGS: Exercise[] = [
     stepsAr: [
       'نزّل الكعب لشد كامل والركبة لسه مثنية.',
       'اطلع على المشط واشدّ.',
-      'انزل ببطء في تانيين لثلاثة.',
+      'انزل ببطء في تانية لثلاث ثواني.',
     ],
     breathingEn: 'Exhale as you rise, inhale as you lower.',
     breathingAr: 'زفير مع الطلوع، وشهيق مع النزول.',
