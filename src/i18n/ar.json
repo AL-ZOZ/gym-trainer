@@ -128,7 +128,7 @@
   "profile.resetNo": "إلغاء",
   "profile.version": "الإصدار",
   "profile.sources": "المصادر والتراخيص",
-  "profile.sourcesBody": "المصادر: free-exercise-db (Unlicense) لبيانات التمارين، BodyParts3D (CC BY) وZ-Anatomy (CC BY-SA 4.0) للنماذج التشريحية، Noto Sans Arabic (OFL) للخط. المصطلحات التشريحية بالمصطلحات المعتمدة. مفيش أي محتوى من كتاب محفوظ الحقوق متنقل هنا.",
+  "profile.sourcesBody": "المصادر: free-exercise-db (Unlicense) لبيانات التمارين، والمجسم التشريعي BodyParts3D 4.0 من DBCLS عبر open-anatomy-3d برخصة CC BY 4.0، وخط Noto Sans Arabic (OFL). المصطلحات التشريحية بالمصطلحات المعتمدة. مفيش أي محتوى من كتاب محفوظ الحقوق متنقل هنا.",
   "dash.planTitle": "خطة النهارده",
   "dash.planEmpty": "لسه مفيش برنامج. اعمله دلوقتي على مقاس ملفك.",
   "dash.planBuild": "ابنِ برنامجي",
@@ -213,5 +213,10 @@
   "anat.group.upper": "الجزء العلوي",
   "anat.group.core": "الوسط",
   "anat.group.lower": "الجزء السفلي",
-  "ex.muscleMap": "العضلات المستهدفة على الجسم"
+  "ex.muscleMap": "العضلات المستهدفة على الجسم",
+  "anat.mode3d": "مجسم 3D",
+  "anat.modeMap": "خريطة",
+  "anat.loading": "بيتحمل المجسم...",
+  "anat.dragHint": "اسحب للف وقرّب بإصبعين",
+  "anat.groupPick": "العضلات في المجموعة"
 }

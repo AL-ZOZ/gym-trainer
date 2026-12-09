@@ -128,7 +128,7 @@
   "profile.resetNo": "Cancel",
   "profile.version": "Version",
   "profile.sources": "Sources and licenses",
-  "profile.sourcesBody": "Sources: free-exercise-db (Unlicense) for exercise data, BodyParts3D (CC BY) and Z-Anatomy (CC BY-SA 4.0) for anatomical models, Noto Sans Arabic (OFL) for the typeface. Anatomical terms follow standard nomenclature. No content from any copyrighted book is reproduced here.",
+  "profile.sourcesBody": "Sources: free-exercise-db (Unlicense) for exercise data, the anatomy model BodyParts3D 4.0 by DBCLS via open-anatomy-3d (CC BY 4.0), and Noto Sans Arabic (OFL) for the typeface. Anatomical terms follow standard nomenclature. No content from any copyrighted book is reproduced here.",
   "dash.planTitle": "Today's plan",
   "dash.planEmpty": "No program yet. Build one from your profile.",
   "dash.planBuild": "Build my program",
@@ -201,5 +201,10 @@
   "anat.group.upper": "Upper body",
   "anat.group.core": "Core",
   "anat.group.lower": "Lower body",
-  "ex.muscleMap": "Target muscles on the body"
+  "ex.muscleMap": "Target muscles on the body",
+  "anat.mode3d": "3D body",
+  "anat.modeMap": "Map",
+  "anat.loading": "Loading the model...",
+  "anat.dragHint": "Drag to rotate, pinch to zoom",
+  "anat.groupPick": "Muscles in this group"
 }

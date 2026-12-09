@@ -1,8 +1,10 @@
 import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import Body3D from '../components/Body3D'
 import BodyMap from '../components/BodyMap'
 import { Chip } from '../components/ui'
 import { VIEWS, type AnatomyView } from '../data/anatomy'
+import { GROUP_LABEL, MESH_TO_MUSCLES } from '../data/anatomy3d'
 import { ALL_EXERCISES } from '../data/exercises'
 import { MUSCLES, MUSCLE_BY_ID } from '../data/muscles'
 import type { Exercise, MuscleId } from '../data/types'
@@ -10,8 +12,11 @@ import type { Exercise, MuscleId } from '../data/types'
 export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exercise) => void }) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
+  const [mode, setMode] = useState<'3d' | 'map'>('3d')
+  const [ready, setReady] = useState(false)
   const [view, setView] = useState<AnatomyView>('front')
   const [selected, setSelected] = useState<MuscleId | null>(null)
+  const [group, setGroup] = useState<string | null>(null)
   const [zoom, setZoom] = useState(1)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
 
@@ -64,6 +69,8 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
   }
 
   const muscle = selected ? MUSCLE_BY_ID[selected] : null
+  const groupMuscles = group ? (MESH_TO_MUSCLES[group] ?? []) : []
+  const groupLabel = group ? GROUP_LABEL[group] : null
 
   return (
     <main className="screen anatomy-screen">
@@ -71,60 +78,89 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
       <p className="sub">{t('anat.subtitle')}</p>
 
       <div className="chip-row">
-        {VIEWS.map((v) => (
-          <Chip key={v} active={view === v} onClick={() => setView(v)}>
-            {t(`anat.view.${v}`)}
-          </Chip>
-        ))}
+        <Chip active={mode === '3d'} onClick={() => setMode('3d')}>
+          {t('anat.mode3d')}
+        </Chip>
+        <Chip active={mode === 'map'} onClick={() => setMode('map')}>
+          {t('anat.modeMap')}
+        </Chip>
       </div>
 
-      <div
-        className="anatomy-stage"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onWheel={(e) => {
-          setZoom((z) => clampZoom(z + (e.deltaY < 0 ? 0.15 : -0.15)))
-        }}
-      >
-        <div
-          className="anatomy-transform"
-          style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }}
-        >
-          <BodyMap
-            view={view}
-            selected={selected}
-            onSelect={(m) => setSelected((cur) => (cur === m ? null : m))}
-          />
+      {mode === 'map' && (
+        <div className="chip-row">
+          {VIEWS.map((v) => (
+            <Chip key={v} active={view === v} onClick={() => setView(v)}>
+              {t(`anat.view.${v}`)}
+            </Chip>
+          ))}
         </div>
-        <div className="anatomy-zoom">
-          <button type="button" aria-label={t('anat.zoomIn')} onClick={() => setZoom((z) => clampZoom(z + 0.25))}>
-            +
-          </button>
-          <button type="button" aria-label={t('anat.zoomOut')} onClick={() => setZoom((z) => clampZoom(z - 0.25))}>
-            −
-          </button>
-          <button
-            type="button"
-            aria-label={t('anat.reset')}
-            onClick={() => {
-              setZoom(1)
-              setOffset({ x: 0, y: 0 })
+      )}
+
+      {mode === '3d' ? (
+        <div className="anatomy-stage">
+          <Body3D
+            primary={selected ? [selected] : []}
+            onPick={(meshKey) => {
+              setSelected(null)
+              setGroup(meshKey)
             }}
+            onReady={() => setReady(true)}
+          />
+          {!ready && <p className="anatomy-loading">{t('anat.loading')}</p>}
+          <div className="anatomy-legend">
+            <span>
+              <i className="dot primary" /> {t('anat.legendPrimary')}
+            </span>
+            <span>{t('anat.dragHint')}</span>
+          </div>
+        </div>
+      ) : (
+        <div
+          className="anatomy-stage"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onWheel={(e) => setZoom((z) => clampZoom(z + (e.deltaY < 0 ? 0.15 : -0.15)))}
+        >
+          <div
+            className="anatomy-transform"
+            style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }}
           >
-            ⟲
-          </button>
+            <BodyMap
+              view={view}
+              selected={selected}
+              onSelect={(m) => setSelected((cur) => (cur === m ? null : m))}
+            />
+          </div>
+          <div className="anatomy-zoom">
+            <button type="button" aria-label={t('anat.zoomIn')} onClick={() => setZoom((z) => clampZoom(z + 0.25))}>
+              +
+            </button>
+            <button type="button" aria-label={t('anat.zoomOut')} onClick={() => setZoom((z) => clampZoom(z - 0.25))}>
+              −
+            </button>
+            <button
+              type="button"
+              aria-label={t('anat.reset')}
+              onClick={() => {
+                setZoom(1)
+                setOffset({ x: 0, y: 0 })
+              }}
+            >
+              ⟲
+            </button>
+          </div>
+          <div className="anatomy-legend">
+            <span>
+              <i className="dot primary" /> {t('anat.legendPrimary')}
+            </span>
+            <span>
+              <i className="dot secondary" /> {t('anat.legendSecondary')}
+            </span>
+          </div>
         </div>
-        <div className="anatomy-legend">
-          <span>
-            <i className="dot primary" /> {t('anat.legendPrimary')}
-          </span>
-          <span>
-            <i className="dot secondary" /> {t('anat.legendSecondary')}
-          </span>
-        </div>
-      </div>
+      )}
 
       {muscle ? (
         <div className="card">
@@ -164,16 +200,32 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
             </>
           )}
         </div>
+      ) : group ? (
+        <div className="card">
+          <div className="row between">
+            <h3>{groupLabel ? (ar ? groupLabel.ar : groupLabel.en) : t('anat.groupPick')}</h3>
+            <button type="button" className="lang-btn" onClick={() => setGroup(null)}>
+              {t('common.close')}
+            </button>
+          </div>
+          <div className="chip-row">
+            {groupMuscles.map((m) => (
+              <button key={m} type="button" className="chip" onClick={() => setSelected(m)}>
+                {ar ? MUSCLE_BY_ID[m].nameAr : MUSCLE_BY_ID[m].nameEn}
+              </button>
+            ))}
+          </div>
+        </div>
       ) : (
         <div className="card">
           <h3>{t('anat.browse')}</h3>
-          {(['upper', 'core', 'lower'] as const).map((group) => (
-            <div key={group}>
+          {(['upper', 'core', 'lower'] as const).map((g) => (
+            <div key={g}>
               <p className="sub" style={{ marginBottom: 4 }}>
-                {t(`anat.group.${group}`)}
+                {t(`anat.group.${g}`)}
               </p>
               <div className="chip-row">
-                {MUSCLES.filter((m) => m.group === group).map((m) => (
+                {MUSCLES.filter((m) => m.group === g).map((m) => (
                   <button key={m.id} type="button" className="chip" onClick={() => setSelected(m.id)}>
                     {ar ? m.nameAr : m.nameEn}
                   </button>

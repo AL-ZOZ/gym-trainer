@@ -446,3 +446,8 @@ input[type='number'] { appearance: textfield; -moz-appearance: textfield; -webki
 .mini-maps .body-map { height: 190px; }
 
 .anatomy-screen { padding-bottom: 96px; }
+
+.body3d { width: 100%; height: 100%; }
+.anatomy-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; opacity: 0.7; }
+
+.card .chip-row { flex-wrap: wrap; }
