@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import BodyMap from '../components/BodyMap'
+import Body3D from '../components/Body3D'
 import MotionFigure from '../components/MotionFigure'
 import { Pill, Stat } from '../components/ui'
 import { MUSCLE_BY_ID } from '../data/muscles'
@@ -21,6 +21,7 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
   const ar = i18n.language === 'ar'
   const e = exercise
   const [points, setPoints] = useState<HistoryPoint[] | null>(null)
+  const [bodyReady, setBodyReady] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -110,10 +111,11 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
 
           <div className="card">
             <h3>{t('ex.muscleMap')}</h3>
-            <div className="mini-maps">
-              <BodyMap view="front" primary={e.primary} secondary={e.secondary} compact />
-              <BodyMap view="back" primary={e.primary} secondary={e.secondary} compact />
+            <div className="exercise-body3d">
+              <Body3D primary={e.primary} secondary={e.secondary} onReady={() => setBodyReady(true)} />
             </div>
+            {!bodyReady && <p className="note">{t('anat.loading')}</p>}
+            <p className="note">{t('ex.muscleMapHint')}</p>
           </div>
 
           <div className="card">

@@ -1,0 +1,52 @@
+import { chromium } from 'playwright'
+const url = process.env.URL ?? 'http://localhost:4173/'
+const out = `${process.cwd()}/shots/`
+const log = []
+const browser = await chromium.launch()
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'ar-EG', isMobile: true, hasTouch: true })
+const page = await ctx.newPage()
+page.on('pageerror', (e) => log.push(`pageerror: ${e.message}`))
+page.on('console', (m) => { if (m.type() === 'error') log.push(`console: ${m.text()}`) })
+await page.goto(url, { waitUntil: 'networkidle' })
+await page.getByRole('button', { name: 'التالي', exact: true }).click()
+const inputs = page.locator('input.input')
+await inputs.nth(0).fill('24'); await inputs.nth(1).fill('175'); await inputs.nth(2).fill('78')
+await page.getByRole('button', { name: 'التالي', exact: true }).click()
+await page.getByRole('button', { name: 'متوسط', exact: true }).click()
+await page.getByRole('button', { name: 'زيادة عضل', exact: true }).click()
+await page.getByRole('button', { name: 'التالي', exact: true }).click()
+await page.getByRole('button', { name: 'جيم تجاري', exact: true }).click()
+for (const eq of ['بار', 'دمبل', 'كابل', 'أجهزة', 'وزن الجسم']) await page.getByRole('button', { name: eq, exact: true }).click()
+await page.getByRole('button', { name: 'التالي', exact: true }).click()
+await page.getByRole('button', { name: '4', exact: true }).click()
+await page.getByRole('button', { name: '60', exact: true }).click()
+await page.getByRole('button', { name: 'التالي', exact: true }).click()
+await page.getByRole('button', { name: 'احفظ الملف', exact: true }).click()
+await page.waitForTimeout(600)
+await page.getByRole('button', { name: 'الجسم', exact: true }).first().click()
+await page.waitForTimeout(2500)
+
+const stage = page.locator('.anatomy-stage').first()
+const box = await stage.boundingBox()
+const tapAt = async (fx, fy, name) => {
+  await page.touchscreen.tap(box.x + box.width * fx, box.y + box.height * fy)
+  await page.waitForTimeout(500)
+  await page.screenshot({ path: `${out}92-${name}-tapped.png` })
+  const chips = page.locator('.card .chip')
+  const n = await chips.count()
+  log.push({ step: `${name}-tapped`, chips: n })
+  if (n > 0) {
+    await chips.first().click()
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: `${out}93-${name}-selected.png` })
+    const card = await page.locator('.card').first().textContent()
+    log.push({ step: `${name}-selected`, card: card?.replace(/\s+/g, ' ').slice(0, 120) })
+    await page.locator('.card .lang-btn').first().click().catch(() => {})
+    await page.waitForTimeout(400)
+  }
+}
+await tapAt(0.5, 0.34, 'chest')
+await tapAt(0.46, 0.62, 'thigh')
+await tapAt(0.38, 0.30, 'shoulder')
+console.log(JSON.stringify(log, null, 1))
+await browser.close()

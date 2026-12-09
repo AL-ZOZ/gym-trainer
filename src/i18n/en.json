@@ -304,5 +304,13 @@
   "plan.reps": "reps",
   "plan.rest": "rest",
   "plan.restLess": "15 seconds less rest",
-  "plan.restMore": "15 seconds more rest"
+  "plan.restMore": "15 seconds more rest",
+  "motion3d.title": "3D form sample",
+  "motion3d.note": "A first look at one exercise in 3D. Judge the movement and the bar path; the body is a plain figure, not a person.",
+  "motion3d.down": "Lower under control",
+  "motion3d.bottom": "Touch the chest, pause",
+  "motion3d.up": "Press up and slightly back",
+  "motion3d.top": "Locked out",
+  "motion3d.sample": "Bench press",
+  "ex.muscleMapHint": "Lit on the body: the muscles this exercise works first, and the ones that help."
 }

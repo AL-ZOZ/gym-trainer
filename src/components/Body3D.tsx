@@ -10,25 +10,28 @@ const DIM = '#412523'
 const PRIMARY = '#b6f24a'
 const SECONDARY = '#6f8f3a'
 const SELECTED = '#ffffff'
+const GROUP_TINT = '#d7eaae'
 
 export default function Body3D({
   primary = [],
   secondary = [],
   selected = null,
+  group = null,
   onPick,
   onReady,
 }: {
   primary?: MuscleId[]
   secondary?: MuscleId[]
   selected?: MuscleId | null
+  group?: string | null
   onPick?: (meshKey: string) => void
   onReady?: () => void
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const meshes = useRef<Map<string, THREE.Mesh>>(new Map())
   const paintRef = useRef<() => void>(() => {})
-  const state = useRef({ primary, secondary, selected, onPick, onReady })
-  state.current = { primary, secondary, selected, onPick, onReady }
+  const state = useRef({ primary, secondary, selected, group, onPick, onReady })
+  state.current = { primary, secondary, selected, group, onPick, onReady }
 
   useEffect(() => {
     const host = hostRef.current
@@ -67,7 +70,7 @@ export default function Body3D({
     const render = () => renderer.render(scene, camera)
 
     const paint = () => {
-      const { primary: p, secondary: s, selected: sel } = state.current
+      const { primary: p, secondary: s, selected: sel, group: grp } = state.current
       const highlighted = p.length > 0 || s.length > 0
       for (const [name, mesh] of meshes.current) {
         const muscles = MESH_TO_MUSCLES[name] ?? []
@@ -87,6 +90,11 @@ export default function Body3D({
           mat.color.set(SECONDARY)
           mat.emissive.set('#000000')
           mat.emissiveIntensity = 0
+        } else if (grp && mesh.name === grp) {
+          // the group just tapped, before a muscle inside it is chosen
+          mat.color.set(GROUP_TINT)
+          mat.emissive.set(PRIMARY)
+          mat.emissiveIntensity = 0.14
         } else if (highlighted) {
           mat.color.set(DIM)
           mat.emissive.set('#000000')
@@ -206,17 +214,23 @@ export default function Body3D({
       dragging = false
       if (wasDrag || pointers.size > 0) return
       const rect = renderer.domElement.getBoundingClientRect()
-      const ndc = new THREE.Vector2(
-        ((e.clientX - rect.left) / rect.width) * 2 - 1,
-        -((e.clientY - rect.top) / rect.height) * 2 + 1,
-      )
-      const raycaster = new THREE.Raycaster()
-      raycaster.setFromCamera(ndc, camera)
       const visible = [...meshes.current.values()].filter((m) => m.visible)
-      const hit = raycaster.intersectObjects(visible, false)[0]
-      if (hit) {
-        const name = (hit.object as THREE.Mesh).name
-        state.current.onPick?.(name)
+      const raycaster = new THREE.Raycaster()
+      // A finger is not a mouse: if the exact point misses (a gap between the
+      // arm and the torso, say) try a few points a few pixels out before
+      // deciding the tap hit nothing.
+      const probes: Array<[number, number]> = [[0, 0], [10, 0], [-10, 0], [0, 10], [0, -10]]
+      for (const [dx, dy] of probes) {
+        const ndc = new THREE.Vector2(
+          ((e.clientX + dx - rect.left) / rect.width) * 2 - 1,
+          -((e.clientY + dy - rect.top) / rect.height) * 2 + 1,
+        )
+        raycaster.setFromCamera(ndc, camera)
+        const hit = raycaster.intersectObjects(visible, false)[0]
+        if (hit) {
+          state.current.onPick?.((hit.object as THREE.Mesh).name)
+          return
+        }
       }
     }
 
@@ -263,7 +277,7 @@ export default function Body3D({
 
   useEffect(() => {
     paintRef.current()
-  }, [primary, secondary, selected])
+  }, [primary, secondary, selected, group])
 
   return <div ref={hostRef} className="body3d" />
 }

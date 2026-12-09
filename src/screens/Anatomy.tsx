@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Body3D from '../components/Body3D'
 import BodyMap from '../components/BodyMap'
@@ -6,6 +6,7 @@ import { Chip } from '../components/ui'
 import { VIEWS, type AnatomyView } from '../data/anatomy'
 import { GROUP_LABEL, MESH_TO_MUSCLES } from '../data/anatomy3d'
 import { ALL_EXERCISES } from '../data/exercises'
+import { meshPick } from '../engine/pick'
 import { MUSCLES, MUSCLE_BY_ID } from '../data/muscles'
 import type { Exercise, MuscleId } from '../data/types'
 
@@ -20,6 +21,8 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
   const [zoom, setZoom] = useState(1)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
 
+  const cardRef = useRef<HTMLDivElement>(null)
+  const scrollNext = useRef(false)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
   const pinch = useRef<{ dist: number; zoom: number } | null>(null)
@@ -68,6 +71,14 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
     if (pointers.current.size === 0) drag.current = null
   }
 
+  // A tap on the model should visibly do something: the mesh lights up and the
+  // card that answers it comes into view instead of sitting under the tab bar.
+  useEffect(() => {
+    if (!scrollNext.current) return
+    scrollNext.current = false
+    cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [group, selected])
+
   const muscle = selected ? MUSCLE_BY_ID[selected] : null
   const groupMuscles = group ? (MESH_TO_MUSCLES[group] ?? []) : []
   const groupLabel = group ? GROUP_LABEL[group] : null
@@ -100,9 +111,13 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
         <div className="anatomy-stage">
           <Body3D
             primary={selected ? [selected] : []}
+            group={group}
             onPick={(meshKey) => {
-              setSelected(null)
-              setGroup(meshKey)
+              const pick = meshPick(meshKey)
+              if (!pick) return
+              setSelected(pick.muscle)
+              setGroup(pick.group)
+              scrollNext.current = true
             }}
             onReady={() => setReady(true)}
           />
@@ -163,7 +178,7 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
       )}
 
       {muscle ? (
-        <div className="card">
+        <div className="card" ref={cardRef}>
           <div className="row between">
             <h3>{ar ? muscle.nameAr : muscle.nameEn}</h3>
             <button type="button" className="lang-btn" onClick={() => setSelected(null)}>
@@ -201,7 +216,7 @@ export default function Anatomy({ onOpenExercise }: { onOpenExercise: (e: Exerci
           )}
         </div>
       ) : group ? (
-        <div className="card">
+        <div className="card" ref={cardRef}>
           <div className="row between">
             <h3>{groupLabel ? (ar ? groupLabel.ar : groupLabel.en) : t('anat.groupPick')}</h3>
             <button type="button" className="lang-btn" onClick={() => setGroup(null)}>
