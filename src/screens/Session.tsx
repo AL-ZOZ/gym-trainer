@@ -5,6 +5,7 @@ import { EXERCISE_BY_ID } from '../data/exercises'
 import type { ProgramDay } from '../engine/types'
 import {
   doneSets,
+  draftApplies,
   finishSession,
   formatClock,
   historyLine,
@@ -14,7 +15,7 @@ import {
   type EntryLog,
   type SessionLog,
 } from '../engine/session'
-import { loadLogs, saveLog } from '../db/repo'
+import { clearSessionDraft, loadLogs, loadSessionDraft, saveLog, saveSessionDraft } from '../db/repo'
 import { countLabel } from '../i18n/count'
 
 export default function Session({ day, onClose }: { day: ProgramDay; onClose: () => void }) {
@@ -23,7 +24,7 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
   const [entries, setEntries] = useState<EntryLog[]>(() => startSession(day))
   const [previous, setPrevious] = useState<Record<string, ReturnType<typeof previousFor>>>({})
   const [saved, setSaved] = useState<SessionLog | null>(null)
-  const [startedAt] = useState(() => Date.now())
+  const [startedAt, setStartedAt] = useState(() => Date.now())
   const [restUntil, setRestUntil] = useState<number | null>(null)
   const [now, setNow] = useState(() => Date.now())
 
@@ -37,6 +38,28 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
   useEffect(() => {
     if (restUntil !== null && restLeft === 0 && now > restUntil) setRestUntil(null)
   }, [restLeft, restUntil, now])
+
+  // Coming back to the same day picks the unfinished session back up instead
+  // of starting from zero.
+  useEffect(() => {
+    void loadSessionDraft().then((draft) => {
+      if (!draftApplies(draft, day.key, Date.now())) return
+      if (!draft) return
+      setEntries(draft.entries)
+      setStartedAt(draft.startedAt)
+    })
+  }, [day.key])
+
+  // Every change is written down, so a closed app costs at most the last set.
+  useEffect(() => {
+    if (saved) return
+    const done = entries.reduce((n, e) => n + doneSets(e), 0)
+    if (done === 0) return
+    const id = window.setTimeout(() => {
+      void saveSessionDraft({ dayKey: day.key, startedAt, updatedAt: Date.now(), entries })
+    }, 300)
+    return () => window.clearTimeout(id)
+  }, [entries, startedAt, day.key, saved])
 
   useEffect(() => {
     void loadLogs().then((logs) => {
@@ -66,6 +89,7 @@ export default function Session({ day, onClose }: { day: ProgramDay; onClose: ()
     const minutes = (Date.now() - startedAt) / 60000
     const log = finishSession(day.key, entries, minutes)
     await saveLog(log)
+    await clearSessionDraft()
     setSaved(log)
   }
 

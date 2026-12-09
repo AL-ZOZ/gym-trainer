@@ -245,5 +245,8 @@
   "nutrition.needProfile": "Fill in {{fields}} in your profile and I can work out your numbers.",
   "nutrition.why": "Worked out with Mifflin-St Jeor: your resting burn is {{bmr}} calories and your daily spend is about {{maintenance}}.",
   "nutrition.note": "These are estimates, not a prescription. Watch your weight for two weeks; if it is not moving, shift 200 calories and look again.",
-  "back.sessionConfirm": "A session is running. Close the app and leave it?"
+  "back.sessionConfirm": "A session is running. Close the app and leave it?",
+  "dash.resumeTitle": "Unfinished session",
+  "dash.resumeBody": "You have a session on {{day}} with {{sets}} logged. Finish it before starting another.",
+  "dash.resumeButton": "Resume session"
 }

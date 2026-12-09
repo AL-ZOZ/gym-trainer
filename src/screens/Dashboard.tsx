@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Card, KV, Pill, Stat } from '../components/ui'
 import { ALL_EXERCISES, coveredMuscles } from '../data/exercises'
@@ -7,6 +8,9 @@ import CoachCard from '../components/CoachCard'
 import NutritionCard from '../components/NutritionCard'
 import TodayPlan from './TodayPlan'
 import type { ProgramDay } from '../engine/types'
+import { draftApplies, draftSets, type SessionDraft } from '../engine/session'
+import { loadProgram, loadSessionDraft } from '../db/repo'
+import { countLabel } from '../i18n/count'
 
 export default function Dashboard({
   profile,
@@ -27,6 +31,18 @@ export default function Dashboard({
   const covered = coveredMuscles()
   const missing = MUSCLES.filter((m) => !covered.has(m.id))
   const index = bmi(profile)
+  const [draft, setDraft] = useState<SessionDraft | null>(null)
+  const [programDays, setProgramDays] = useState<ProgramDay[]>([])
+
+  useEffect(() => {
+    void (async () => {
+      const [savedDraft, program] = await Promise.all([loadSessionDraft(), loadProgram()])
+      if (savedDraft && draftApplies(savedDraft, savedDraft.dayKey, Date.now())) setDraft(savedDraft)
+      setProgramDays(program?.days ?? [])
+    })()
+  }, [])
+
+  const draftDay = draft ? (programDays.find((d) => d.key === draft.dayKey) ?? null) : null
 
   return (
     <main className="screen">
@@ -40,6 +56,24 @@ export default function Dashboard({
         <Stat value={profile.daysPerWeek ?? '-'} label={t('dash.stats.days')} />
         <Stat value={profile.sessionMinutes ?? '-'} label={t('dash.stats.session')} />
       </div>
+
+      {draftDay && draft ? (
+        <Card>
+          <div className="row between">
+            <h2>{t('dash.resumeTitle')}</h2>
+            <Pill tone="accent">{countLabel(t, 'count.sets', draftSets(draft))}</Pill>
+          </div>
+          <p className="sub">
+            {t('dash.resumeBody', {
+              day: ar ? draftDay.nameAr : draftDay.nameEn,
+              sets: countLabel(t, 'count.sets', draftSets(draft)),
+            })}
+          </p>
+          <button type="button" className="btn" onClick={() => onStartDay(draftDay)}>
+            {t('dash.resumeButton')}
+          </button>
+        </Card>
+      ) : null}
 
       <TodayPlan profile={profile} onStart={onStartDay} onDaysChange={onDaysChange} />
 

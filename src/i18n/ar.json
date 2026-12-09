@@ -257,5 +257,8 @@
   "nutrition.needProfile": "كمّل {{fields}} في ملفك وأنا أحسب أرقامك.",
   "nutrition.why": "الحساب على معادلة Mifflin-St Jeor: حرقك في الراحة {{bmr}} كالوري، ومصروفك اليومي حوالي {{maintenance}}.",
   "nutrition.note": "أرقام تقديرية مش وصفة. راقب الوزن أسبوعين، ولو مش بيتحرك عدّل 200 كالوري وابص تاني.",
-  "back.sessionConfirm": "الجلسة شغالة. تقفل التطبيق وتسيب الجلسة؟"
+  "back.sessionConfirm": "الجلسة شغالة. تقفل التطبيق وتسيب الجلسة؟",
+  "dash.resumeTitle": "جلسة مفتوحة",
+  "dash.resumeBody": "عندك جلسة على {{day}} مسجل فيها {{sets}}. كمّلها قبل ما تبدأ غيرها.",
+  "dash.resumeButton": "كمّل الجلسة"
 }

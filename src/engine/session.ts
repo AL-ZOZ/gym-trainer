@@ -20,6 +20,27 @@ export interface SessionLog {
   volumeKg: number
 }
 
+export interface SessionDraft {
+  dayKey: string
+  startedAt: number
+  updatedAt: number
+  entries: EntryLog[]
+}
+
+// A draft is only worth offering back while it is recent and actually has
+// something logged in it; an empty or stale one is noise.
+const DRAFT_TTL_MS = 12 * 60 * 60 * 1000
+
+export function draftSets(draft: SessionDraft): number {
+  return draft.entries.reduce((n, entry) => n + doneSets(entry), 0)
+}
+
+export function draftApplies(draft: SessionDraft | null, dayKey: string, now: number): boolean {
+  if (!draft || draft.dayKey !== dayKey) return false
+  if (now - draft.updatedAt > DRAFT_TTL_MS) return false
+  return draftSets(draft) > 0
+}
+
 export function startSession(day: ProgramDay): EntryLog[] {
   return day.slots.map((slot) => ({
     exerciseId: slot.exerciseId,

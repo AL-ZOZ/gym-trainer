@@ -8,6 +8,9 @@ import type { Program, ProgramDay, Slot } from './types'
 
 export const WARMUP_MINUTES = 6
 export const COOLDOWN_MINUTES = 3
+const EN_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+const AR_LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز']
+
 const MAX_EXERCISES = 8
 const MIN_EXERCISES = 3
 
@@ -147,7 +150,7 @@ function buildDay(
   // where the time is better spent on pressing volume. Core replaces the weakest
   // slot that is not carrying the day's coverage, so the session stays in budget.
   const hasCore = slots.some((s) => byId(s.exerciseId)?.category === 'core')
-  if (!hasCore && day.key !== 'push') {
+  if (!hasCore && !day.key.startsWith('push')) {
     const corePick = ranked.find(
       (e) => e.category === 'core' && !slots.some((s) => s.exerciseId === e.id),
     )
@@ -179,12 +182,50 @@ function buildDay(
   return { key: day.key, nameEn: day.nameEn, nameAr: day.nameAr, focus: day.focus, slots }
 }
 
+function stripLetter(name: string): string {
+  const parts = name.trim().split(' ')
+  const last = parts[parts.length - 1]
+  if (parts.length > 1 && last.length === 1 && /[A-Za-zأ-ي]/.test(last)) {
+    return parts.slice(0, -1).join(' ')
+  }
+  return name
+}
+
+// A week can run the same template twice (upper/lower twice a week). Two days
+// that share a key are indistinguishable to the session log, the swap action and
+// the saved draft, so a repeated template gets its own key and letter: the two
+// upper days become upper-1 "Upper body A" and upper-2 "Upper body B".
+export function normalizeProgramDays<T extends { key: string; nameEn: string; nameAr: string }>(
+  days: T[],
+): T[] {
+  const groups = new Map<string, number[]>()
+  days.forEach((day, index) => {
+    const base = day.key.replace(/-\d+$/, '')
+    groups.set(base, [...(groups.get(base) ?? []), index])
+  })
+  const out = days.map((day) => ({ ...day }))
+  for (const [base, indexes] of groups) {
+    if (indexes.length < 2) continue
+    indexes.forEach((index, n) => {
+      const day = out[index]
+      day.key = `${base}-${n + 1}`
+      day.nameEn = `${stripLetter(day.nameEn)} ${EN_LETTERS[n] ?? n + 1}`
+      day.nameAr = `${stripLetter(day.nameAr)} ${AR_LETTERS[n] ?? n + 1}`
+    })
+  }
+  return out
+}
+
+export function normalizeProgram(program: Program): Program {
+  return { ...program, days: normalizeProgramDays(program.days) }
+}
+
 export function buildProgram(profile: Profile, now = new Date()): Program {
   const days = profile.daysPerWeek ?? 3
   const split = chooseSplit(days)
   const pool = candidatesFor(profile)
   const used = new Set<string>()
-  const programDays = split.days.map((d) => buildDay(d, pool, profile, used))
+  const programDays = normalizeProgramDays(split.days).map((d) => buildDay(d, pool, profile, used))
   return {
     id: 'current',
     splitId: split.id,

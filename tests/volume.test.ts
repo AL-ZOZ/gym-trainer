@@ -49,8 +49,13 @@ describe('weekly volume', () => {
   })
 
   it('reports muscles the library cannot reach instead of pretending they are trained', () => {
-    const missing = untrained(buildProgram(profile())).map((v) => v.muscle)
-    expect(missing).toContain('pec_minor')
+    const program = buildProgram(profile())
+    const volumes = weeklyVolume(program)
+    const missing = untrained(program).map((v) => v.muscle)
+    expect(missing.length).toBeGreaterThan(0)
+    for (const id of missing) expect(volumes.find((v) => v.muscle === id)?.sets).toBe(0)
+    const trained = volumes.filter((v) => v.sets > 0).map((v) => v.muscle)
+    expect(missing.some((id) => trained.includes(id))).toBe(false)
   })
 
   it('adds total weekly work when the person trains more days', () => {
