@@ -1,0 +1,49 @@
+/usr/local/lib/python3.10/dist-packages/platformdirs/api.py:459: RuntimeDirWarning: XDG_RUNTIME_DIR is not set, falling back to /tmp/runtime-1000
+  return Path(self.user_runtime_dir)
+postgres: PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit
+stubs applied
+applied 20261210000100_extensions_helpers.sql
+applied 20261210000200_identity_profiles.sql
+applied 20261210000300_catalog.sql
+applied 20261210000400_training.sql
+applied 20261210000500_progress_nutrition_recovery.sql
+applied 20261210000600_gamification_ai.sql
+applied 20261210000700_rls_policies.sql
+applied 20261210000800_storage_quotas.sql
+applied 20261210000900_views_and_sync.sql
+applied 20261210001000_account_lifecycle.sql
+applied 20261210001100_maintenance_cron.sql
+seeded 2 users, 1 exercise, 1 session
+[PASS] profiles auto-created for new auth users
+[PASS] user A can insert own workout
+[PASS] user B cannot read user A's workouts
+[PASS] user B cannot insert a row owned by user A
+[PASS] user B cannot update user A's workout
+[PASS] user B cannot delete user A's workout
+[PASS] user_id is immutable
+[PASS] catalog is readable by signed-in users
+[PASS] catalog is not writable by app users
+[PASS] user food rows are private, shared rows are visible
+[PASS] user B cannot see user A's private food
+[PASS] child rows must belong to the same user as their parent
+[PASS] duplicate set from a retried offline push is rejected, not doubled
+[PASS] xp award cannot be counted twice for the same source row
+[PASS] consent log cannot be rewritten
+[PASS] storage: own folder is writable
+[PASS] storage: another user's folder is not writable
+[PASS] storage: another user's files are not readable
+[PASS] storage: per-user quota stops runaway uploads
+[PASS] sync_pull returns only the caller's rows
+[PASS] sync_pull sees the caller's own rows and tombstones
+[PASS] export_my_data returns only the caller's data
+[PASS] export_my_data is not reachable without a session
+[PASS] analytics views respect RLS
+[PASS] account deletion can be requested and cancelled by the owner
+[PASS] maintenance functions are not callable by app users
+[PASS] tombstones past the retention window are purged
+[PASS] every table in the public schema has RLS enabled
+[PASS] anon sees nothing at all
+[PASS] deleting the auth user removes every row that user owns
+
+30/30 checks passed
+schema summary: 26 tables, 7 views, 90 policies, 42 triggers, 106 check constraints, 74 indexes

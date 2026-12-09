@@ -1,0 +1,58 @@
+# Scheduled database backup, free.
+#
+# Supabase Free has no automatic backups and no point-in-time recovery, so this
+# workflow is the backup strategy: a nightly pg_dump stored as a GitHub Actions
+# artifact. Private repos get 2,000 free minutes a month; this uses about two.
+#
+# Setup (once):
+#   1. Dashboard > Project Settings > Database > Connection string > Session pooler
+#      (URI). The direct connection may be IPv6-only; the pooler is IPv4.
+#   2. Add it as the repository secret SUPABASE_DB_URL.
+#   3. Copy this file to .github/workflows/supabase-backup.yml.
+#
+# Restore: download an artifact, gunzip, then
+#   psql "$SUPABASE_DB_URL" -f supabase-YYYY-MM-DD.sql
+# The dump includes auth.users so restored rows keep their foreign keys. That
+# means it holds password hashes: keep the repository private, and treat the
+# artifacts as sensitive. Restoring into a fresh project is the safe path;
+# restoring over live data is not.
+
+name: supabase-backup
+
+on:
+  schedule:
+    - cron: "20 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install Postgres client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-16
+
+      - name: Dump
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_DB_URL}" ]; then
+            echo "SUPABASE_DB_URL secret is missing"; exit 1
+          fi
+          stamp=$(date -u +%Y-%m-%d)
+          pg_dump "$SUPABASE_DB_URL" \
+            --no-owner --no-privileges --schema=public --schema=auth \
+            --exclude-table-data='auth.sessions' \
+            --exclude-table-data='auth.refresh_tokens' \
+            | gzip -9 > "supabase-${stamp}.sql.gz"
+          ls -lh "supabase-${stamp}.sql.gz"
+
+      - name: Keep it
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-backup-${{ github.run_id }}
+          path: supabase-*.sql.gz
+          retention-days: 90
