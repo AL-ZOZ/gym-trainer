@@ -5,6 +5,7 @@ import {
   recentSessions,
   setsByMuscle,
   totals,
+  trainedExercises,
   weekStart,
   weekStreak,
   weeklySeries,
@@ -123,5 +124,44 @@ describe('progress analytics', () => {
   it('lists the newest sessions first', () => {
     const logs = [log('2026-11-20T10:00:00.000Z'), log('2026-12-08T10:00:00.000Z'), log('2026-12-01T10:00:00.000Z')]
     expect(recentSessions(logs, 2).map((l) => l.date.slice(0, 10))).toEqual(['2026-12-08', '2026-12-01'])
+  })
+
+  it('lists the exercises he repeats, most repeated first', () => {
+    const logs = [
+      log('2026-11-02T10:00:00.000Z', { exerciseId: 'barbell-bench-press' }),
+      log('2026-11-09T10:00:00.000Z', { exerciseId: 'barbell-bench-press' }),
+      log('2026-11-16T10:00:00.000Z', { exerciseId: 'barbell-bench-press' }),
+      log('2026-11-10T10:00:00.000Z', { exerciseId: 'barbell-row' }),
+      log('2026-11-11T10:00:00.000Z', { exerciseId: 'barbell-row' }),
+    ]
+    const rows = trainedExercises(logs)
+    expect(rows.map((r) => r.exerciseId)).toEqual(['barbell-bench-press', 'barbell-row'])
+    expect(rows[0].sessions).toBe(3)
+    expect(rows[1].sessions).toBe(2)
+    expect(rows[0].bestWeightKg).toBe(60)
+  })
+
+  it('leaves out an exercise he never finished a set of', () => {
+    const skipped: SessionLog = {
+      ...log('2026-11-20T10:00:00.000Z', { exerciseId: 'barbell-row' }),
+      entries: [
+        {
+          exerciseId: 'barbell-row',
+          sets: [{ reps: 8, weightKg: 60, done: false }],
+        },
+      ],
+    }
+    const rows = trainedExercises([...[
+      log('2026-11-02T10:00:00.000Z', { exerciseId: 'barbell-bench-press' }),
+      log('2026-11-09T10:00:00.000Z', { exerciseId: 'barbell-bench-press' }),
+    ], skipped])
+    expect(rows.map((r) => r.exerciseId)).toEqual(['barbell-bench-press'])
+  })
+
+  it('caps the list so the screen stays readable', () => {
+    const logs = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id, i) =>
+      log(`2026-11-0${i + 1}T10:00:00.000Z`, { exerciseId: `ex-${id}` }),
+    )
+    expect(trainedExercises(logs, 3).length).toBe(3)
   })
 })

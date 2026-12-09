@@ -434,3 +434,10 @@ export function setSlotRest(program: Program, dayKey: string, slotIndex: number,
     ),
   }
 }
+
+// The session timer counts down in minutes and seconds, so anything that shows
+// a rest length uses the same shape instead of a raw second count.
+export function clockText(sec: number): string {
+  const s = Math.max(0, Math.round(sec))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}

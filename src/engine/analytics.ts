@@ -1,4 +1,5 @@
 import { EXERCISE_BY_ID } from '../data/exercises'
+import { exerciseHistory, trendSinceFirst } from './history'
 import type { MuscleId } from '../data/types'
 import type { SessionLog } from './session'
 
@@ -117,4 +118,37 @@ export function setsByMuscle(logs: SessionLog[], weeks = 4, now = new Date()): M
 
 export function recentSessions(logs: SessionLog[], limit = 5): SessionLog[] {
   return [...logs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, limit)
+}
+
+export interface TrainedExercise {
+  exerciseId: string
+  sessions: number
+  lastDate: string
+  bestWeightKg: number
+  bestReps: number
+  delta: number | null
+}
+
+// The exercises he actually keeps doing, so the progress screen can lead into
+// one exercise's own history instead of stopping at the totals.
+export function trainedExercises(logs: SessionLog[], limit = 6): TrainedExercise[] {
+  const ids = new Set<string>()
+  for (const log of logs) for (const entry of log.entries) ids.add(entry.exerciseId)
+  const rows: TrainedExercise[] = []
+  for (const id of ids) {
+    const points = exerciseHistory(logs, id)
+    if (points.length === 0) continue
+    const best = points.reduce((a, p) => (p.bestWeightKg > a.bestWeightKg ? p : a), points[0])
+    rows.push({
+      exerciseId: id,
+      sessions: points.length,
+      lastDate: points[points.length - 1].date,
+      bestWeightKg: best.bestWeightKg,
+      bestReps: best.bestReps,
+      delta: trendSinceFirst(points),
+    })
+  }
+  return rows
+    .sort((a, b) => b.sessions - a.sessions || (a.lastDate < b.lastDate ? 1 : -1))
+    .slice(0, Math.max(1, limit))
 }

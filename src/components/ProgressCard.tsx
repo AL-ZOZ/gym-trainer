@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { EXERCISE_BY_ID } from '../data/exercises'
 import { MUSCLE_BY_ID } from '../data/muscles'
 import { loadLogs } from '../db/repo'
 import {
   recentSessions,
   setsByMuscle,
   totals,
+  trainedExercises,
   weekStreak,
   weeklySeries,
 } from '../engine/analytics'
@@ -15,7 +17,13 @@ import { Pill, Stat } from './ui'
 
 const WEEK_COUNT = 8
 
-export default function ProgressCard({ daysPerWeek = 3 }: { daysPerWeek?: number }) {
+export default function ProgressCard({
+  daysPerWeek = 3,
+  onOpenExercise,
+}: {
+  daysPerWeek?: number
+  onOpenExercise?: (id: string) => void
+}) {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
   const [logs, setLogs] = useState<SessionLog[] | null>(null)
@@ -42,6 +50,7 @@ export default function ProgressCard({ daysPerWeek = 3 }: { daysPerWeek?: number
   const series = useMemo(() => weeklySeries(logs ?? [], WEEK_COUNT), [logs])
   const all = useMemo(() => totals(logs ?? []), [logs])
   const muscleRows = useMemo(() => setsByMuscle(logs ?? [], 4).slice(0, 6), [logs])
+  const byExercise = useMemo(() => trainedExercises(logs ?? [], 6), [logs])
   const done = series.reduce((n, p) => n + p.sessions, 0)
   const planned = Math.max(0, daysPerWeek) * series.length
   const streak = weekStreak(series)
@@ -163,6 +172,52 @@ export default function ProgressCard({ daysPerWeek = 3 }: { daysPerWeek?: number
                   ))}
                 </div>
               )}
+            </div>
+
+            <div className="card tight">
+              <h3>{t('prog.byExerciseTitle')}</h3>
+              {byExercise.length === 0 ? (
+                <p className="sub">{t('prog.byExerciseEmpty')}</p>
+              ) : (
+                <ul className="plan-list">
+                  {byExercise.map((row) => {
+                    const ex = EXERCISE_BY_ID[row.exerciseId]
+                    const moved = row.delta !== null && Math.abs(row.delta) >= 0.05
+                    return (
+                      <li key={row.exerciseId}>
+                        <button
+                          type="button"
+                          className="plan-row by-ex-row"
+                          onClick={() => {
+                            setOpen(false)
+                            onOpenExercise?.(row.exerciseId)
+                          }}
+                        >
+                          <span className="plan-name">
+                            {ex ? (ar ? ex.nameAr : ex.nameEn) : row.exerciseId}
+                          </span>
+                          <span className="plan-dose">
+                            {countLabel(t, 'count.sessions', row.sessions)}
+                          </span>
+                          <span className="plan-rest">
+                            <span dir="ltr">
+                              {row.bestWeightKg > 0
+                                ? `${row.bestWeightKg}×${row.bestReps}`
+                                : `×${row.bestReps}`}
+                            </span>
+                            {moved ? (
+                              <span className="by-ex-delta">
+                                {` ${row.delta! > 0 ? '▲' : '▼'} ${Math.abs(row.delta!)} ${t('field.weightUnit')}`}
+                              </span>
+                            ) : null}
+                          </span>
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+              <p className="note">{t('prog.byExerciseHint')}</p>
             </div>
 
             <div className="card tight">

@@ -78,7 +78,7 @@ export default function Dashboard({
 
       <TodayPlan profile={profile} onStart={onStartDay} onDaysChange={onDaysChange} />
 
-      <ProgressCard daysPerWeek={profile.daysPerWeek ?? 3} />
+      <ProgressCard daysPerWeek={profile.daysPerWeek ?? 3} onOpenExercise={onOpenExercise} />
 
       <CoachCard profile={profile} onOpenExercise={onOpenExercise} />
 

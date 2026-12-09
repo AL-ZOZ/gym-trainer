@@ -531,3 +531,12 @@ body.editing .nav { display: none; }
 .mbar-track { height: 8px; border-radius: 999px; background: var(--surface-2, rgba(255, 255, 255, 0.06)); overflow: hidden; display: block; }
 .mbar-name { color: var(--text-dim); }
 .mbar-value { text-align: end; font-variant-numeric: tabular-nums; color: var(--text-dim); }
+
+.by-ex-row {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.by-ex-delta { color: var(--accent, #b6f24a); font-weight: 600; }

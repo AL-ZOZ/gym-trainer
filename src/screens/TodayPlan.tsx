@@ -4,7 +4,14 @@ import DayEditor from '../components/DayEditor'
 import { Card, Pill } from '../components/ui'
 import { EXERCISE_BY_ID } from '../data/exercises'
 import type { Profile } from '../data/profile'
-import { alternativesFor, buildProgram, dayIndexFor, estimateProgramMinutes, swapSlot } from '../engine/plan'
+import {
+  alternativesFor,
+  buildProgram,
+  clockText,
+  dayIndexFor,
+  estimateProgramMinutes,
+  swapSlot,
+} from '../engine/plan'
 import type { Program, ProgramDay } from '../engine/types'
 import { loadProgram, saveProgram } from '../db/repo'
 import { countLabel } from '../i18n/count'
@@ -112,7 +119,7 @@ export default function TodayPlan({
                     <span className="plan-dose">
                       {t('dash.planSets', { sets: slot.sets, reps: `${slot.repsLow}-${slot.repsHigh}` })}
                     </span>
-                    <span className="plan-rest">{t('dash.planRestSec', { sec: slot.restSec })}</span>
+                    <span className="plan-rest">{t('dash.planRestClock', { time: clockText(slot.restSec) })}</span>
                     <button
                       type="button"
                       className="btn tiny"
