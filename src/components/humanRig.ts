@@ -70,11 +70,29 @@ export class HumanRig {
       j: [ji.getX(i), ji.getY(i), ji.getZ(i), ji.getW(i)],
       w: [jw.getX(i), jw.getY(i), jw.getZ(i), jw.getW(i)],
     })
+    // Blend the skin weights properly, and identically whichever way round the
+    // two vertices come: a point that two triangles share has to end up on the
+    // same bone weights or the seam opens when the pose moves.
+    const blend = (a: V, b: V, t: number): { j: number[]; w: number[] } => {
+      const m = new Map<number, number>()
+      for (let i = 0; i < 4; i++) {
+        if (a.w[i] > 0) m.set(a.j[i], (m.get(a.j[i]) ?? 0) + a.w[i] * (1 - t))
+        if (b.w[i] > 0) m.set(b.j[i], (m.get(b.j[i]) ?? 0) + b.w[i] * t)
+      }
+      const ent = [...m.entries()].sort((p, q) => q[1] - p[1] || p[0] - q[0]).slice(0, 4)
+      const sum = ent.reduce((acc, e) => acc + e[1], 0) || 1
+      const j = [0, 0, 0, 0]
+      const w = [0, 0, 0, 0]
+      ent.forEach((e, i) => {
+        j[i] = e[0]
+        w[i] = e[1] / sum
+      })
+      return { j, w }
+    }
     const mix = (a: V, b: V, t: number): V => ({
       p: a.p.clone().lerp(b.p, t),
       n: a.n.clone().lerp(b.n, t).normalize(),
-      j: t < 0.5 ? a.j : b.j,
-      w: t < 0.5 ? a.w : b.w,
+      ...blend(a, b, t),
     })
     // Keep the part of the triangle where keep() is not negative. The cut point
     // on an edge depends only on that edge's two endpoints, so two triangles
@@ -111,16 +129,35 @@ export class HumanRig {
       { keep: [(p) => p.y - waist, (p) => neck(p) - p.y], mat: 2 },
       { keep: [(p) => p.y - neck(p)], mat: 0 },
     ]
+    // Split every triangle once before cutting. The collar is a curve, and a
+    // boundary can only bend at the points where it crosses a mesh edge, so on
+    // the coarse original grid the neckline came out as a zigzag of triangle
+    // edges at phone size. Halving the edges halves the zigzag, and the cut
+    // still lands on shared edge points, so the seam stays closed.
+    const sub = (tri: V[]): V[][] => {
+      const [a, b, c] = tri
+      const ab = mix(a, b, 0.5)
+      const bc = mix(b, c, 0.5)
+      const ca = mix(c, a, 0.5)
+      return [
+        [a, ab, ca],
+        [ab, b, bc],
+        [ca, bc, c],
+        [ab, bc, ca],
+      ]
+    }
     for (let f = 0; f < idx.count; f += 3) {
       const tri: V[] = [read(idx.getX(f)), read(idx.getX(f + 1)), read(idx.getX(f + 2))]
-      for (const r of regions) {
-        let piece = tri
-        for (const keep of r.keep) {
-          piece = cut(piece, keep)
-          if (piece.length < 3) break
+      for (const piece0 of sub(tri)) {
+        for (const r of regions) {
+          let piece = piece0
+          for (const keep of r.keep) {
+            piece = cut(piece, keep)
+            if (piece.length < 3) break
+          }
+          if (piece.length < 3) continue
+          for (let k = 1; k + 1 < piece.length; k++) buckets[r.mat].push([piece[0], piece[k], piece[k + 1]])
         }
-        if (piece.length < 3) continue
-        for (let k = 1; k + 1 < piece.length; k++) buckets[r.mat].push([piece[0], piece[k], piece[k + 1]])
       }
     }
     const P: number[] = []
