@@ -33,7 +33,7 @@ export const SHOULDERS: Exercise[] = [
   {
     id: 'seated-dumbbell-press',
     nameEn: 'Seated Dumbbell Press',
-    nameAr: 'الضغط بالدمبل جلوس',
+    nameAr: 'ضغط الدمبل جلوس',
     category: 'shoulders',
     equipment: 'dumbbell',
     level: 'beginner',

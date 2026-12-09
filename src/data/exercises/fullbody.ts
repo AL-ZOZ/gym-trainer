@@ -4,7 +4,7 @@ export const FULLBODY: Exercise[] = [
   {
     id: 'kettlebell-swing',
     nameEn: 'Kettlebell Swing',
-    nameAr: 'تمرين الكيتل بل (سوينج)',
+    nameAr: 'سوينج الكيتل بل',
     category: 'fullbody',
     equipment: 'kettlebell',
     level: 'intermediate',

@@ -120,7 +120,7 @@ export const CHEST: Exercise[] = [
   {
     id: 'push-up',
     nameEn: 'Push-Up',
-    nameAr: 'تمرين الضغط الأرضي',
+    nameAr: 'الضغط (بوش أب)',
     category: 'chest',
     equipment: 'bodyweight',
     level: 'beginner',

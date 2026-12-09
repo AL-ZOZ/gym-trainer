@@ -4,7 +4,7 @@ export const EXTRAS: Exercise[] = [
   {
     id: 'push-up-plus',
     nameEn: 'Push-Up Plus',
-    nameAr: 'الضغط مع دفع إضافي للكتف',
+    nameAr: 'الضغط مع دفع الكتف',
     category: 'chest',
     equipment: 'bodyweight',
     level: 'beginner',
@@ -91,7 +91,7 @@ export const EXTRAS: Exercise[] = [
   {
     id: 'band-lateral-walk',
     nameEn: 'Banded Lateral Walk',
-    nameAr: 'المشي الجانبي بالحزام',
+    nameAr: 'المشي الجانبي بالأستيك',
     category: 'legs',
     equipment: 'band',
     level: 'beginner',

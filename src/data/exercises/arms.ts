@@ -120,7 +120,7 @@ export const ARMS: Exercise[] = [
   {
     id: 'skull-crusher',
     nameEn: 'Skull Crusher',
-    nameAr: 'تمديد الترايسبس خلف الراس',
+    nameAr: 'تمديد الترايسبس خلف الرأس',
     category: 'arms',
     equipment: 'barbell',
     level: 'intermediate',

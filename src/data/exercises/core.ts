@@ -4,7 +4,7 @@ export const CORE: Exercise[] = [
   {
     id: 'crunch',
     nameEn: 'Crunch',
-    nameAr: 'تمرين البطن (كرنش)',
+    nameAr: 'كرنش البطن',
     category: 'core',
     equipment: 'bodyweight',
     level: 'beginner',
@@ -33,7 +33,7 @@ export const CORE: Exercise[] = [
   {
     id: 'plank',
     nameEn: 'Plank',
-    nameAr: 'تمرين البلانك',
+    nameAr: 'البلانك',
     category: 'core',
     equipment: 'bodyweight',
     level: 'beginner',
@@ -63,7 +63,7 @@ export const CORE: Exercise[] = [
   {
     id: 'hanging-leg-raise',
     nameEn: 'Hanging Leg Raise',
-    nameAr: 'رفع الرجلين معلق',
+    nameAr: 'رفع الرجلين على العقلة',
     category: 'core',
     equipment: 'bodyweight',
     level: 'advanced',

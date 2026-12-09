@@ -149,7 +149,7 @@ export const LEGS: Exercise[] = [
   {
     id: 'lying-leg-curl',
     nameEn: 'Lying Leg Curl',
-    nameAr: 'ثني الركبة نائم (ليج كيرل)',
+    nameAr: 'ثني الركبة مستلقي (ليج كيرل)',
     category: 'legs',
     equipment: 'machine',
     level: 'beginner',
