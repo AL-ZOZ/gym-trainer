@@ -123,7 +123,7 @@ export function KV({ k, v }: { k: string; v: ReactNode }) {
   )
 }
 
-export function Icon({ name }: { name: 'home' | 'library' | 'profile' }) {
+export function Icon({ name }: { name: 'home' | 'library' | 'body' | 'profile' }) {
   if (name === 'home') {
     return (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -140,6 +140,16 @@ export function Icon({ name }: { name: 'home' | 'library' | 'profile' }) {
       </svg>
     )
   }
+  if (name === 'body') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4.6" r="2.4" />
+        <path d="M12 7.4v6.2" />
+        <path d="M7 10.4c1.6 1 3.2 1.4 5 1.4s3.4-.4 5-1.4" />
+        <path d="M12 13.6 9 21M12 13.6 15 21" />
+      </svg>
+    )
+  }
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="8" r="3.6" />
@@ -153,11 +163,11 @@ export function BottomNav({
   onTab,
   labels,
 }: {
-  tab: 'home' | 'library' | 'profile'
-  onTab: (t: 'home' | 'library' | 'profile') => void
-  labels: Record<'home' | 'library' | 'profile', string>
+  tab: 'home' | 'library' | 'body' | 'profile'
+  onTab: (t: 'home' | 'library' | 'body' | 'profile') => void
+  labels: Record<'home' | 'library' | 'body' | 'profile', string>
 }) {
-  const items: Array<'home' | 'library' | 'profile'> = ['home', 'library', 'profile']
+  const items: Array<'home' | 'library' | 'body' | 'profile'> = ['home', 'library', 'body', 'profile']
   return (
     <nav className="nav">
       <div className="nav-inner">

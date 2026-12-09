@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import BodyMap from '../components/BodyMap'
 import { Pill, Stat } from '../components/ui'
 import { MUSCLE_BY_ID } from '../data/muscles'
 import type { Exercise } from '../data/types'
@@ -90,6 +91,14 @@ export default function ExerciseDetail({ exercise, onClose }: { exercise: Exerci
               </>
             )}
             <p className="note">{t('ex.estimateNote')}</p>
+          </div>
+
+          <div className="card">
+            <h3>{t('ex.muscleMap')}</h3>
+            <div className="mini-maps">
+              <BodyMap view="front" primary={e.primary} secondary={e.secondary} compact />
+              <BodyMap view="back" primary={e.primary} secondary={e.secondary} compact />
+            </div>
           </div>
 
           <div className="card">

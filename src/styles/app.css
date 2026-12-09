@@ -405,3 +405,44 @@ input[type='number'] { appearance: textfield; -moz-appearance: textfield; -webki
 .hist-row .hist-figures { opacity: 0.95; font-variant-numeric: tabular-nums; }
 .hist-trend { margin-top: 8px; }
 .stats.three { grid-template-columns: repeat(3, 1fr); }
+
+/* anatomy explorer */
+.anatomy-stage {
+  position: relative;
+  height: 52vh;
+  min-height: 320px;
+  background: var(--card, #15181c);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.anatomy-transform { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.body-map { width: 100%; height: 100%; display: block; }
+.body-map.compact { height: 200px; }
+.body-figure { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.10); stroke-width: 1; }
+.body-figure path { stroke: rgba(255,255,255,0.10); }
+.region ellipse { fill: rgba(255,255,255,0.14); stroke: rgba(255,255,255,0.20); stroke-width: 0.8; transition: fill 120ms ease; }
+.region.is-primary ellipse { fill: rgba(182,242,74,0.82); stroke: rgba(182,242,74,0.95); }
+.region.is-secondary ellipse { fill: rgba(182,242,74,0.34); stroke: rgba(182,242,74,0.5); }
+.region.is-dim ellipse { fill: rgba(255,255,255,0.07); stroke: rgba(255,255,255,0.10); }
+.region.is-selected ellipse { stroke: #fff; stroke-width: 1.8; }
+.anatomy-zoom { position: absolute; top: 10px; inset-inline-start: 10px; display: flex; flex-direction: column; gap: 6px; }
+.anatomy-zoom button {
+  width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.35); color: var(--text, #e9ecef); font-size: 17px; line-height: 1; cursor: pointer;
+}
+.anatomy-legend {
+  position: absolute; bottom: 8px; inset-inline-end: 10px; display: flex; gap: 12px;
+  font-size: 11px; opacity: 0.8;
+}
+.anatomy-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-inline-end: 4px; }
+.anatomy-legend .dot.primary { background: rgba(182,242,74,0.85); }
+.anatomy-legend .dot.secondary { background: rgba(182,242,74,0.35); }
+.mini-maps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mini-maps .body-map { height: 190px; }
+
+.anatomy-screen { padding-bottom: 96px; }

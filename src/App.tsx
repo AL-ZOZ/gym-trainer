@@ -11,9 +11,10 @@ import Library from './screens/Library'
 import ExerciseDetail from './screens/ExerciseDetail'
 import ProfileScreen from './screens/Profile'
 import Session from './screens/Session'
+import Anatomy from './screens/Anatomy'
 import type { ProgramDay } from './engine/types'
 
-type Tab = 'home' | 'library' | 'profile'
+type Tab = 'home' | 'library' | 'body' | 'profile'
 
 export default function App() {
   const { t } = useTranslation()
@@ -120,6 +121,7 @@ export default function App() {
           />
         )}
         {tab === 'library' && <Library onOpen={setOpen} />}
+        {tab === 'body' && <Anatomy onOpenExercise={setOpen} />}
         {tab === 'profile' && (
           <ProfileScreen
             profile={profile}
@@ -133,7 +135,7 @@ export default function App() {
       <BottomNav
         tab={tab}
         onTab={setTab}
-        labels={{ home: t('nav.home'), library: t('nav.library'), profile: t('nav.profile') }}
+        labels={{ home: t('nav.home'), library: t('nav.library'), body: t('nav.body'), profile: t('nav.profile') }}
       />
     </>
   )
