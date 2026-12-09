@@ -76,7 +76,7 @@ def splash(w, h):
     img = Image.alpha_composite(img, glow)
     d = ImageDraw.Draw(img)
     mark = min(big_w, big_h) * 0.42
-    draw_mark(d, big_w, scale=(mark / 272.0) * 512.0 / big_w)
+    draw_mark(d, big_w, scale=(mark / 272.0) * 512.0 / big_w, center=(cx, cy))
     return img.resize((w, h), Image.LANCZOS).convert("RGB")
 
 
