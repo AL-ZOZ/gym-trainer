@@ -129,7 +129,7 @@
   "profile.resetNo": "إلغاء",
   "profile.version": "الإصدار",
   "profile.sources": "المصادر والتراخيص",
-  "profile.sourcesBody": "المصادر: free-exercise-db (Unlicense) لبيانات التمارين، والمجسم التشريعي BodyParts3D 4.0 من DBCLS عبر open-anatomy-3d برخصة CC BY 4.0، وخط Noto Sans Arabic (OFL). المصطلحات التشريحية بالمصطلحات المعتمدة. مفيش أي محتوى من كتاب محفوظ الحقوق متنقل هنا.",
+  "profile.sourcesBody": "المصادر: free-exercise-db (Unlicense) لبيانات التمارين، والمجسم التشريحي من Z-Anatomy برخصة CC BY-SA 4.0 (https://www.z-anatomy.com) المبني على BodyParts3D من DBCLS برخصة CC BY 4.0، بعد تعديله (تبسيط المجسمات وتجميعها لكل عضلة)، وخط Noto Sans Arabic (OFL). المصطلحات التشريحية بالمصطلحات المعتمدة. مفيش أي محتوى من كتاب محفوظ الحقوق متنقل هنا.",
   "dash.planTitle": "خطة النهارده",
   "dash.planEmpty": "لسه مفيش برنامج. اعمله دلوقتي على مقاس ملفك.",
   "dash.planBuild": "ابنِ برنامجي",

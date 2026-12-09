@@ -118,6 +118,8 @@ export default function Body3D({
         root.traverse((o) => {
           const mesh = o as THREE.Mesh
           if (!mesh.isMesh) return
+          // gltfpack keeps the name on the parent node, not on the mesh node
+          if (mesh.parent && /^mesh_\d+$/.test(mesh.name)) mesh.name = mesh.parent.name
           let node: THREE.Object3D | null = mesh
           let system = ''
           while (node && !system) {

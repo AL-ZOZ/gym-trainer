@@ -1,17 +1,16 @@
 # Anatomy model credits
 
-`anatomy-male.glb` is the male body from **open-anatomy-3d**
-(https://github.com/MervinR07/open-anatomy-3d), licensed CC BY 4.0.
+`anatomy-male.glb` is built from the **Z-Anatomy** Blender template
+(https://github.com/Z-Anatomy/Models-of-human-anatomy, https://www.z-anatomy.com),
+licensed CC BY-SA 4.0. Z-Anatomy's models derive from **BodyParts3D**,
+(c) The Database Center for Life Science, licensed CC BY 4.0.
 
-It is an adapted work. Required credit line:
+This file is an adapted work, shared under CC BY-SA 4.0. Changes: the 26 muscles
+of this app's library (every head of each muscle merged per side) and 85 bones
+were taken from Startup.blend, triangulated, simplified with Blender's decimate
+modifier, merged into one mesh per muscle and side, and compressed with
+gltfpack (meshopt). Script: `scripts/build-anatomy.md` describes the steps.
 
-> Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0);
-> female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0);
-> female body: MakeHuman (CC0). Modified by open-anatomy-3d
-> (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.
-
-Changes made here: only the muscle and skeleton meshes are displayed, their
-materials are recoloured for highlighting, and the rest of the model is hidden.
-No geometry was modified.
-
-Licence: https://creativecommons.org/licenses/by/4.0/
+Licences:
+- https://creativecommons.org/licenses/by-sa/4.0/
+- https://creativecommons.org/licenses/by/4.0/

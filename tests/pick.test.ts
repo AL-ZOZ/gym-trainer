@@ -3,16 +3,10 @@ import { MESH_TO_MUSCLES } from '../src/data/anatomy3d'
 import { meshPick } from '../src/engine/pick'
 
 describe('tapping the model', () => {
-  it('picks the muscle outright when the mesh holds only one', () => {
-    expect(meshPick('quadriceps_l')).toEqual({ group: 'quadriceps_l', muscle: 'quads' })
-    expect(meshPick('shin_muscles_r')).toEqual({ group: 'shin_muscles_r', muscle: 'tib_ant' })
-  })
-
-  it('asks which muscle when the mesh holds several', () => {
-    const chest = meshPick('chest_muscles_l')
-    expect(chest?.group).toBe('chest_muscles_l')
-    expect(chest?.muscle).toBeNull()
-    expect(meshPick('upper_arm_muscles_r')?.muscle).toBeNull()
+  it('picks the exact muscle, one mesh per muscle and side', () => {
+    expect(meshPick('quads_l')).toEqual({ group: 'quads_l', muscle: 'quads' })
+    expect(meshPick('lats_r')).toEqual({ group: 'lats_r', muscle: 'lats' })
+    expect(meshPick('rectus_abdominis_l')).toEqual({ group: 'rectus_abdominis_l', muscle: 'rectus_abdominis' })
   })
 
   it('ignores meshes that carry no muscle in the library', () => {
