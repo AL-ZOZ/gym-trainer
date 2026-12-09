@@ -260,12 +260,17 @@ export class HumanRig {
       this.aim(`calf_${s}`, `foot_${s}`, ankle)
       this.aim(`foot_${s}`, `ball_${s}`, V(j.toes[s]))
     }
-    // Curl the fingers into a fist, so the hand closes on the bar.
+    // Curl the fingers into a fist, so the hand closes on the bar, and bring the
+    // thumb across them: without the thumb the hand reads as a mitten at phone
+    // size, which is what it looked like.
     for (const s of ['l', 'r'] as const) {
-      const curl = [1.1, 1.2, 0.7]
+      const curl = [1.0, 1.1, 0.65]
       for (const f of ['index', 'middle', 'pinky', 'ring']) {
         curl.forEach((a, k) => this.b(`${f}_0${k + 1}_${s}`).rotateX(a))
       }
+      this.b(`thumb_01_${s}`).rotateX(0.5)
+      this.b(`thumb_02_${s}`).rotateX(0.55)
+      this.b(`thumb_03_${s}`).rotateX(0.4)
     }
     this.holder.updateMatrixWorld(true)
   }
