@@ -379,3 +379,40 @@ export function dayCandidates(profile: Profile, day: ProgramDay, limit = 10): Ex
     .slice(0, limit)
     .map((x) => x.e)
 }
+
+export function moveSlot(program: Program, dayKey: string, from: number, to: number): Program {
+  return {
+    ...program,
+    days: program.days.map((d) => {
+      if (d.key !== dayKey) return d
+      if (from === to) return d
+      if (from < 0 || to < 0 || from >= d.slots.length || to >= d.slots.length) return d
+      const slots = [...d.slots]
+      const [moved] = slots.splice(from, 1)
+      slots.splice(to, 0, moved)
+      return { ...d, slots }
+    }),
+  }
+}
+
+// Shift the whole rep window: a man who wants 8-12 instead of 6-10 taps twice,
+// and both ends move together so the range never inverts.
+export function setSlotReps(program: Program, dayKey: string, slotIndex: number, delta: number): Program {
+  const clamp = (n: number) => Math.max(1, Math.min(30, Math.round(n)))
+  return {
+    ...program,
+    days: program.days.map((d) =>
+      d.key !== dayKey
+        ? d
+        : {
+            ...d,
+            slots: d.slots.map((slot, i) => {
+              if (i !== slotIndex) return slot
+              const low = clamp(slot.repsLow + delta)
+              const high = clamp(slot.repsHigh + delta)
+              return { ...slot, repsLow: Math.min(low, high), repsHigh: Math.max(low, high) }
+            }),
+          },
+    ),
+  }
+}

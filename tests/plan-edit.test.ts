@@ -8,7 +8,9 @@ import {
   candidatesFor,
   dayCandidates,
   insertSlot,
+  moveSlot,
   removeSlot,
+  setSlotReps,
   setSlotSets,
 } from '../src/engine/plan'
 
@@ -102,5 +104,40 @@ describe('editing a day by hand', () => {
     expect(avoided.size).toBeGreaterThan(0)
     const list = dayCandidates(hurt, buildProgram(hurt).days[0], 12)
     for (const e of list) expect(avoided.has(e.id)).toBe(false)
+  })
+
+  it('moves an exercise up and down the day', () => {
+    const before = day.slots.map((s) => s.exerciseId)
+    const up = moveSlot(program, day.key, 2, 1)
+    expect(up.days.find((d) => d.key === day.key)!.slots.map((s) => s.exerciseId)).toEqual([
+      before[0],
+      before[2],
+      before[1],
+      ...before.slice(3),
+    ])
+    const back = moveSlot(up, day.key, 1, 2)
+    expect(back.days.find((d) => d.key === day.key)!.slots.map((s) => s.exerciseId)).toEqual(before)
+  })
+
+  it('ignores a move that would fall off the day', () => {
+    expect(moveSlot(program, day.key, 0, -1)).toEqual(program)
+    expect(moveSlot(program, day.key, day.slots.length - 1, day.slots.length)).toEqual(program)
+    expect(moveSlot(program, day.key, 1, 1)).toEqual(program)
+  })
+
+  it('shifts the whole rep window and never inverts it', () => {
+    const reps = (delta: number) => {
+      const slot = setSlotReps(program, day.key, 0, delta).days.find((d) => d.key === day.key)!.slots[0]
+      return [slot.repsLow, slot.repsHigh]
+    }
+    const [low, high] = [day.slots[0].repsLow, day.slots[0].repsHigh]
+    expect(reps(2)).toEqual([low + 2, high + 2])
+    expect(reps(-1)).toEqual([low - 1, high - 1])
+    const floor = reps(-99)
+    expect(floor[0]).toBe(1)
+    expect(floor[1]).toBeGreaterThanOrEqual(1)
+    const ceiling = reps(99)
+    expect(ceiling[1]).toBe(30)
+    expect(ceiling[0]).toBeLessThanOrEqual(30)
   })
 })

@@ -7,7 +7,9 @@ import {
   dayCandidates,
   estimateProgramMinutes,
   insertSlot,
+  moveSlot,
   removeSlot,
+  setSlotReps,
   setSlotSets,
   swapSlot,
 } from '../engine/plan'
@@ -95,6 +97,47 @@ export default function DayEditor({
                     onClick={() => apply(setSlotSets(program, day.key, i, slot.sets + 1))}
                   >
                     +
+                  </button>
+                </span>
+                <span className="stepper">
+                  <button
+                    type="button"
+                    className="btn tiny"
+                    aria-label={t('plan.repsFewer')}
+                    disabled={slot.repsLow <= 1}
+                    onClick={() => apply(setSlotReps(program, day.key, i, -1))}
+                  >
+                    −
+                  </button>
+                  <strong>{`${slot.repsLow}-${slot.repsHigh} ${t('plan.reps')}`}</strong>
+                  <button
+                    type="button"
+                    className="btn tiny"
+                    aria-label={t('plan.repsMore')}
+                    disabled={slot.repsHigh >= 30}
+                    onClick={() => apply(setSlotReps(program, day.key, i, 1))}
+                  >
+                    +
+                  </button>
+                </span>
+                <span className="stepper">
+                  <button
+                    type="button"
+                    className="btn tiny"
+                    aria-label={t('plan.moveUp')}
+                    disabled={i === 0}
+                    onClick={() => apply(moveSlot(program, day.key, i, i - 1))}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    className="btn tiny"
+                    aria-label={t('plan.moveDown')}
+                    disabled={i === day.slots.length - 1}
+                    onClick={() => apply(moveSlot(program, day.key, i, i + 1))}
+                  >
+                    ↓
                   </button>
                 </span>
                 <button

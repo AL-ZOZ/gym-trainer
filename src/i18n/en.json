@@ -281,5 +281,10 @@
   "prog.noMuscles": "Not enough data yet",
   "prog.recentTitle": "Recent sessions",
   "prog.volumeShort": "{{kg}} kg",
-  "prog.note": "These numbers are worked out from the sessions you logged on your phone. Nothing leaves the device."
+  "prog.note": "These numbers are worked out from the sessions you logged on your phone. Nothing leaves the device.",
+  "plan.repsFewer": "One rep fewer",
+  "plan.repsMore": "One rep more",
+  "plan.moveUp": "Move up",
+  "plan.moveDown": "Move down",
+  "plan.reps": "reps"
 }
