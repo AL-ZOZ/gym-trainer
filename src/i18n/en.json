@@ -252,5 +252,13 @@
   "motion.title": "Movement",
   "motion.label": "Exercise movement",
   "motion.play": "Play",
-  "motion.pause": "Pause"
+  "motion.pause": "Pause",
+  "plan.editToday": "Edit today",
+  "plan.tapDay": "Tap any day to edit it",
+  "plan.addTitle": "Add an exercise",
+  "plan.addEmpty": "No other suitable exercises for this day",
+  "plan.remove": "Remove",
+  "plan.fewer": "One set fewer",
+  "plan.more": "One more set",
+  "plan.editHint": "Every change saves to the plan as you make it."
 }

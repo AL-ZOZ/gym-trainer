@@ -314,3 +314,68 @@ export function swapSlot(
     ),
   }
 }
+
+// Editing a day by hand. The generated plan is a starting point, not a cage: he
+// can drop an exercise he does not like, add one he does, and change the sets.
+export function removeSlot(program: Program, dayKey: string, slotIndex: number): Program {
+  return {
+    ...program,
+    days: program.days.map((d) =>
+      d.key !== dayKey ? d : { ...d, slots: d.slots.filter((_, i) => i !== slotIndex) },
+    ),
+  }
+}
+
+export function insertSlot(
+  program: Program,
+  dayKey: string,
+  exercise: Exercise,
+  level: Level,
+  goal: Goal,
+  at = -1,
+): Program {
+  return {
+    ...program,
+    days: program.days.map((d) => {
+      if (d.key !== dayKey) return d
+      const slot: Slot = { exerciseId: exercise.id, ...prescriptionFor(goal, level, exercise.mechanics) }
+      const slots = [...d.slots]
+      const index = at < 0 || at > slots.length ? slots.length : at
+      slots.splice(index, 0, slot)
+      return { ...d, slots }
+    }),
+  }
+}
+
+export function setSlotSets(program: Program, dayKey: string, slotIndex: number, sets: number): Program {
+  const clamped = Math.max(1, Math.min(8, Math.round(sets)))
+  return {
+    ...program,
+    days: program.days.map((d) =>
+      d.key !== dayKey
+        ? d
+        : {
+            ...d,
+            slots: d.slots.map((slot, i) => (i === slotIndex ? { ...slot, sets: clamped } : slot)),
+          },
+    ),
+  }
+}
+
+// What he can still add to this day: available equipment, nothing his notes
+// rule out, nothing already in the day, best match for the day's focus first.
+export function dayCandidates(profile: Profile, day: ProgramDay, limit = 10): Exercise[] {
+  const inDay = new Set(day.slots.map((s) => s.exerciseId))
+  return candidatesFor(profile)
+    .filter((e) => !inDay.has(e.id))
+    .map((e) => {
+      let s = 0
+      for (const m of e.primary) if (day.focus.includes(m)) s += 3
+      for (const m of e.secondary) if (day.focus.includes(m)) s += 1
+      if (e.mechanics === 'compound') s += 1
+      return { e, s }
+    })
+    .sort((a, b) => b.s - a.s)
+    .slice(0, limit)
+    .map((x) => x.e)
+}

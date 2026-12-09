@@ -264,5 +264,13 @@
   "motion.title": "الحركة",
   "motion.label": "حركة التمرين",
   "motion.play": "شغّل",
-  "motion.pause": "وقّف"
+  "motion.pause": "وقّف",
+  "plan.editToday": "عدّل النهارده",
+  "plan.tapDay": "اضغط على أي يوم عشان تعدّله",
+  "plan.addTitle": "ضيف تمرين",
+  "plan.addEmpty": "مفيش تمارين تانية مناسبة لليوم ده",
+  "plan.remove": "احذف",
+  "plan.fewer": "قلل مجموعة",
+  "plan.more": "زوّد مجموعة",
+  "plan.editHint": "أي تعديل بيتحفظ على طول في الخطة."
 }

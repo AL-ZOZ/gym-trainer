@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import DayEditor from '../components/DayEditor'
 import { Card, Pill } from '../components/ui'
 import { EXERCISE_BY_ID } from '../data/exercises'
 import type { Profile } from '../data/profile'
@@ -22,6 +23,7 @@ export default function TodayPlan({
   const [program, setProgram] = useState<Program | null>(null)
   const [busy, setBusy] = useState(false)
   const [picker, setPicker] = useState<number | null>(null)
+  const [editing, setEditing] = useState<string | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -76,9 +78,16 @@ export default function TodayPlan({
     <Card>
       <div className="row between">
         <h2>{t('dash.planTitle')}</h2>
-        <button type="button" className="btn ghost" onClick={build} disabled={busy}>
-          {t('dash.planRebuild')}
-        </button>
+        <span className="row tight">
+          {day ? (
+            <button type="button" className="btn ghost tiny" onClick={() => setEditing(day.key)}>
+              {t('plan.editToday')}
+            </button>
+          ) : null}
+          <button type="button" className="btn ghost" onClick={build} disabled={busy}>
+            {t('dash.planRebuild')}
+          </button>
+        </span>
       </div>
       {day ? (
         <>
@@ -151,18 +160,27 @@ export default function TodayPlan({
 
       <details className="week">
         <summary>{t('dash.planWeek')}</summary>
-        <p className="sub">{countLabel(t, 'count.exercises', program.days.reduce((n, d) => n + d.slots.length, 0))}</p>
+        <p className="sub">
+          {countLabel(t, 'count.exercises', program.days.reduce((n, d) => n + d.slots.length, 0))} ·{' '}
+          {t('plan.tapDay')}
+        </p>
         <ul className="plan-list">
           {program.days.map((d, i) => (
-            <li key={`${d.key}-${i}`} className={`plan-row week-row${i === index ? ' is-today' : ''}`}>
-              <span className="plan-name">{ar ? d.nameAr : d.nameEn}</span>
-              <span className="plan-dose">
-                {i === index ? `${t('dash.planToday')} · ` : ''}
-                {countLabel(t, 'count.exercises', d.slots.length)}
-              </span>
-              <span className="plan-rest">
-                {countLabel(t, 'count.minutes', estimateProgramMinutes(d, profile.experience ?? 'beginner'))}
-              </span>
+            <li key={`${d.key}-${i}`}>
+              <button
+                type="button"
+                className={`plan-row week-row week-btn${i === index ? ' is-today' : ''}`}
+                onClick={() => setEditing(d.key)}
+              >
+                <span className="plan-name">{ar ? d.nameAr : d.nameEn}</span>
+                <span className="plan-dose">
+                  {i === index ? `${t('dash.planToday')} · ` : ''}
+                  {countLabel(t, 'count.exercises', d.slots.length)}
+                </span>
+                <span className="plan-rest">
+                  {countLabel(t, 'count.minutes', estimateProgramMinutes(d, profile.experience ?? 'beginner'))}
+                </span>
+              </button>
             </li>
           ))}
         </ul>
@@ -178,6 +196,18 @@ export default function TodayPlan({
               .join(' · '),
           })}
         </p>
+      ) : null}
+
+      {editing ? (
+        <DayEditor
+          program={program}
+          dayKey={editing}
+          profile={profile}
+          onChange={(next) => {
+            void saveProgram(next).then(() => setProgram(next))
+          }}
+          onClose={() => setEditing(null)}
+        />
       ) : null}
     </Card>
   )
