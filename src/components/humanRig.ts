@@ -259,6 +259,9 @@ export class HumanRig {
       this.aim(`thigh_${s}`, `calf_${s}`, knee)
       this.aim(`calf_${s}`, `foot_${s}`, ankle)
       this.aim(`foot_${s}`, `ball_${s}`, V(j.toes[s]))
+      // The foot mesh is small and thin at phone size, so it reads as a stub.
+      this.b(`foot_${s}`).scale.setScalar(1.14)
+      this.b(`ball_${s}`).rotateX(0.12)
     }
     // Curl the fingers into a fist, so the hand closes on the bar, and bring the
     // thumb across them: without the thumb the hand reads as a mitten at phone
