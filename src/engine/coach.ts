@@ -42,8 +42,8 @@ export interface CoachAnswer {
 const WORDS = {
   today: ['النهاردة', 'اليوم', 'أتمرن', 'اتمرن', 'تمرين النهاردة', 'today', 'train', 'workout'],
   volume: ['حجم', 'مجموعة', 'مجموعات', 'كام', 'volume', 'sets'],
-  progress: ['تقدمي', 'تقدم', 'أرقامي', 'progress', 'pr', 'أوزاني'],
-  stall: ['مفيش تحسن', 'ثابت', 'واقف', 'stall', 'stuck', 'plateau'],
+  progress: ['تقدمي', 'تقدم', 'أرقامي', 'أوزاني', 'progress', 'numbers', 'moving', 'lift', 'pr'],
+  stall: ['مفيش تحسن', 'ثابت', 'واقف', 'stall', 'stuck', 'plateau', 'nothing is improving', 'not improving', 'no progress'],
   exercise: ['إزاي', 'ازاي', 'شكل', 'how do i', 'form', 'technique'],
 }
 

@@ -95,6 +95,25 @@ describe('coach routing', () => {
   })
 })
 
+describe('the four one-tap questions, in both languages', () => {
+  const ctx = { profile, program, logs, today: new Date('2026-12-07T10:00:00.000Z') }
+  const cases: Array<[string, string]> = [
+    ['أتمرن إيه النهاردة؟', 'today'],
+    ['What do I train today?', 'today'],
+    ['حجم التدريب كفاية؟', 'volume'],
+    ['Is my volume enough?', 'volume'],
+    ['أرقامي بتتقدم؟', 'progress'],
+    ['Are my numbers moving?', 'progress'],
+    ['مفيش تحسن، أعمل إيه؟', 'stall'],
+    ['Nothing is improving, what now?', 'stall'],
+  ]
+  for (const [question, intent] of cases) {
+    it(`routes "${question}" to ${intent}`, () => {
+      expect(coachAnswer(question, ctx).intent).toBe(intent)
+    })
+  }
+})
+
 describe('lift summaries', () => {
   it('orders lifts by how often they were trained', () => {
     const lifts = liftsFor(logs)
