@@ -2,6 +2,8 @@ import { createRoot } from 'react-dom/client'
 import './styles/app.css'
 import Body3D from './components/Body3D'
 import Mover3D from './components/Mover3D'
+import MotionFigure from './components/MotionFigure'
+import { moverFor } from './engine/mover'
 import { EXERCISE_BY_ID } from './data/exercises'
 import type { MoverId } from './engine/mover'
 import type { MuscleId } from './data/types'
@@ -57,7 +59,7 @@ function Lab() {
       <div className="lab-card">
         <h3>الحركة</h3>
         <div className="lab-slot">
-          <Mover3D id={id} />
+          {moverFor(id) ? <Mover3D id={moverFor(id)!} /> : <MotionFigure exerciseId={id} />}
         </div>
       </div>
       {only === 'figure' ? null : (

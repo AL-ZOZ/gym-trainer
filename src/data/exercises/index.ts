@@ -1,23 +1,7 @@
 import type { Exercise, MuscleId } from '../types'
-import { CHEST } from './chest'
-import { BACK } from './back'
-import { SHOULDERS } from './shoulders'
-import { ARMS } from './arms'
-import { CORE } from './core'
-import { LEGS } from './legs'
-import { FULLBODY } from './fullbody'
-import { EXTRAS } from './extras'
+import { EXERCISE_DB } from './database'
 
-export const ALL_EXERCISES: Exercise[] = [
-  ...CHEST,
-  ...BACK,
-  ...SHOULDERS,
-  ...ARMS,
-  ...CORE,
-  ...LEGS,
-  ...FULLBODY,
-  ...EXTRAS,
-]
+export const ALL_EXERCISES: Exercise[] = EXERCISE_DB
 
 export const EXERCISE_BY_ID: Record<string, Exercise> = Object.fromEntries(
   ALL_EXERCISES.map((e) => [e.id, e]),
